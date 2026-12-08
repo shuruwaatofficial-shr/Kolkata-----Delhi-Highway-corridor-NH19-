@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+data/nh19_tracker.db
+data/nh19_tracker.db-*
+data/cz_token.json
+data/live_telemetry.json.tmp

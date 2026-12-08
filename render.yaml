@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: kolkata-delhi-nh19-ev-corridor
+    env: python
+    buildCommand: ""
+    startCommand: python -u server.py
+    healthCheckPath: /healthz
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: TZ
+        value: Asia/Kolkata

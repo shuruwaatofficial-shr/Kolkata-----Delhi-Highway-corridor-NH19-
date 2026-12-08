@@ -1,0 +1,2 @@
+# Uses Python standard library only (http.server, urllib, sqlite3, threading, concurrent.futures)
+# Zero external pip dependencies required for instant boot on Render.

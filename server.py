@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""
+Kolkata-Delhi NH 19 Highway Corridor EV Intelligence & Toll Analytics Server
+Production-ready for Render 24/7 hosting (uses $PORT env var, defaults to 8090).
+Real-Time Cadence:
+  - Live CPO Charger Polling (Statiq + 28 roamed CPOs, Tata Power, throttled ChargeZone): Every 25s
+  - NHAI Toll Plaza Check (tis.nhai.gov.in): Every 24 hours (86400s)
+  - Weighted 0-100 Site Opportunity Scoring & Station Economics Modeling via site_scorer
+"""
+
+import json
+import logging
+import os
+import threading
+import time
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+import nh19_poller
+import site_scorer
+
+PORT = int(os.environ.get("PORT", 8090))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CORRIDOR_FILE = os.path.join(BASE_DIR, "data", "corridor.json")
+STATIONS_FILE = os.path.join(BASE_DIR, "data", "nh19_real_stations.json")
+TELEMETRY_FILE = os.path.join(BASE_DIR, "data", "live_telemetry.json")
+
+POLL_INTERVAL_SECONDS = 25
+TOLL_SYNC_INTERVAL_SECONDS = 86400  # 24 hours
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+
+state_lock = threading.Lock()
+corridor_base = {}
+latest_telemetry = {}
+latest_scored_bins = []
+stations_master = []
+last_toll_sync_epoch = 0.0
+
+def enrich_payload(telem):
+    """Applies station economics and recalculates 0-100 corridor bin scores."""
+    tolls = corridor_base.get("toll_plazas", [])
+    waypoints = corridor_base.get("route_waypoints", [])
+    stns = telem.get("stations") or [dict(s) for s in stations_master]
+    site_scorer.enrich_station_economics(stns, tolls)
+    bins = site_scorer.score_corridor_bins(stns, tolls, waypoints, step_km=10)
+    telem["stations"] = stns
+    return telem, bins
+
+def load_initial_files():
+    global corridor_base, stations_master, latest_telemetry, latest_scored_bins
+    with open(CORRIDOR_FILE, "r", encoding="utf-8") as f:
+        corridor_base = json.load(f)
+    with open(STATIONS_FILE, "r", encoding="utf-8") as f:
+        stations_master = json.load(f).get("stations", [])
+    if os.path.exists(TELEMETRY_FILE):
+        try:
+            with open(TELEMETRY_FILE, "r", encoding="utf-8") as f:
+                telem = json.load(f)
+        except Exception:
+            telem = {"stations": [dict(s) for s in stations_master], "active_sessions": [], "recent_completed_sessions": [], "metrics": {}}
+    else:
+        telem = {"stations": [dict(s) for s in stations_master], "active_sessions": [], "recent_completed_sessions": [], "metrics": {}}
+
+    latest_telemetry, latest_scored_bins = enrich_payload(telem)
+
+def charger_polling_loop():
+    global latest_telemetry, latest_scored_bins, last_toll_sync_epoch
+    nh19_poller.init_db()
+    cycle = 0
+    tata_cache = {}
+
+    nh19_poller.check_nhai_tis_daily()
+    last_toll_sync_epoch = time.time()
+
+    while True:
+        try:
+            now = time.time()
+            if now - last_toll_sync_epoch >= TOLL_SYNC_INTERVAL_SECONDS:
+                logging.info("Running scheduled 24-hour NHAI TIS toll plaza check...")
+                nh19_poller.check_nhai_tis_daily()
+                last_toll_sync_epoch = now
+
+            if cycle % 2 == 0 or not tata_cache:
+                tata_cache = nh19_poller.fetch_tatapower_batch()
+
+            res = nh19_poller.poll_once(stations_master, tata_cache=tata_cache, poll_chargezone=(cycle % 4 == 0))
+            enriched_res, bins = enrich_payload(res)
+            with state_lock:
+                latest_telemetry = enriched_res
+                latest_scored_bins = bins
+
+            m = enriched_res["metrics"]
+            logging.info(
+                f"[{enriched_res['display_time']}] Cycle {enriched_res['cycle_seconds']}s | "
+                f"Stations: {m['total_stations']} | Guns: {m['total_guns']} | "
+                f"Charging: {m['active_charging']} | Available: {m['available_guns']} | Faulted: {m['faulted_guns']}"
+            )
+            cycle += 1
+        except Exception as e:
+            logging.error(f"Telemetry loop error: {e}")
+
+        time.sleep(POLL_INTERVAL_SECONDS)
+
+class CorridorHTTPHandler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=BASE_DIR, **kwargs)
+
+    def log_message(self, format, *args):
+        pass
+
+    def do_GET(self):
+        path_only = self.path.split("?")[0]
+
+        if path_only == "/healthz":
+            self._serve_json({"status": "ok", "stations": len(stations_master), "port": PORT})
+            return
+
+        if path_only in ("/api/corridor", "/api/corridor/"):
+            with state_lock:
+                payload = dict(corridor_base)
+                telem = dict(latest_telemetry) if latest_telemetry else {}
+                bins = list(latest_scored_bins)
+            payload["charging_stations"] = telem.get("stations", stations_master)
+            payload["telemetry_metrics"] = telem.get("metrics", {})
+            payload["active_sessions"] = telem.get("active_sessions", [])
+            payload["recent_completed_sessions"] = telem.get("recent_completed_sessions", [])
+            payload["scored_corridor_bins"] = bins
+            payload["sync_metadata"] = {
+                "charger_poll_cadence": f"Live every {POLL_INTERVAL_SECONDS}s",
+                "last_charger_poll": telem.get("display_time", "Initializing..."),
+                "cycle_seconds": telem.get("cycle_seconds", 0),
+                "toll_sync": telem.get("toll_sync", {"cadence": "Every 24 hours"})
+            }
+            self._serve_json(payload)
+            return
+
+        if path_only == "/api/live_sessions":
+            with state_lock:
+                telem = dict(latest_telemetry) if latest_telemetry else {}
+            self._serve_json({
+                "timestamp": telem.get("timestamp"),
+                "display_time": telem.get("display_time"),
+                "poll_cadence_seconds": POLL_INTERVAL_SECONDS,
+                "metrics": telem.get("metrics", {}),
+                "count": len(telem.get("active_sessions", [])),
+                "sessions": telem.get("active_sessions", []),
+                "recent_completed_sessions": telem.get("recent_completed_sessions", [])
+            })
+            return
+
+        if path_only == "/api/corridor_scores":
+            with state_lock:
+                bins = list(latest_scored_bins)
+            self._serve_json({"bins": bins})
+            return
+
+        if path_only == "/api/chargers":
+            with state_lock:
+                stns = latest_telemetry.get("stations", stations_master) if latest_telemetry else stations_master
+            self._serve_json(stns)
+            return
+
+        if path_only == "/api/tolls":
+            self._serve_json(corridor_base.get("toll_plazas", []))
+            return
+
+        if path_only == "/api/recommendations":
+            self._serve_json(corridor_base.get("recommended_sites", []))
+            return
+
+        if path_only == "/api/sync":
+            global last_toll_sync_epoch
+            toll_res = nh19_poller.check_nhai_tis_daily()
+            last_toll_sync_epoch = time.time()
+            self._serve_json({
+                "toll_sync": toll_res,
+                "charger_poll_cadence_seconds": POLL_INTERVAL_SECONDS
+            })
+            return
+
+        if path_only in ("/", "/index.html"):
+            self.path = "/index.html"
+            return super().do_GET()
+
+        return super().do_GET()
+
+    def _serve_json(self, payload):
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+        self.wfile.write(body)
+
+def run():
+    load_initial_files()
+    t = threading.Thread(target=charger_polling_loop, daemon=True)
+    t.start()
+    httpd = ThreadingHTTPServer(("0.0.0.0", PORT), CorridorHTTPHandler)
+    logging.info(f"🚀 Kolkata-Delhi NH 19 Real-Time Server running on http://0.0.0.0:{PORT}")
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        httpd.server_close()
+
+if __name__ == "__main__":
+    run()
