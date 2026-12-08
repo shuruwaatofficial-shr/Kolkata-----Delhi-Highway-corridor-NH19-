@@ -43,7 +43,7 @@ CZ_API_KEY = "pk_live_3f9aB2cD4eF5gH6iJ7kL8mN9oP0qR1sT"
 LAST_KNOWN_CONNS = {}
 
 def init_db():
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=15.0)
     cur = conn.cursor()
     cur.execute("""
     CREATE TABLE IF NOT EXISTS port_state (
@@ -105,20 +105,207 @@ def init_db():
         details TEXT
     );
     """)
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS tracker_meta (
+        key TEXT PRIMARY KEY,
+        val TEXT
+    );
+    """)
+    cur.execute("INSERT OR IGNORE INTO tracker_meta (key, val) VALUES ('tracker_started_ts', ?)", (str(time.time()),))
     conn.commit()
     conn.close()
 
 def reset_sessions_db():
     """Clears all historical and active charging session tables for a clean slate."""
     init_db()
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=15.0)
     cur = conn.cursor()
     cur.execute("DELETE FROM port_state;")
     cur.execute("DELETE FROM active_sessions;")
     cur.execute("DELETE FROM completed_sessions;")
     cur.execute("DELETE FROM sqlite_sequence WHERE name IN ('completed_sessions');")
+    cur.execute("INSERT OR REPLACE INTO tracker_meta (key, val) VALUES ('tracker_started_ts', ?)", (str(time.time()),))
     conn.commit()
     conn.close()
+
+def _parse_iso_ts(iso_str):
+    try:
+        return datetime.datetime.fromisoformat(iso_str).timestamp()
+    except Exception:
+        return 0.0
+
+def _fmt_hhmm(iso_str):
+    try:
+        return datetime.datetime.fromisoformat(iso_str).strftime("%d %b %H:%M")
+    except Exception:
+        return str(iso_str or "")
+
+def get_24h_observed_stats(now_ts=None):
+    """Returns real observed session, kWh, and revenue totals strictly over the last 24 hours."""
+    init_db()
+    if now_ts is None:
+        now_ts = time.time()
+    cutoff_24h = now_ts - 86400.0
+    conn = sqlite3.connect(DB_PATH, timeout=15.0)
+    cur = conn.cursor()
+
+    cur.execute("SELECT val FROM tracker_meta WHERE key = 'tracker_started_ts'")
+    row = cur.fetchone()
+    started_ts = float(row[0]) if row else now_ts
+    observed_hours = round(max(0.0, (now_ts - started_ts) / 3600.0), 2)
+    started_iso = datetime.datetime.fromtimestamp(started_ts).strftime("%d %b %H:%M IST")
+
+    by_station = {}
+    def _ensure(sid):
+        if sid not in by_station:
+            by_station[sid] = {"sessions_24h": 0, "completed_24h": 0, "active_now": 0, "kwh_24h": 0.0, "rev_24h_inr": 0.0}
+        return by_station[sid]
+
+    total_completed = 0
+    total_active = 0
+    total_kwh = 0.0
+    total_rev = 0.0
+
+    cur.execute("SELECT station_id, end_time, est_kwh, est_revenue_inr FROM completed_sessions")
+    for sid, end_time, ekwh, rev in cur.fetchall():
+        ets = _parse_iso_ts(end_time)
+        if ets >= cutoff_24h:
+            total_completed += 1
+            ek = float(ekwh or 0.0)
+            rv = float(rev or 0.0)
+            total_kwh += ek
+            total_rev += rv
+            st_d = _ensure(str(sid))
+            st_d["sessions_24h"] += 1
+            st_d["completed_24h"] += 1
+            st_d["kwh_24h"] += ek
+            st_d["rev_24h_inr"] += rv
+
+    cur.execute("SELECT station_id, start_ts, power_kw, tariff_inr FROM active_sessions")
+    for sid, st_ts, kw, tariff in cur.fetchall():
+        s_ts = float(st_ts or now_ts)
+        if s_ts >= cutoff_24h or True:
+            dwell_min = max(0.5, (now_ts - max(s_ts, cutoff_24h)) / 60.0)
+            p_kw = float(kw or 7.4)
+            ek = compute_session_kwh(p_kw, dwell_min, is_ac=(p_kw <= 22.0))
+            rv = round(ek * float(tariff or 21.0), 2)
+            total_active += 1
+            total_kwh += ek
+            total_rev += rv
+            st_d = _ensure(str(sid))
+            st_d["sessions_24h"] += 1
+            st_d["active_now"] += 1
+            st_d["kwh_24h"] += ek
+            st_d["rev_24h_inr"] += rv
+
+    conn.close()
+    for d in by_station.values():
+        d["kwh_24h"] = round(d["kwh_24h"], 2)
+        d["rev_24h_inr"] = round(d["rev_24h_inr"], 2)
+
+    return {
+        "tracker_started_ts": started_ts,
+        "tracker_started_iso": started_iso,
+        "observed_hours": observed_hours,
+        "total_sessions_24h": total_completed + total_active,
+        "completed_24h": total_completed,
+        "active_now": total_active,
+        "total_observed_kwh_24h": round(total_kwh, 1),
+        "total_observed_rev_24h_inr": round(total_rev, 2),
+        "by_station": by_station,
+    }
+
+def get_station_24h_history(station_id):
+    """Returns last-24h session count, kWh, revenue, and chronological session logs for one station."""
+    init_db()
+    now_ts = time.time()
+    cutoff_24h = now_ts - 86400.0
+    sid_str = str(station_id)
+    conn = sqlite3.connect(DB_PATH, timeout=15.0)
+    cur = conn.cursor()
+
+    cur.execute("SELECT val FROM tracker_meta WHERE key = 'tracker_started_ts'")
+    row = cur.fetchone()
+    started_ts = float(row[0]) if row else now_ts
+    observed_hours = round(max(0.0, (now_ts - started_ts) / 3600.0), 2)
+
+    logs = []
+    tot_kwh = 0.0
+    tot_rev = 0.0
+    active_cnt = 0
+    comp_cnt = 0
+
+    cur.execute("""
+        SELECT port_label, start_time, start_ts, power_kw, tariff_inr, start_soc, current_soc
+        FROM active_sessions WHERE station_id = ?
+        ORDER BY start_ts DESC
+    """, (sid_str,))
+    for plabel, st_iso, st_ts, kw, tariff, s_soc, c_soc in cur.fetchall():
+        s_ts = float(st_ts or now_ts)
+        dwell_min = round(max(0.1, (now_ts - s_ts) / 60.0), 1)
+        p_kw = float(kw or 7.4)
+        ek = compute_session_kwh(p_kw, max(0.5, (now_ts - max(s_ts, cutoff_24h)) / 60.0), is_ac=(p_kw <= 22.0))
+        tar = float(tariff or 21.0)
+        rv = round(ek * tar, 2)
+        active_cnt += 1
+        tot_kwh += ek
+        tot_rev += rv
+        logs.append({
+            "status": "CHARGING",
+            "port_label": plabel,
+            "start_display": _fmt_hhmm(st_iso),
+            "end_display": "Active Now",
+            "duration_minutes": dwell_min,
+            "power_kw": p_kw,
+            "kwh": ek,
+            "tariff_inr": tar,
+            "revenue_inr": rv,
+            "start_soc": s_soc,
+            "stop_soc": c_soc,
+            "_sort_ts": s_ts,
+        })
+
+    cur.execute("""
+        SELECT port_label, start_time, end_time, duration_minutes, est_kwh, power_kw, tariff_inr, est_revenue_inr, start_soc, stop_soc
+        FROM completed_sessions WHERE station_id = ?
+        ORDER BY id DESC
+    """, (sid_str,))
+    for plabel, st_iso, end_iso, d_min, ekwh, kw, tariff, rev, s_soc, stop_soc in cur.fetchall():
+        ets = _parse_iso_ts(end_iso)
+        if ets < cutoff_24h:
+            continue
+        ek = float(ekwh or 0.0)
+        rv = float(rev or 0.0)
+        comp_cnt += 1
+        tot_kwh += ek
+        tot_rev += rv
+        logs.append({
+            "status": "COMPLETED",
+            "port_label": plabel,
+            "start_display": _fmt_hhmm(st_iso),
+            "end_display": _fmt_hhmm(end_iso),
+            "duration_minutes": float(d_min or 0.0),
+            "power_kw": float(kw or 0.0),
+            "kwh": round(ek, 2),
+            "tariff_inr": float(tariff or 21.0),
+            "revenue_inr": round(rv, 2),
+            "start_soc": s_soc,
+            "stop_soc": stop_soc,
+            "_sort_ts": ets,
+        })
+
+    conn.close()
+    logs.sort(key=lambda x: x.pop("_sort_ts", 0.0), reverse=True)
+    return {
+        "station_id": sid_str,
+        "observed_hours": observed_hours,
+        "sessions_24h": active_cnt + comp_cnt,
+        "active_now": active_cnt,
+        "completed_24h": comp_cnt,
+        "kwh_24h": round(tot_kwh, 2),
+        "rev_24h_inr": round(tot_rev, 2),
+        "logs": logs,
+    }
 
 def get_cz_token(force_refresh=False):
     if not force_refresh and os.path.exists(CZ_TOKEN_FILE):
@@ -341,7 +528,7 @@ def check_nhai_tis_daily():
         details = f"tis.nhai.gov.in unreachable from host ({e}); using verified NHAI TIS baseline."
 
     try:
-        conn = sqlite3.connect(DB_PATH)
+        conn = sqlite3.connect(DB_PATH, timeout=15.0)
         conn.execute(
             "INSERT INTO toll_sync_log (checked_at, source_url, status, details) VALUES (?, ?, ?, ?)",
             (now_str, url, status, details)
@@ -434,7 +621,7 @@ def poll_once(stations, tata_cache=None, poll_chargezone=True):
                 pass
 
     # Persist real state & dwell durations in SQLite
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=15.0)
     cur = conn.cursor()
 
     total_guns = 0
@@ -620,7 +807,8 @@ def poll_once(stations, tata_cache=None, poll_chargezone=True):
         st_out["connectors"] = stn_conns_out
         stations_out.append(st_out)
 
-    cur.execute("SELECT id, station_name, chainage_km, cpo, port_label, start_time, end_time, duration_minutes, est_kwh, power_kw, tariff_inr, est_revenue_inr, start_soc, stop_soc FROM completed_sessions ORDER BY id DESC LIMIT 30")
+    cutoff_iso = datetime.datetime.fromtimestamp(now_ts - 86400.0).isoformat()
+    cur.execute("SELECT id, station_name, chainage_km, cpo, port_label, start_time, end_time, duration_minutes, est_kwh, power_kw, tariff_inr, est_revenue_inr, start_soc, stop_soc FROM completed_sessions WHERE end_time >= ? ORDER BY id DESC LIMIT 30", (cutoff_iso,))
     recent_completed = [{
         "id": r[0], "station_name": r[1], "chainage_km": r[2], "cpo": r[3],
         "port_label": r[4], "start_time": r[5], "end_time": r[6],

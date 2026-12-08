@@ -64,8 +64,9 @@ def classify_speed_tier(station):
         return "3: DC 50-99kW"
     return "4: DC 100kW+"
 
-def enrich_station_economics(stations, toll_plazas):
-    """Attaches transparent daily utilization & revenue estimates to each station."""
+def enrich_station_economics(stations, toll_plazas, obs_24h_summary=None):
+    """Attaches modeled economics AND genuine last-24h observed SQLite station telemetry."""
+    by_stn = (obs_24h_summary or {}).get("by_station", {})
     for st in stations:
         km = float(st.get("chainage_km") or 0.0)
         daily_cars = interpolate_daily_cars(km, toll_plazas)
@@ -107,13 +108,67 @@ def enrich_station_economics(stations, toll_plazas):
         est_rev = round(est_kwh * tariff, 2)
         est_rev_per_charger = round(est_rev / total_guns, 2)
 
+        sid = str(st.get("station_id") or st.get("id") or "")
+        obs_d = by_stn.get(sid, {})
+
         st["speed_tier"] = speed_tier
         st["nearest_daily_cars"] = daily_cars
         st["est_sessions_per_day"] = est_sessions
         st["est_kwh_per_day"] = est_kwh
         st["est_rev_per_day_inr"] = est_rev
         st["est_rev_per_charger_inr"] = est_rev_per_charger
+        st["obs_sessions_24h"] = int(obs_d.get("sessions_24h", 0))
+        st["obs_kwh_24h"] = round(float(obs_d.get("kwh_24h", 0.0)), 2)
+        st["obs_rev_24h_inr"] = round(float(obs_d.get("rev_24h_inr", 0.0)), 2)
     return stations
+
+def evaluate_24h_calibration(stations, obs_24h_summary):
+    """
+    Compares corridor-wide modeled Est. Revenue/Day against real observed 24h revenue.
+    After 24.0h of continuous observation, keeps Est. Revenue ONLY if similarity >= 90%.
+    """
+    obs = obs_24h_summary or {}
+    observed_hours = round(float(obs.get("observed_hours", 0.0)), 2)
+    total_modeled_rev = round(sum(float(s.get("est_rev_per_day_inr") or 0.0) for s in stations), 2)
+    total_modeled_kwh = round(sum(float(s.get("est_kwh_per_day") or 0.0) for s in stations), 1)
+    total_obs_rev = round(float(obs.get("total_observed_rev_24h_inr", 0.0)), 2)
+    total_obs_kwh = round(float(obs.get("total_observed_kwh_24h", 0.0)), 1)
+    total_obs_sessions = int(obs.get("total_sessions_24h", 0))
+
+    if total_obs_rev > 0:
+        similarity_pct = round(max(0.0, (1.0 - abs(total_modeled_rev - total_obs_rev) / total_obs_rev) * 100.0), 1)
+    else:
+        similarity_pct = 0.0 if total_modeled_rev > 0 else 100.0
+
+    if observed_hours < 24.0:
+        status = "CALIBRATING_24H"
+        show_est_revenue = True
+        verdict = f"Pre-24h Calibration ({observed_hours:.1f}h / 24.0h observed). Model will be kept after 24h only if >=90% match to real 24h earnings."
+    elif similarity_pct >= 90.0:
+        status = "CALIBRATED_VERIFIED"
+        show_est_revenue = True
+        verdict = f"Verified after {observed_hours:.1f}h: Model matches real 24h earnings at {similarity_pct}% (>=90% threshold)."
+    else:
+        status = "EST_REMOVED_BELOW_90"
+        show_est_revenue = False
+        verdict = f"Model suppressed after {observed_hours:.1f}h ({similarity_pct}% vs >=90% required). Showing 100% real 24h observed telemetry only."
+
+    return {
+        "status": status,
+        "show_est_revenue": show_est_revenue,
+        "threshold_pct": 90.0,
+        "observed_hours": observed_hours,
+        "tracker_started_iso": obs.get("tracker_started_iso", ""),
+        "similarity_pct": similarity_pct,
+        "total_modeled_rev_inr": total_modeled_rev if show_est_revenue else None,
+        "total_modeled_kwh": total_modeled_kwh if show_est_revenue else None,
+        "total_observed_rev_24h_inr": total_obs_rev,
+        "total_observed_kwh_24h": total_obs_kwh,
+        "total_observed_sessions_24h": total_obs_sessions,
+        "active_now": int(obs.get("active_now", 0)),
+        "completed_24h": int(obs.get("completed_24h", 0)),
+        "verdict": verdict,
+    }
 
 def score_corridor_bins(stations, toll_plazas, waypoints, step_km=10):
     """

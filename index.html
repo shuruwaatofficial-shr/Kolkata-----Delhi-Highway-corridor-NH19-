@@ -188,15 +188,65 @@
     .bar-bg { width: 100%; height: 4px; background: rgba(255, 255, 255, 0.06); border-radius: 2px; overflow: hidden; }
     .bar-fg { height: 100%; border-radius: 2px; transition: width 0.25s ease; }
 
-    /* FLOATING SPATIAL DRAW DOCK (Sharp Monochrome Dock) */
+    /* FLOATING TOP HUD: SPATIAL DRAW DOCK + ROUTE CHARGER SEARCH */
+    .map-hud-top {
+      position: absolute; top: 62px; left: 332px; right: 416px; z-index: 998;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+      pointer-events: none; transition: left 0.25s ease, right 0.25s ease;
+    }
+    .map-hud-top.shifted-left { left: 158px; }
+    .map-hud-top.shifted-right { right: 16px; }
+
     .draw-dock {
-      position: absolute; top: 62px; left: 332px; z-index: 998; height: 34px;
+      height: 34px; pointer-events: auto;
       background: var(--bg-surface); backdrop-filter: blur(12px);
       border: 1px solid var(--border-hairline); border-radius: 5px;
       padding: 0 6px; display: flex; align-items: center; gap: 4px;
-      transition: left 0.25s ease;
     }
-    .draw-dock.shifted { left: 158px; }
+
+    .route-search-wrap {
+      position: relative; width: 256px; max-width: 100%; pointer-events: auto; flex-shrink: 1;
+    }
+    .route-search-box {
+      height: 34px; background: var(--bg-surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline); border-radius: 5px;
+      padding: 0 8px; display: flex; align-items: center; gap: 6px;
+    }
+    .route-search-box:focus-within { border-color: rgba(45, 212, 191, 0.55); }
+    .route-search-box input {
+      flex: 1; min-width: 0; background: transparent; border: none; outline: none;
+      color: var(--text-primary); font-size: 11.5px; font-family: 'Inter', sans-serif;
+    }
+    .route-search-box input::placeholder { color: var(--text-tertiary); }
+    .search-drop {
+      position: absolute; top: 38px; left: 0; right: 0; max-height: 320px; overflow-y: auto;
+      background: rgba(11, 13, 17, 0.98); border: 1px solid var(--border-strong);
+      border-radius: 5px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7); display: none; z-index: 1050;
+    }
+    .search-drop.open { display: block; }
+    .search-row {
+      padding: 7px 10px; border-bottom: 1px solid var(--border-hairline); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    }
+    .search-row:hover { background: var(--bg-hover); }
+    .search-foot {
+      padding: 6px 10px; background: rgba(45, 212, 191, 0.08); color: var(--accent-teal);
+      font-size: 10.5px; font-family: 'JetBrains Mono', monospace; cursor: pointer; text-align: center;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .search-foot:hover { background: rgba(45, 212, 191, 0.14); }
+
+    .calib-card {
+      padding: 8px 9px; border-radius: 5px; margin-bottom: 8px;
+      border: 1px solid var(--border-hairline); background: rgba(255, 255, 255, 0.025);
+    }
+    .calib-card.removed { border-color: rgba(224, 82, 82, 0.4); background: rgba(224, 82, 82, 0.07); }
+    .calib-card.verified { border-color: rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.07); }
+    .hist-wrap { margin-top: 8px; border-top: 1px solid var(--border-hairline); padding-top: 7px; }
+    .hist-row {
+      padding: 5px 7px; border: 1px solid var(--border-hairline); border-radius: 4px;
+      background: rgba(255, 255, 255, 0.02); margin-top: 4px; font-size: 10px;
+    }
 
     .tool-btn {
       height: 24px; padding: 0 8px; border-radius: 4px; border: 1px solid transparent;
@@ -403,14 +453,23 @@
         <button class="reset-sm" id="clear-scope-btn" onclick="clearAllFilters()" style="display: none;">Reset</button>
       </div>
 
-      <div class="metric-block">
-        <div class="metric-label">Avg Est. Revenue / Day per Station</div>
+      <div class="calib-card" id="calib-banner-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+          <span style="font-size:9.5px;font-weight:700;letter-spacing:0.3px;color:var(--accent-teal);" id="calib-badge">24H CALIBRATION GATE</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-secondary);" id="calib-hours">0.0h / 24h</span>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-primary);margin-bottom:2px;" id="calib-real-line">Real 24h: ₹0 • 0 sess • 0 kWh</div>
+        <div style="font-size:10px;color:var(--text-tertiary);line-height:1.35;" id="calib-verdict">Checking 24h accuracy (>=90% match required)...</div>
+      </div>
+
+      <div class="metric-block" id="est-rev-card-1">
+        <div class="metric-label" id="kpi-rev-station-lbl">Est. Model Rev / Day per Station</div>
         <div class="metric-val" id="kpi-rev-station">₹0</div>
         <div class="metric-sub" id="kpi-kwh-station">0 kWh/d • 0 active</div>
       </div>
 
-      <div class="metric-block">
-        <div class="metric-label">Avg Est. Revenue / Day per Gun</div>
+      <div class="metric-block" id="est-rev-card-2">
+        <div class="metric-label" id="kpi-rev-gun-lbl">Est. Model Rev / Day per Gun</div>
         <div class="metric-val" id="kpi-rev-gun">₹0</div>
         <div class="metric-sub" id="kpi-total-rev">Pool: ₹0 / day</div>
       </div>
@@ -436,40 +495,55 @@
         <div id="chart-cpo-bars"></div>
       </div>
 
-      <div class="chart-card">
+      <div class="chart-card" id="chart-rev-card">
         <div class="chart-head"><span>Est. Daily Revenue Bracket</span><span style="color:var(--text-tertiary);font-weight:400;">Stations</span></div>
         <div id="chart-rev-bars"></div>
       </div>
     </div>
   </aside>
 
-  <!-- FLOATING SPATIAL & 2-POINT STRETCH DOCK -->
-  <div class="draw-dock" id="map-draw-dock">
-    <button class="tool-btn active" id="tool-pan" onclick="setDrawTool('pan')">
-      <svg class="ico" viewBox="0 0 24 24"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
-      Select
-    </button>
-    <button class="tool-btn" id="tool-rect" onclick="setDrawTool('rect')">
-      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/></svg>
-      Box
-    </button>
-    <button class="tool-btn" id="tool-poly" onclick="setDrawTool('poly')">
-      <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 22 8.5 18 21 6 21 2 8.5 12 2"/></svg>
-      Polygon
-    </button>
-    <button class="tool-btn" id="tool-ruler" onclick="setDrawTool('ruler')">
-      <svg class="ico" viewBox="0 0 24 24"><path d="M2 12h20M6 8v8M18 8v8"/></svg>
-      Stretch Margin
-    </button>
+  <!-- FLOATING SPATIAL & ROUTE SEARCH HUD -->
+  <div class="map-hud-top" id="map-hud-top">
+    <div class="draw-dock" id="map-draw-dock">
+      <button class="tool-btn active" id="tool-pan" onclick="setDrawTool('pan')">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+        Select
+      </button>
+      <button class="tool-btn" id="tool-rect" onclick="setDrawTool('rect')">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/></svg>
+        Box
+      </button>
+      <button class="tool-btn" id="tool-poly" onclick="setDrawTool('poly')">
+        <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 22 8.5 18 21 6 21 2 8.5 12 2"/></svg>
+        Polygon
+      </button>
+      <button class="tool-btn" id="tool-ruler" onclick="setDrawTool('ruler')">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M2 12h20M6 8v8M18 8v8"/></svg>
+        Stretch Margin
+      </button>
 
-    <div class="margin-wrap" id="margin-slider-wrap">
-      <span>±</span>
-      <input type="range" id="stretch-margin-km" min="2" max="30" value="8" oninput="updateMarginValue(this.value)">
-      <span id="stretch-margin-label" style="color: var(--accent-teal);">8 km</span>
+      <div class="margin-wrap" id="margin-slider-wrap">
+        <span>±</span>
+        <input type="range" id="stretch-margin-km" min="2" max="30" value="8" oninput="updateMarginValue(this.value)">
+        <span id="stretch-margin-label" style="color: var(--accent-teal);">8 km</span>
+      </div>
+
+      <button class="reset-sm" id="finish-poly-btn" onclick="finishPolyDraw()" style="display:none;color:var(--accent-teal);border-color:rgba(45,212,191,0.45);">Finish</button>
+      <button class="reset-sm" id="clear-draw-btn" onclick="clearSpatialSelection()" style="display:none;color:var(--accent-coral);border-color:rgba(224,82,82,0.4);">Clear</button>
     </div>
 
-    <button class="reset-sm" id="finish-poly-btn" onclick="finishPolyDraw()" style="display:none;color:var(--accent-teal);border-color:rgba(45,212,191,0.45);">Finish</button>
-    <button class="reset-sm" id="clear-draw-btn" onclick="clearSpatialSelection()" style="display:none;color:var(--accent-coral);border-color:rgba(224,82,82,0.4);">Clear</button>
+    <div class="route-search-wrap" id="route-search-wrap">
+      <div class="route-search-box">
+        <svg class="ico" style="color:var(--text-tertiary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="route-charger-search" placeholder="Search 539 chargers, CPO, city, KM..."
+               oninput="onRouteSearchInput(this.value)" onfocus="onRouteSearchInput(this.value)"
+               onkeydown="if(event.key==='Enter'){applyRouteSearchToMap(this.value);} else if(event.key==='Escape'){closeRouteSearchDrop();}">
+        <button class="icon-btn" id="route-search-clear" onclick="clearRouteSearch()" style="display:none;width:18px;height:18px;" title="Clear search">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="search-drop" id="route-search-dropdown"></div>
+    </div>
   </div>
   <div class="draw-hint" id="draw-hint-pill"></div>
 
@@ -597,7 +671,7 @@
     let markersMap = {};
 
     let showDcFastOnly = false;
-    let activeSpeedFilter = null, activeCpoFilter = null, activeRevFilter = null;
+    let activeSpeedFilter = null, activeCpoFilter = null, activeRevFilter = null, activeSearchFilter = '';
     let currentDrawTool = 'pan';
     let spatialPolygon = null, rulerPoints = [], rulerLabels = [null, null], rulerMarginKm = 8;
     let isDrawingRect = false, rectStart = null, activeRect = null, isMovingRect = false, rectMoveStart = null;
@@ -845,6 +919,80 @@
       return '₹4,000+';
     }
 
+    function showEstRevenue() {
+      const cal = corridorData && corridorData.revenue_calibration;
+      return !cal || cal.show_est_revenue !== false;
+    }
+
+    function matchStationQuery(cs, q) {
+      if (!q) return true;
+      const hay = `${cs.name||''} ${cs.cpo||''} ${cs.address||''} ${cs.state||''} ${cs.speed_tier||''} km ${cs.chainage_km}`.toLowerCase();
+      return q.split(/\s+/).filter(Boolean).every(tok => hay.includes(tok));
+    }
+
+    function onRouteSearchInput(val) {
+      const q = (val || '').trim().toLowerCase();
+      document.getElementById('route-search-clear').style.display = (val && val.length > 0) ? 'inline-flex' : 'none';
+      const drop = document.getElementById('route-search-dropdown');
+      if (!corridorData || !corridorData.charging_stations || !q) { drop.classList.remove('open'); return; }
+      const matches = corridorData.charging_stations.filter(cs => matchStationQuery(cs, q));
+      if (!matches.length) {
+        drop.innerHTML = `<div style="padding:10px;font-size:11px;color:var(--text-tertiary);">No NH 19 chargers match "${val}"</div>`;
+        drop.classList.add('open'); return;
+      }
+      drop.innerHTML = matches.slice(0, 14).map(cs => {
+        const sid = cs.station_id || cs.id;
+        const stCol = cs.charging_sockets > 0 ? 'var(--accent-amber)' : cs.available_sockets > 0 ? 'var(--accent-emerald)' : 'var(--accent-coral)';
+        const obsBadge = (cs.obs_sessions_24h || 0) > 0 ? ` • ${cs.obs_sessions_24h} sess/24h` : '';
+        return `<div class="search-row" onclick="selectSearchStation('${sid.replace(/'/g, "\\'")}')">
+          <div style="min-width:0;">
+            <div style="font-size:11px;font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${cs.name}</div>
+            <div style="font-size:9.5px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;">KM ${cs.chainage_km} • ${cs.cpo} • ${cs.power_kw} kW${obsBadge}</div>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:${stCol};white-space:nowrap;">${cs.available_sockets + cs.charging_sockets}/${cs.total_sockets} ok</span>
+        </div>`;
+      }).join('') + `<div class="search-foot" onclick="applyRouteSearchToMap(document.getElementById('route-charger-search').value)">Filter map to all ${matches.length} matches ↵</div>`;
+      drop.classList.add('open');
+    }
+
+    function closeRouteSearchDrop() {
+      const d = document.getElementById('route-search-dropdown');
+      if (d) d.classList.remove('open');
+    }
+
+    function selectSearchStation(sid) {
+      closeRouteSearchDrop();
+      if (!layerVisibility.chargers) toggleLayer('chargers');
+      if (activeSearchFilter) { activeSearchFilter = ''; applyFilters(); }
+      const cs = (corridorData.charging_stations || []).find(s => (s.station_id || s.id) === sid);
+      const mk = markersMap['cs_' + sid];
+      if (cs) map.setView([cs.lat, cs.lng], 15, { animate: false });
+      if (mk) setTimeout(() => mk.openPopup(), 40);
+    }
+
+    function applyRouteSearchToMap(val) {
+      activeSearchFilter = (val || '').trim().toLowerCase();
+      closeRouteSearchDrop();
+      if (!layerVisibility.chargers) toggleLayer('chargers');
+      applyFilters();
+      const matched = getFilteredStations();
+      if (matched.length === 1) selectSearchStation(matched[0].station_id || matched[0].id);
+      else if (matched.length > 1) map.fitBounds(L.latLngBounds(matched.map(s => [s.lat, s.lng])), { paddingTopLeft: [336, 100], paddingBottomRight: [406, 90], maxZoom: 12 });
+    }
+
+    function clearRouteSearch() {
+      document.getElementById('route-charger-search').value = '';
+      document.getElementById('route-search-clear').style.display = 'none';
+      activeSearchFilter = '';
+      closeRouteSearchDrop();
+      applyFilters();
+    }
+
+    document.addEventListener('click', e => {
+      const wrap = document.getElementById('route-search-wrap');
+      if (wrap && !wrap.contains(e.target)) closeRouteSearchDrop();
+    });
+
     function getFilteredStations() {
       if (!corridorData || !corridorData.charging_stations) return [];
       return corridorData.charging_stations.filter(cs => {
@@ -852,15 +1000,56 @@
         if (activeSpeedFilter && cs.speed_tier !== activeSpeedFilter) return false;
         if (activeCpoFilter && cs.cpo !== activeCpoFilter) return false;
         if (activeRevFilter && getRevBucket(cs.est_rev_per_day_inr || 0) !== activeRevFilter) return false;
+        if (activeSearchFilter && !matchStationQuery(cs, activeSearchFilter)) return false;
         if (spatialPolygon && !pointInPolygon(cs.lat, cs.lng, spatialPolygon)) return false;
         return true;
       });
+    }
+
+    async function loadStation24hHistory(sid) {
+      const box = document.getElementById('stn-24h-' + sid);
+      if (!box) return;
+      try {
+        const d = await (await fetch('/api/station_history/' + encodeURIComponent(sid))).json();
+        const logsHtml = (d.logs && d.logs.length)
+          ? d.logs.slice(0, 20).map(l => {
+              const tagCls = l.status === 'CHARGING' ? 'st-chg' : 'st-avl';
+              const tagTxt = l.status === 'CHARGING' ? 'LIVE NOW' : 'DONE';
+              const socTxt = (l.start_soc || l.stop_soc) ? ` • SOC ${l.start_soc||'?'}→${l.stop_soc||'?'}%` : '';
+              return `<div class="hist-row">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <strong style="color:var(--text-primary);">${l.port_label}</strong>
+                  <span class="st-tag ${tagCls}">${tagTxt}</span>
+                </div>
+                <div style="color:var(--text-secondary);font-family:'JetBrains Mono',monospace;margin-top:2px;">${l.start_display} → ${l.end_display} (${l.duration_minutes}m)</div>
+                <div style="display:flex;justify-content:space-between;color:var(--accent-emerald);font-family:'JetBrains Mono',monospace;margin-top:2px;">
+                  <span>${l.kwh} kWh${socTxt}</span><span>₹${Math.round(l.revenue_inr).toLocaleString()}</span>
+                </div>
+              </div>`;
+            }).join('')
+          : `<div style="font-size:10px;color:var(--text-tertiary);margin-top:4px;">0 sessions recorded in last 24h (tracked ${d.observed_hours}h / 24h).</div>`;
+        box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="font-size:10px;font-weight:700;color:var(--accent-teal);letter-spacing:0.3px;">LAST 24H HISTORY</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-secondary);">${d.sessions_24h} sess (${d.active_now} live • ${d.completed_24h} done)</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;font-family:'JetBrains Mono',monospace;font-size:9.5px;margin-bottom:4px;">
+            <div style="padding:3px 5px;background:rgba(255,255,255,0.03);border-radius:3px;"><div style="color:var(--text-tertiary);font-size:8.5px;">24H SESS</div><strong>${d.sessions_24h}</strong></div>
+            <div style="padding:3px 5px;background:rgba(255,255,255,0.03);border-radius:3px;"><div style="color:var(--text-tertiary);font-size:8.5px;">24H KWH</div><strong>${d.kwh_24h}</strong></div>
+            <div style="padding:3px 5px;background:rgba(255,255,255,0.03);border-radius:3px;"><div style="color:var(--text-tertiary);font-size:8.5px;">24H REAL ₹</div><strong style="color:var(--accent-emerald);">₹${Math.round(d.rev_24h_inr).toLocaleString()}</strong></div>
+          </div>
+          <div style="max-height:140px;overflow-y:auto;">${logsHtml}</div>`;
+        const mk = markersMap['cs_' + sid];
+        if (mk && mk.getPopup() && mk.isPopupOpen()) mk.getPopup().update();
+      } catch (e) {
+        box.innerHTML = `<div style="font-size:10px;color:var(--text-tertiary);">Unable to load 24h session logs.</div>`;
+      }
     }
 
     function renderChargerMarkers() {
       if (layers.chargers) map.removeLayer(layers.chargers);
       layers.chargers = L.layerGroup();
       if (layerVisibility.chargers) layers.chargers.addTo(map);
+      const showEst = showEstRevenue();
 
       getFilteredStations().forEach(cs => {
         const sid = cs.station_id || cs.id;
@@ -881,7 +1070,8 @@
         }).addTo(layers.chargers);
         markersMap['cs_' + sid] = m;
 
-        m.bindTooltip(`<strong>${cs.name}</strong><br>${cs.cpo} • ${cs.speed_tier} • Est ₹${Math.round(cs.est_rev_per_day_inr||0).toLocaleString()}/d`, { direction: 'top' });
+        const ttExtra = showEst ? ` • Est ₹${Math.round(cs.est_rev_per_day_inr||0).toLocaleString()}/d` : ` • 24h: ${cs.obs_sessions_24h||0} sess / ₹${Math.round(cs.obs_rev_24h_inr||0).toLocaleString()}`;
+        m.bindTooltip(`<strong>${cs.name}</strong><br>${cs.cpo} • ${cs.speed_tier}${ttExtra}`, { direction: 'top' });
 
         let gunsHtml = '';
         (cs.connectors || []).forEach(g => {
@@ -893,14 +1083,54 @@
           gunsHtml += `<div class="bay-row"><div class="bay-top"><span style="font-weight:600;">${g.label || g.port_id} (${g.power_kw}kW ${g.mode})</span><span class="st-tag ${cls}">${stTxt}</span></div>${socLine}<div style="font-size:10px;color:var(--text-secondary);margin-top:2px;">Tariff: ${g.tariff_display || '₹21/kWh'}</div></div>`;
         });
 
-        m.bindPopup(`<div style="max-height:340px;overflow-y:auto;"><div style="font-size:10px;color:var(--accent-teal);font-weight:600;">${cs.cpo.toUpperCase()} • KM ${cs.chainage_km}</div><div style="font-size:12.5px;font-weight:600;margin:2px 0;">${cs.name}</div><div style="font-size:10px;color:var(--text-tertiary);margin-bottom:4px;">${cs.address || cs.state}</div><table class="spec-tbl"><tr><td>Speed Tier</td><td>${cs.speed_tier}</td></tr><tr><td>Bays (Avl / Chg / Flt)</td><td>${cs.available_sockets} / ${cs.charging_sockets} / ${cs.faulted_sockets}</td></tr><tr><td>Max Power &amp; Price</td><td>${cs.power_kw} kW • ${cs.tariff_display || '₹21/kWh'}</td></tr><tr><td>Est. kWh / Day</td><td>${cs.est_kwh_per_day || 0} kWh</td></tr><tr><td>Est. Revenue / Day</td><td style="color:var(--accent-emerald);">₹${Math.round(cs.est_rev_per_day_inr || 0).toLocaleString()}</td></tr><tr><td>Est. Rev / Gun</td><td>₹${Math.round(cs.est_rev_per_charger_inr || 0).toLocaleString()}</td></tr></table>${gunsHtml}</div>`);
+        const estRows = showEst
+          ? `<tr><td>Est. Model kWh / Day</td><td>${cs.est_kwh_per_day || 0} kWh</td></tr><tr><td>Est. Model Rev / Day</td><td style="color:var(--accent-emerald);">₹${Math.round(cs.est_rev_per_day_inr || 0).toLocaleString()}</td></tr><tr><td>Est. Model Rev / Gun</td><td>₹${Math.round(cs.est_rev_per_charger_inr || 0).toLocaleString()}</td></tr>`
+          : '';
+
+        const popNode = document.createElement('div');
+        popNode.style.cssText = 'max-height:375px;overflow-y:auto;';
+        popNode.innerHTML = `<div style="font-size:10px;color:var(--accent-teal);font-weight:600;">${cs.cpo.toUpperCase()} • KM ${cs.chainage_km}</div><div style="font-size:12.5px;font-weight:600;margin:2px 0;">${cs.name}</div><div style="font-size:10px;color:var(--text-tertiary);margin-bottom:4px;">${cs.address || cs.state}</div><table class="spec-tbl"><tr><td>Speed Tier</td><td>${cs.speed_tier}</td></tr><tr><td>Bays (Avl / Chg / Flt)</td><td>${cs.available_sockets} / ${cs.charging_sockets} / ${cs.faulted_sockets}</td></tr><tr><td>Max Power &amp; Price</td><td>${cs.power_kw} kW • ${cs.tariff_display || '₹21/kWh'}</td></tr>${estRows}</table>${gunsHtml}<div class="hist-wrap" id="stn-24h-${sid}"><div style="font-size:10px;color:var(--accent-teal);font-family:'JetBrains Mono',monospace;">Loading last 24h session history...</div></div>`;
+        m.bindPopup(popNode, { autoPanPaddingTopLeft: [340, 130], autoPanPaddingBottomRight: [420, 95] });
+        m.on('popupopen', () => loadStation24hHistory(sid));
       });
+    }
+
+    function renderCalibrationBanner(stns) {
+      const cal = corridorData.revenue_calibration || {};
+      const card = document.getElementById('calib-banner-card');
+      const badge = document.getElementById('calib-badge');
+      const hrs = document.getElementById('calib-hours');
+      const realLine = document.getElementById('calib-real-line');
+      const verdict = document.getElementById('calib-verdict');
+
+      const scopedObsRev = Math.round(stns.reduce((a, s) => a + (s.obs_rev_24h_inr || 0), 0));
+      const scopedObsKwh = Math.round(stns.reduce((a, s) => a + (s.obs_kwh_24h || 0), 0) * 10) / 10;
+      const scopedObsSess = stns.reduce((a, s) => a + (s.obs_sessions_24h || 0), 0);
+
+      card.classList.remove('removed', 'verified');
+      hrs.innerText = `${(cal.observed_hours || 0).toFixed(1)}h / 24h`;
+      realLine.innerText = `Real 24h: ₹${scopedObsRev.toLocaleString()} • ${scopedObsSess} sess • ${scopedObsKwh} kWh`;
+
+      if (cal.status === 'CALIBRATED_VERIFIED') {
+        card.classList.add('verified');
+        badge.innerText = `CALIBRATED (${cal.similarity_pct}% MATCH)`;
+        badge.style.color = 'var(--accent-emerald)';
+      } else if (cal.status === 'EST_REMOVED_BELOW_90') {
+        card.classList.add('removed');
+        badge.innerText = `MODEL REMOVED (${cal.similarity_pct}% < 90%)`;
+        badge.style.color = 'var(--accent-coral)';
+      } else {
+        badge.innerText = '24H CALIBRATION PENDING';
+        badge.style.color = 'var(--accent-amber)';
+      }
+      verdict.innerText = cal.verdict || '';
     }
 
     function recomputeStudioAnalytics() {
       const stns = getFilteredStations();
       const totalStns = stns.length;
-      let totalGuns = 0, workingGuns = 0, faultGuns = 0, chgGuns = 0, sumKwh = 0, sumRev = 0;
+      const showEst = showEstRevenue();
+      let totalGuns = 0, workingGuns = 0, faultGuns = 0, chgGuns = 0, sumKwh = 0, sumRev = 0, sumObsRev = 0, sumObsKwh = 0;
       const speedCounts = { '1: AC only (<=22kW)': 0, '2: DC 24-49kW': 0, '3: DC 50-99kW': 0, '4: DC 100kW+': 0 };
       const cpoCounts = {};
       const revCounts = { '₹0 (Faulted/Offline)': 0, '₹1 - ₹1,500': 0, '₹1,500 - ₹4,000': 0, '₹4,000+': 0 };
@@ -912,26 +1142,44 @@
         chgGuns += (s.charging_sockets || 0);
         sumKwh += (s.est_kwh_per_day || 0);
         sumRev += (s.est_rev_per_day_inr || 0);
+        sumObsRev += (s.obs_rev_24h_inr || 0);
+        sumObsKwh += (s.obs_kwh_24h || 0);
         if (speedCounts[s.speed_tier] !== undefined) speedCounts[s.speed_tier]++;
         cpoCounts[s.cpo] = (cpoCounts[s.cpo] || 0) + 1;
         revCounts[getRevBucket(s.est_rev_per_day_inr || 0)]++;
       });
 
-      document.getElementById('kpi-rev-station').innerText = `₹${(totalStns ? Math.round(sumRev / totalStns) : 0).toLocaleString()}`;
-      document.getElementById('kpi-kwh-station').innerText = `${(totalStns ? (sumKwh / totalStns).toFixed(1) : 0)} kWh/d • ${chgGuns} live`;
-      document.getElementById('kpi-rev-gun').innerText = `₹${(totalGuns ? Math.round(sumRev / totalGuns) : 0).toLocaleString()}`;
-      document.getElementById('kpi-total-rev').innerText = `Pool: ₹${Math.round(sumRev).toLocaleString()}/d (${Math.round(sumKwh).toLocaleString()} kWh)`;
+      renderCalibrationBanner(stns);
+
+      const card1 = document.getElementById('est-rev-card-1'), card2 = document.getElementById('est-rev-card-2'), revChartCard = document.getElementById('chart-rev-card');
+      if (showEst) {
+        document.getElementById('kpi-rev-station-lbl').innerText = 'Est. Model Rev / Day per Station';
+        document.getElementById('kpi-rev-station').innerText = `₹${(totalStns ? Math.round(sumRev / totalStns) : 0).toLocaleString()}`;
+        document.getElementById('kpi-kwh-station').innerText = `${(totalStns ? (sumKwh / totalStns).toFixed(1) : 0)} kWh/d • ${chgGuns} live`;
+        document.getElementById('kpi-rev-gun-lbl').innerText = 'Est. Model Rev / Day per Gun';
+        document.getElementById('kpi-rev-gun').innerText = `₹${(totalGuns ? Math.round(sumRev / totalGuns) : 0).toLocaleString()}`;
+        document.getElementById('kpi-total-rev').innerText = `Model Pool: ₹${Math.round(sumRev).toLocaleString()}/d • Real 24h: ₹${Math.round(sumObsRev).toLocaleString()}`;
+        card2.style.display = 'block';
+        revChartCard.style.display = 'block';
+      } else {
+        document.getElementById('kpi-rev-station-lbl').innerText = 'Observed Real Rev (Last 24h Pool)';
+        document.getElementById('kpi-rev-station').innerText = `₹${Math.round(sumObsRev).toLocaleString()}`;
+        document.getElementById('kpi-kwh-station').innerText = `${sumObsKwh.toFixed(1)} real kWh (24h) • ${chgGuns} live now`;
+        card2.style.display = 'none';
+        revChartCard.style.display = 'none';
+      }
+
       document.getElementById('kpi-stns-count').innerText = totalStns.toLocaleString();
       document.getElementById('kpi-guns-count').innerText = `${totalGuns} (${workingGuns}/${faultGuns})`;
 
-      const hasAny = !!(spatialPolygon || activeSpeedFilter || activeCpoFilter || activeRevFilter || showDcFastOnly);
+      const hasAny = !!(spatialPolygon || activeSpeedFilter || activeCpoFilter || activeRevFilter || showDcFastOnly || activeSearchFilter);
       document.getElementById('scope-banner').classList.toggle('filtered', hasAny);
-      document.getElementById('scope-text').innerText = spatialPolygon ? `SELECTED AREA (${totalStns} STNS)` : hasAny ? `FILTERED (${totalStns} STNS)` : `ALL NH 19 (${totalStns} STNS)`;
+      document.getElementById('scope-text').innerText = spatialPolygon ? `SELECTED AREA (${totalStns} STNS)` : activeSearchFilter ? `SEARCH "${activeSearchFilter.toUpperCase()}" (${totalStns})` : hasAny ? `FILTERED (${totalStns} STNS)` : `ALL NH 19 (${totalStns} STNS)`;
       document.getElementById('clear-scope-btn').style.display = hasAny ? 'inline-block' : 'none';
 
       renderBars('chart-speed-bars', speedCounts, activeSpeedFilter, '#e5a93b', k => { activeSpeedFilter = (activeSpeedFilter === k) ? null : k; applyFilters(); });
       renderBars('chart-cpo-bars', Object.fromEntries(Object.entries(cpoCounts).sort((a,b) => b[1]-a[1]).slice(0, 7)), activeCpoFilter, '#38bdf8', k => { activeCpoFilter = (activeCpoFilter === k) ? null : k; applyFilters(); });
-      renderBars('chart-rev-bars', revCounts, activeRevFilter, '#2dd4bf', k => { activeRevFilter = (activeRevFilter === k) ? null : k; applyFilters(); });
+      if (showEst) renderBars('chart-rev-bars', revCounts, activeRevFilter, '#2dd4bf', k => { activeRevFilter = (activeRevFilter === k) ? null : k; applyFilters(); });
     }
 
     function renderBars(elId, obj, activeKey, color, onClickFn) {
@@ -954,7 +1202,9 @@
     }
 
     function clearAllFilters() {
-      showDcFastOnly = false; activeSpeedFilter = null; activeCpoFilter = null; activeRevFilter = null;
+      showDcFastOnly = false; activeSpeedFilter = null; activeCpoFilter = null; activeRevFilter = null; activeSearchFilter = '';
+      document.getElementById('route-charger-search').value = '';
+      document.getElementById('route-search-clear').style.display = 'none';
       document.getElementById('chip-dc-only').classList.remove('active');
       clearSpatialSelection();
     }
@@ -1338,16 +1588,20 @@
 
     function renderChargersList(filter = '', typeFilter = 'ALL') {
       const q = filter.toLowerCase();
+      const showEst = showEstRevenue();
       const filtered = getFilteredStations().filter(cs =>
         ((cs.name||'').toLowerCase().includes(q) || (cs.cpo||'').toLowerCase().includes(q) || (cs.state||'').toLowerCase().includes(q)) &&
         (typeFilter === 'ALL' || cs.type === typeFilter)
       );
       document.getElementById('chargers-list').innerHTML = filtered.slice(0, 120).map(cs => {
         const sid = cs.station_id || cs.id;
+        const leftStat = showEst
+          ? `Est ₹${Math.round(cs.est_rev_per_day_inr||0)}/d • 24h: ${cs.obs_sessions_24h||0} sess`
+          : `24h Real: ₹${Math.round(cs.obs_rev_24h_inr||0)} (${cs.obs_sessions_24h||0} sess)`;
         return `<div class="list-row" onclick="if(markersMap['cs_${sid}']){map.flyTo(markersMap['cs_${sid}'].getLatLng(),15);markersMap['cs_${sid}'].openPopup();}">
           <div style="display:flex;justify-content:space-between;"><strong style="font-size:11.5px;">${cs.name}</strong><span style="font-size:10px;color:var(--accent-cyan);font-family:'JetBrains Mono',monospace;">${cs.power_kw} kW</span></div>
           <div style="font-size:10px;color:var(--text-tertiary);font-family:'JetBrains Mono',monospace;margin:2px 0;">KM ${cs.chainage_km} • ${cs.cpo} • ${cs.speed_tier}</div>
-          <div style="display:flex;justify-content:space-between;font-size:10.5px;font-family:'JetBrains Mono',monospace;"><span style="color:var(--accent-emerald);">₹${Math.round(cs.est_rev_per_day_inr||0)}/d (${cs.est_kwh_per_day||0} kWh)</span><span style="color:${cs.charging_sockets>0?'var(--accent-amber)':cs.available_sockets>0?'var(--accent-emerald)':'var(--accent-coral)'};">${cs.available_sockets} av • ${cs.charging_sockets} chg • ${cs.faulted_sockets} flt</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:10.5px;font-family:'JetBrains Mono',monospace;"><span style="color:var(--accent-emerald);">${leftStat}</span><span style="color:${cs.charging_sockets>0?'var(--accent-amber)':cs.available_sockets>0?'var(--accent-emerald)':'var(--accent-coral)'};">${cs.available_sockets} av • ${cs.charging_sockets} chg • ${cs.faulted_sockets} flt</span></div>
         </div>`;
       }).join('');
     }
@@ -1390,9 +1644,12 @@
       const p = document.getElementById('left-studio-panel'); p.classList.toggle('collapsed');
       const col = p.classList.contains('collapsed');
       document.getElementById('reopen-left-btn').style.display = col ? 'inline-flex' : 'none';
-      document.getElementById('map-draw-dock').classList.toggle('shifted', col);
+      document.getElementById('map-hud-top').classList.toggle('shifted-left', col);
     }
-    function toggleSideDrawer() { document.getElementById('side-drawer').classList.toggle('collapsed'); }
+    function toggleSideDrawer() {
+      const d = document.getElementById('side-drawer'); d.classList.toggle('collapsed');
+      document.getElementById('map-hud-top').classList.toggle('shifted-right', d.classList.contains('collapsed'));
+    }
     function openDrawerTab(t) { document.getElementById('side-drawer').classList.remove('collapsed'); switchTab(t); }
     function switchTab(id) {
       ['live','recs','stretch','chargers','tolls','legal'].forEach(t => {

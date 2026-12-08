@@ -13,6 +13,7 @@ import logging
 import os
 import threading
 import time
+import urllib.parse
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 import nh19_poller
@@ -33,21 +34,24 @@ state_lock = threading.Lock()
 corridor_base = {}
 latest_telemetry = {}
 latest_scored_bins = []
+latest_calibration = {}
 stations_master = []
 last_toll_sync_epoch = 0.0
 
 def enrich_payload(telem):
-    """Applies station economics and recalculates 0-100 corridor bin scores."""
+    """Applies station economics, 24h calibration check, and 0-100 corridor bin scores."""
     tolls = corridor_base.get("toll_plazas", [])
     waypoints = corridor_base.get("route_waypoints", [])
     stns = telem.get("stations") or [dict(s) for s in stations_master]
-    site_scorer.enrich_station_economics(stns, tolls)
+    obs_stats = nh19_poller.get_24h_observed_stats()
+    site_scorer.enrich_station_economics(stns, tolls, obs_stats)
+    calib = site_scorer.evaluate_24h_calibration(stns, obs_stats)
     bins = site_scorer.score_corridor_bins(stns, tolls, waypoints, step_km=10)
     telem["stations"] = stns
-    return telem, bins
+    return telem, bins, calib
 
 def load_initial_files():
-    global corridor_base, stations_master, latest_telemetry, latest_scored_bins
+    global corridor_base, stations_master, latest_telemetry, latest_scored_bins, latest_calibration
     with open(CORRIDOR_FILE, "r", encoding="utf-8") as f:
         corridor_base = json.load(f)
     with open(STATIONS_FILE, "r", encoding="utf-8") as f:
@@ -61,10 +65,10 @@ def load_initial_files():
     else:
         telem = {"stations": [dict(s) for s in stations_master], "active_sessions": [], "recent_completed_sessions": [], "metrics": {}}
 
-    latest_telemetry, latest_scored_bins = enrich_payload(telem)
+    latest_telemetry, latest_scored_bins, latest_calibration = enrich_payload(telem)
 
 def charger_polling_loop():
-    global latest_telemetry, latest_scored_bins, last_toll_sync_epoch
+    global latest_telemetry, latest_scored_bins, latest_calibration, last_toll_sync_epoch
     nh19_poller.init_db()
     cycle = 0
     tata_cache = {}
@@ -84,10 +88,11 @@ def charger_polling_loop():
                 tata_cache = nh19_poller.fetch_tatapower_batch()
 
             res = nh19_poller.poll_once(stations_master, tata_cache=tata_cache, poll_chargezone=(cycle % 4 == 0))
-            enriched_res, bins = enrich_payload(res)
+            enriched_res, bins, calib = enrich_payload(res)
             with state_lock:
                 latest_telemetry = enriched_res
                 latest_scored_bins = bins
+                latest_calibration = calib
 
             m = enriched_res["metrics"]
             logging.info(
@@ -120,11 +125,13 @@ class CorridorHTTPHandler(SimpleHTTPRequestHandler):
                 payload = dict(corridor_base)
                 telem = dict(latest_telemetry) if latest_telemetry else {}
                 bins = list(latest_scored_bins)
+                calib = dict(latest_calibration)
             payload["charging_stations"] = telem.get("stations", stations_master)
             payload["telemetry_metrics"] = telem.get("metrics", {})
             payload["active_sessions"] = telem.get("active_sessions", [])
             payload["recent_completed_sessions"] = telem.get("recent_completed_sessions", [])
             payload["scored_corridor_bins"] = bins
+            payload["revenue_calibration"] = calib
             payload["sync_metadata"] = {
                 "charger_poll_cadence": f"Live every {POLL_INTERVAL_SECONDS}s",
                 "last_charger_poll": telem.get("display_time", "Initializing..."),
@@ -146,6 +153,12 @@ class CorridorHTTPHandler(SimpleHTTPRequestHandler):
                 "sessions": telem.get("active_sessions", []),
                 "recent_completed_sessions": telem.get("recent_completed_sessions", [])
             })
+            return
+
+        if path_only.startswith("/api/station_history/"):
+            sid = urllib.parse.unquote(path_only.split("/api/station_history/", 1)[1]).strip("/")
+            hist = nh19_poller.get_station_24h_history(sid)
+            self._serve_json(hist)
             return
 
         if path_only == "/api/corridor_scores":
