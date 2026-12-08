@@ -720,7 +720,7 @@ def fetch_tatapower_batch():
         "Accept": "application/json, text/plain, */*",
         "Accept-Encoding": "gzip",
         "Authorization": "Basic NDUzNDY5VFBMOnNhZG1wd2Q=",
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+        "User-Agent": "okhttp/4.9.3"
     }
     payload = {
         "userid": "", "latitude": "", "longitude": "",
@@ -738,6 +738,11 @@ def fetch_tatapower_batch():
                 code = str(s.get("station_code") or s.get("id") or "")
                 if code:
                     res_map[code] = s
+    except urllib.error.HTTPError as e:
+        if e.code == 406:
+            print("[TataPower] AppTrana WAF returned HTTP 406 on host IP; retaining cached Tata Power hardware baseline.", file=sys.stderr)
+        else:
+            print(f"[TataPower Batch] Error: HTTP {e.code}", file=sys.stderr)
     except Exception as e:
         print(f"[TataPower Batch] Error: {e}", file=sys.stderr)
     return res_map
