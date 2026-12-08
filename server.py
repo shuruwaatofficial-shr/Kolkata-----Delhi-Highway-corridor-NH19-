@@ -66,8 +66,24 @@ def load_initial_files():
     else:
         telem = {"stations": [dict(s) for s in stations_master], "active_sessions": [], "recent_completed_sessions": [], "metrics": {}}
 
-    # Ensure newly added / baseline stations get pre-warmed connectors immediately at boot
-    by_sid = {s.get("station_id"): s for s in telem.get("stations", []) if s.get("connectors")}
+    # Ensure newly added / baseline stations get pre-warmed hardware connectors (never stale CHARGING) at boot
+    by_sid = {}
+    for s in telem.get("stations", []):
+        if s.get("connectors"):
+            sc = dict(s)
+            clean_c = []
+            for c in s["connectors"]:
+                cc = dict(c)
+                if cc.get("status") == "CHARGING":
+                    cc["status"] = "AVAILABLE"
+                cc["active_dwell_min"] = 0.0
+                cc["active_dwell_display"] = ""
+                clean_c.append(cc)
+            sc["connectors"] = clean_c
+            sc["charging_sockets"] = 0
+            sc["available_sockets"] = sum(1 for c in clean_c if c.get("status") == "AVAILABLE")
+            by_sid[s.get("station_id")] = sc
+    telem["active_sessions"] = []
     merged_stns = []
     for st in stations_master:
         sid = st["station_id"]

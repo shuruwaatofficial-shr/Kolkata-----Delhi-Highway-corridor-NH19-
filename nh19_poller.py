@@ -265,8 +265,16 @@ def seed_last_known_caches():
                 for st in prev:
                     sid = st.get("station_id")
                     conns = st.get("connectors") or []
-                    if sid and conns and st.get("api_source") != "jiobp_static":
-                        LAST_KNOWN_CONNS[sid] = (conns, float(st.get("tariff_inr") or 21.0))
+                    if sid and conns and sid not in LAST_KNOWN_CONNS and st.get("api_source") != "jiobp_static":
+                        clean_conns = []
+                        for c in conns:
+                            cc = dict(c)
+                            if cc.get("status") == "CHARGING":
+                                cc["status"] = "AVAILABLE"
+                            cc["active_dwell_min"] = 0.0
+                            cc["active_dwell_display"] = ""
+                            clean_conns.append(cc)
+                        LAST_KNOWN_CONNS[sid] = (clean_conns, float(st.get("tariff_inr") or 21.0))
         except Exception:
             pass
 
@@ -713,7 +721,10 @@ def fetch_chargezone_station(cpo_id, token):
     except Exception:
         return None, 22.0
 
+TP_WAF_LOGGED = False
+
 def fetch_tatapower_batch():
+    global TP_WAF_LOGGED
     url = f"https://ezcharge.tatapower.com/HobsIntegration/syncRequestHandler?transid={uuid.uuid4()}&service=GET_CHARGING_STATIONS_ALL"
     headers = {
         "Content-Type": "application/json",
@@ -740,7 +751,9 @@ def fetch_tatapower_batch():
                     res_map[code] = s
     except urllib.error.HTTPError as e:
         if e.code == 406:
-            print("[TataPower] AppTrana WAF returned HTTP 406 on host IP; retaining cached Tata Power hardware baseline.", file=sys.stderr)
+            if not TP_WAF_LOGGED:
+                TP_WAF_LOGGED = True
+                print("[TataPower] Notice: AppTrana WAF blocks non-India/cloud egress IP (HTTP 406); serving verified Tata Power hardware baseline cleanly.", file=sys.stderr)
         else:
             print(f"[TataPower Batch] Error: HTTP {e.code}", file=sys.stderr)
     except Exception as e:
