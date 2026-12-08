@@ -1,0 +1,970 @@
+{
+  "3862": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3483": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.36KW",
+      "availableCount": 3,
+      "totalCount": 3
+    },
+    {
+      "modelName": "CCS",
+      "opValue": "30KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3663": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 0,
+      "totalCount": 10
+    }
+  ],
+  "3695": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 3,
+      "totalCount": 5
+    }
+  ],
+  "2187": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 1,
+      "totalCount": 2
+    }
+  ],
+  "772": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "2677": [
+    {
+      "modelName": "CCS",
+      "opValue": "120KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3555": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 0,
+      "totalCount": 4
+    }
+  ],
+  "3320": [
+    {
+      "modelName": "CCS",
+      "opValue": "120KW",
+      "availableCount": 0,
+      "totalCount": 2
+    },
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3KW",
+      "availableCount": 0,
+      "totalCount": 3
+    }
+  ],
+  "3328": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 0,
+      "totalCount": 2
+    }
+  ],
+  "3640": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3672": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 10,
+      "totalCount": 10
+    }
+  ],
+  "3642": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 24,
+      "totalCount": 34
+    },
+    {
+      "modelName": "Type2",
+      "opValue": "7.4KW",
+      "availableCount": 2,
+      "totalCount": 3
+    },
+    {
+      "modelName": "CCS",
+      "opValue": "30KW",
+      "availableCount": 0,
+      "totalCount": 1
+    },
+    {
+      "modelName": "Type2",
+      "opValue": "3.3KW",
+      "availableCount": 0,
+      "totalCount": 1
+    }
+  ],
+  "3676": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 6,
+      "totalCount": 15
+    }
+  ],
+  "2167": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "2645": [
+    {
+      "modelName": "CCS",
+      "opValue": "180KW",
+      "availableCount": 0,
+      "totalCount": 2
+    }
+  ],
+  "422": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "749": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "507": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 1,
+      "totalCount": 2
+    }
+  ],
+  "680": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "800": [
+    {
+      "modelName": "CCS",
+      "opValue": "120KW",
+      "availableCount": 1,
+      "totalCount": 2
+    }
+  ],
+  "1958": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 0,
+      "totalCount": 2
+    }
+  ],
+  "2357": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "2305": [
+    {
+      "modelName": "CCS",
+      "opValue": "120KW",
+      "availableCount": 0,
+      "totalCount": 2
+    }
+  ],
+  "3326": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 0,
+      "totalCount": 4
+    }
+  ],
+  "3343": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 0,
+      "totalCount": 4
+    }
+  ],
+  "3474": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.36KW",
+      "availableCount": 3,
+      "totalCount": 3
+    },
+    {
+      "modelName": "CCS",
+      "opValue": "59.84KW",
+      "availableCount": 1,
+      "totalCount": 2
+    }
+  ],
+  "3716": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 14,
+      "totalCount": 20
+    }
+  ],
+  "3693": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 0,
+      "totalCount": 3
+    }
+  ],
+  "3667": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 0,
+      "totalCount": 4
+    }
+  ],
+  "809": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 1,
+      "totalCount": 2
+    }
+  ],
+  "1998": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 0,
+      "totalCount": 2
+    }
+  ],
+  "2362": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 1,
+      "totalCount": 2
+    }
+  ],
+  "2349": [
+    {
+      "modelName": "CCS",
+      "opValue": "30KW",
+      "availableCount": 1,
+      "totalCount": 1
+    }
+  ],
+  "1441": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "2819": [
+    {
+      "modelName": "CCS",
+      "opValue": "120KW",
+      "availableCount": 2,
+      "totalCount": 2
+    },
+    {
+      "modelName": "CCS",
+      "opValue": "240KW",
+      "availableCount": 8,
+      "totalCount": 8
+    }
+  ],
+  "3579": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 0,
+      "totalCount": 2
+    },
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.36KW",
+      "availableCount": 0,
+      "totalCount": 3
+    }
+  ],
+  "3215": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 3,
+      "totalCount": 3
+    },
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 1,
+      "totalCount": 2
+    }
+  ],
+  "3358": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 0,
+      "totalCount": 4
+    }
+  ],
+  "3267": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 0,
+      "totalCount": 4
+    }
+  ],
+  "3395": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 0,
+      "totalCount": 4
+    }
+  ],
+  "3826": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 0,
+      "totalCount": 2
+    }
+  ],
+  "3431": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3375": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 0,
+      "totalCount": 3
+    },
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 0,
+      "totalCount": 2
+    }
+  ],
+  "3735": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 0,
+      "totalCount": 20
+    }
+  ],
+  "3740": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 1,
+      "totalCount": 1
+    }
+  ],
+  "3696": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 7,
+      "totalCount": 10
+    }
+  ],
+  "840": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "655": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "784": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "819": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "2286": [
+    {
+      "modelName": "CCS",
+      "opValue": "120KW",
+      "availableCount": 0,
+      "totalCount": 2
+    }
+  ],
+  "1467": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "2370": [
+    {
+      "modelName": "Type2",
+      "opValue": "7.5KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "2374": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "721": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "804": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3851": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 0,
+      "totalCount": 2
+    }
+  ],
+  "3428": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 0,
+      "totalCount": 4
+    }
+  ],
+  "3393": [
+    {
+      "modelName": "CCS",
+      "opValue": "120KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3446": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 0,
+      "totalCount": 2
+    }
+  ],
+  "3331": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 0,
+      "totalCount": 2
+    }
+  ],
+  "3705": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 3,
+      "totalCount": 3
+    }
+  ],
+  "2337": [
+    {
+      "modelName": "CCS",
+      "opValue": "180KW",
+      "availableCount": 3,
+      "totalCount": 4
+    }
+  ],
+  "2188": [
+    {
+      "modelName": "CCS",
+      "opValue": "90KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "1959": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "771": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "2720": [
+    {
+      "modelName": "CCS",
+      "opValue": "120KW",
+      "availableCount": 0,
+      "totalCount": 2
+    }
+  ],
+  "2739": [
+    {
+      "modelName": "CCS",
+      "opValue": "240KW",
+      "availableCount": 13,
+      "totalCount": 14
+    }
+  ],
+  "810": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 1,
+      "totalCount": 2
+    }
+  ],
+  "3253": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 0,
+      "totalCount": 4
+    }
+  ],
+  "3401": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3469": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.36KW",
+      "availableCount": 3,
+      "totalCount": 3
+    },
+    {
+      "modelName": "CCS",
+      "opValue": "29.92KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3848": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 0,
+      "totalCount": 3
+    }
+  ],
+  "3440": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 0,
+      "totalCount": 2
+    },
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "15KW",
+      "availableCount": 3,
+      "totalCount": 3
+    },
+    {
+      "modelName": "Type2",
+      "opValue": "15KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3670": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 2,
+      "totalCount": 3
+    },
+    {
+      "modelName": "Type2",
+      "opValue": "7.4KW",
+      "availableCount": 1,
+      "totalCount": 2
+    }
+  ],
+  "3750": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 0,
+      "totalCount": 6
+    },
+    {
+      "modelName": "CCS",
+      "opValue": "30KW",
+      "availableCount": 0,
+      "totalCount": 2
+    }
+  ],
+  "823": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 0,
+      "totalCount": 2
+    }
+  ],
+  "2358": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "2666": [
+    {
+      "modelName": "CCS",
+      "opValue": "180KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "506": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "2190": [
+    {
+      "modelName": "CCS",
+      "opValue": "120KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "92": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 0,
+      "totalCount": 2
+    }
+  ],
+  "676": [
+    {
+      "modelName": "Type2",
+      "opValue": "7.5KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3609": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.52KW",
+      "availableCount": 3,
+      "totalCount": 3
+    },
+    {
+      "modelName": "CCS",
+      "opValue": "59.84KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3512": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.36KW",
+      "availableCount": 1,
+      "totalCount": 3
+    },
+    {
+      "modelName": "CCS",
+      "opValue": "59.84KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3205": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 0,
+      "totalCount": 3
+    },
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 0,
+      "totalCount": 2
+    }
+  ],
+  "3344": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 3,
+      "totalCount": 3
+    },
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3332": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.36KW",
+      "availableCount": 3,
+      "totalCount": 3
+    },
+    {
+      "modelName": "CCS",
+      "opValue": "59.84KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3654": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 0,
+      "totalCount": 2
+    }
+  ],
+  "3683": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 9,
+      "totalCount": 10
+    }
+  ],
+  "2692": [
+    {
+      "modelName": "Type2",
+      "opValue": "7.5KW",
+      "availableCount": 0,
+      "totalCount": 1
+    }
+  ],
+  "2378": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "2365": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "847": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3179": [
+    {
+      "modelName": "CCS",
+      "opValue": "120KW",
+      "availableCount": 1,
+      "totalCount": 2
+    },
+    {
+      "modelName": "Type2",
+      "opValue": "44KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3399": [
+    {
+      "modelName": "CCS",
+      "opValue": "80KW",
+      "availableCount": 0,
+      "totalCount": 4
+    }
+  ],
+  "3742": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.3KW",
+      "availableCount": 1,
+      "totalCount": 1
+    }
+  ],
+  "2583": [
+    {
+      "modelName": "IEC60309",
+      "opValue": "80KW",
+      "availableCount": 3,
+      "totalCount": 3
+    }
+  ],
+  "783": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "820": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "2186": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "555": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 7,
+      "totalCount": 20
+    },
+    {
+      "modelName": "IEC60309",
+      "opValue": "3.3KW",
+      "availableCount": 79,
+      "totalCount": 87
+    },
+    {
+      "modelName": "GBT",
+      "opValue": "30KW",
+      "availableCount": 4,
+      "totalCount": 4
+    },
+    {
+      "modelName": "Type2",
+      "opValue": "7.5KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ]
+}

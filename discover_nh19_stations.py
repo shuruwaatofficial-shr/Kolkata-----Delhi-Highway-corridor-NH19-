@@ -11,6 +11,7 @@ Zero synthetic or fabricated stations.
 """
 
 import concurrent.futures
+import gzip
 import json
 import math
 import os
@@ -306,6 +307,101 @@ def discover_chargezone(waypoints):
     print(f"  -> ChargeZone within {CORRIDOR_RADIUS_KM} km: {len(found)}")
     return found
 
+JIO_TOKEN_FILE = os.path.join(BASE_DIR, "data", "jiobp_token.json")
+JIO_MODELS_CACHE = os.path.join(BASE_DIR, "data", "jiobp_models_cache.json")
+
+def discover_live_jiobp(waypoints):
+    print("[4/4] Scanning LIVE Jio-bp pulse India-wide API (MBgetAllChrgLocationViewList) along NH 19...")
+    if not os.path.exists(JIO_TOKEN_FILE):
+        return discover_cached_jiobp(waypoints)
+    try:
+        td = json.load(open(JIO_TOKEN_FILE, encoding="utf-8"))
+        tok = td.get("auth_Token")
+        if not tok:
+            return discover_cached_jiobp(waypoints)
+        hdr = {
+            "Content-Type": "application/json",
+            "User-Agent": "Dart/3.4 (dart:io)",
+            "Accept": "application/json",
+            "Accept-Encoding": "gzip",
+            "Authorization": f"Bearer {tok}",
+        }
+        req = urllib.request.Request(
+            "https://apid.jiobppulsecharge.com/TIMaster/api/ChrgIntermediate/MBgetAllChrgLocationViewList",
+            data=json.dumps({"connTypeIdList": [], "amenitiesIdList": [], "connStatus": "", "chargeBoxID": "", "eventNames": ""}).encode("utf-8"),
+            headers=hdr,
+        )
+        with urllib.request.urlopen(req, timeout=90, context=SSL_CTX) as r:
+            raw = r.read()
+            if r.headers.get("Content-Encoding") == "gzip":
+                raw = gzip.decompress(raw)
+            all_stns = json.loads(raw.decode("utf-8")).get("results", [])
+
+        found = []
+        for s in all_stns:
+            total_cnt = int(s.get("totalCount") or 0)
+            if total_cnt <= 0:
+                continue
+            try:
+                lat = float(s.get("latitude") or 0)
+                lng = float(s.get("longitude") or 0)
+            except Exception:
+                continue
+            dist_km, chainage_km = project_onto_route(lat, lng, waypoints)
+            if within_corridor_bounds(dist_km, chainage_km):
+                lid = str(s["locId"])
+                name = (s.get("locName") or f"Jio-bp Pulse {lid}").strip()
+                addr = (s.get("locAddress") or "").strip()
+                found.append({
+                    "station_id": f"JIO_{lid}",
+                    "cpo_id": lid,
+                    "api_source": "jiobp",
+                    "name": name,
+                    "cpo": "Jio-bp pulse",
+                    "address": addr,
+                    "lat": lat,
+                    "lng": lng,
+                    "dist_to_nh19_km": dist_km,
+                    "chainage_km": chainage_km,
+                    "state": infer_state(chainage_km),
+                    "type": infer_venue_type(name, addr),
+                    "connector_count": total_cnt,
+                })
+
+        # Populate hardware kW model cache (MBgetLocChargerDet)
+        models_cache = {}
+        if os.path.exists(JIO_MODELS_CACHE):
+            try:
+                models_cache = json.load(open(JIO_MODELS_CACHE, encoding="utf-8"))
+            except Exception:
+                models_cache = {}
+        missing = [x["cpo_id"] for x in found if x["cpo_id"] not in models_cache]
+        if missing:
+            print(f"  Fetching hardware kW specs for {len(missing)} Jio-bp hubs...")
+            def _get_mod(lid):
+                try:
+                    rq = urllib.request.Request(
+                        "https://apid.jiobppulsecharge.com/TIMaster/api/ChrgIntermediate/MBgetLocChargerDet",
+                        data=json.dumps({"locId": lid}).encode("utf-8"),
+                        headers={"Content-Type": "application/json", "User-Agent": "Dart/3.4 (dart:io)", "Accept": "application/json", "Authorization": f"Bearer {tok}"},
+                    )
+                    with urllib.request.urlopen(rq, timeout=12, context=SSL_CTX) as rr:
+                        return lid, json.loads(rr.read().decode("utf-8")).get("result", {}).get("connectorModelCount", [])
+                except Exception:
+                    return lid, None
+            with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+                for lid, mods in ex.map(_get_mod, missing):
+                    if mods:
+                        models_cache[lid] = mods
+            with open(JIO_MODELS_CACHE, "w", encoding="utf-8") as mf:
+                json.dump(models_cache, mf, indent=2)
+
+        print(f"  -> LIVE Jio-bp hubs within corridor (5km city / 10km hwy): {len(found)}")
+        return found
+    except Exception as e:
+        print(f"  Live Jio-bp discovery fallback ({e}); using cache...")
+        return discover_cached_jiobp(waypoints)
+
 def discover_cached_jiobp(waypoints):
     print("[4/4] Checking verified Jio-bp pulse hubs from regional grid caches (Kolkata & Delhi NCR)...")
     found = []
@@ -356,7 +452,7 @@ def discover_cached_jiobp(waypoints):
 
 def deduplicate(all_stations):
     # Priority: chargezone direct > statiq > tatapower > jiobp_static
-    prio = {"chargezone": 4, "statiq": 3, "tatapower": 2, "jiobp_static": 1}
+    prio = {"chargezone": 4, "jiobp": 4, "statiq": 3, "tatapower": 2, "jiobp_static": 1}
     sorted_list = sorted(all_stations, key=lambda x: (-prio.get(x["api_source"], 0), x["dist_to_nh19_km"]))
     kept = []
     for st in sorted_list:
@@ -383,7 +479,7 @@ def main():
     statiq = discover_statiq(waypoints)
     tata = discover_tatapower(waypoints)
     cz = discover_chargezone(waypoints)
-    jio = discover_cached_jiobp(waypoints)
+    jio = discover_live_jiobp(waypoints)
 
     merged = deduplicate(cz + statiq + tata + jio)
 

@@ -11,14 +11,17 @@ Zero synthetic/demo sessions. Tracks genuine elapsed dwell time in SQLite.
 Also runs a 24-hour NHAI TIS toll plaza check task.
 """
 
+import base64
 import concurrent.futures
 import datetime
+import gzip
 import json
 import os
 import re
 import sqlite3
 import ssl
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -41,22 +44,219 @@ SSL_CTX.verify_mode = ssl.CERT_NONE
 
 CZ_API_KEY = "pk_live_3f9aB2cD4eF5gH6iJ7kL8mN9oP0qR1sT"
 CZ_BASELINE_FILE = os.path.join(BASE_DIR, "data", "cz_baseline_cache.json")
+JIO_BASELINE_FILE = os.path.join(BASE_DIR, "data", "jiobp_baseline_cache.json")
+JIO_TOKEN_FILE = os.path.join(BASE_DIR, "data", "jiobp_token.json")
+JIO_MODELS_FILE = os.path.join(BASE_DIR, "data", "jiobp_models_cache.json")
 
 LAST_KNOWN_CONNS = {}
 CZ_COOLDOWN_UNTIL = 0.0
 CZ_ROLLING_CURSOR = 0
+JIO_ROLLING_CURSOR = 0
+JIO_MODELS_CACHE = {}
+JIO_LOCK = threading.Lock()
+
+def _load_jiobp_models():
+    global JIO_MODELS_CACHE
+    if not JIO_MODELS_CACHE and os.path.exists(JIO_MODELS_FILE):
+        try:
+            with open(JIO_MODELS_FILE, "r", encoding="utf-8") as f:
+                JIO_MODELS_CACHE = json.load(f)
+        except Exception:
+            JIO_MODELS_CACHE = {}
+    return JIO_MODELS_CACHE
+
+def _jwt_exp(tok):
+    try:
+        parts = str(tok).split(".")
+        if len(parts) < 2:
+            return 0
+        b = parts[1] + "=" * ((4 - len(parts[1]) % 4) % 4)
+        payload = json.loads(base64.urlsafe_b64decode(b.encode()).decode("utf-8"))
+        return float(payload.get("exp") or 0)
+    except Exception:
+        return 0
+
+def _load_jiobp_token_data():
+    try:
+        conn = sqlite3.connect(DB_PATH, timeout=10.0)
+        row = conn.execute("SELECT val FROM tracker_meta WHERE key = 'jiobp_token_json'").fetchone()
+        conn.close()
+        if row and row[0]:
+            td = json.loads(row[0])
+            if td.get("auth_Token") and td.get("refresh_Token"):
+                return td
+    except Exception:
+        pass
+    if os.path.exists(JIO_TOKEN_FILE):
+        try:
+            with open(JIO_TOKEN_FILE, "r", encoding="utf-8") as f:
+                td = json.load(f)
+                if td.get("auth_Token"):
+                    return td
+        except Exception:
+            pass
+    env_raw = os.environ.get("JIOBP_TOKEN_JSON", "").strip()
+    if env_raw:
+        try:
+            td = json.loads(env_raw)
+            if td.get("auth_Token") or td.get("refresh_Token"):
+                return td
+        except Exception:
+            pass
+    return None
+
+def _save_jiobp_token_data(td):
+    try:
+        with open(JIO_TOKEN_FILE, "w", encoding="utf-8") as f:
+            json.dump(td, f, indent=2)
+    except Exception:
+        pass
+    try:
+        conn = sqlite3.connect(DB_PATH, timeout=10.0)
+        conn.execute("INSERT OR REPLACE INTO tracker_meta (key, val) VALUES ('jiobp_token_json', ?)", (json.dumps(td),))
+        conn.commit()
+        conn.close()
+    except Exception:
+        pass
+
+def refresh_jiobp_token(force=False):
+    with JIO_LOCK:
+        td = _load_jiobp_token_data()
+        if not td:
+            return None
+        auth_tok = td.get("auth_Token")
+        exp = _jwt_exp(auth_tok)
+        if not force and auth_tok and (exp == 0 or time.time() < exp - 600):
+            return auth_tok
+        ref_tok = td.get("refresh_Token")
+        uid = (td.get("loginOutput") or {}).get("userId") or td.get("userId") or 378981
+        if not ref_tok:
+            return auth_tok if (exp == 0 or time.time() < exp) else None
+        req = urllib.request.Request(
+            "https://lg.jiobppulsecharge.com/api/MobileLogin/MBRefresh",
+            data=json.dumps({"userId": uid, "refresh_Token": ref_tok}).encode("utf-8"),
+            headers={"Content-Type": "application/json", "User-Agent": "Dart/3.4 (dart:io)", "Accept": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as r:
+                res = json.loads(r.read().decode("utf-8")).get("result") or {}
+                new_auth = res.get("auth_Token")
+                new_ref = res.get("refresh_Token")
+                if new_auth:
+                    td["auth_Token"] = new_auth
+                    if new_ref:
+                        td["refresh_Token"] = new_ref
+                    _save_jiobp_token_data(td)
+                    return new_auth
+        except Exception:
+            pass
+        return auth_tok if (exp == 0 or time.time() < exp) else None
+
+def _parse_jiobp_kw(chrg_box_id, model_name, loc_models):
+    box = str(chrg_box_id or "").upper()
+    for pat, kw in [("-240-", 120.0), ("-180-", 90.0), ("-120-", 60.0), ("-60-", 60.0), ("-50-", 50.0), ("-30-", 30.0), ("-25-", 25.0), ("-22-", 22.0), ("-11-", 11.0), ("-7.4-", 7.4), ("-7-", 7.4), ("-3.3-", 3.3), ("-3-", 3.3)]:
+        if pat in box:
+            return kw
+    m_name = str(model_name or "").upper()
+    for mod in (loc_models or []):
+        if str(mod.get("modelName", "")).upper() == m_name:
+            try:
+                val = float(str(mod.get("opValue", "")).upper().replace("KW", "").strip())
+                return val / 2.0 if val >= 240.0 else val
+            except Exception:
+                pass
+    if loc_models:
+        try:
+            val = float(str(loc_models[0].get("opValue", "")).upper().replace("KW", "").strip())
+            return val / 2.0 if val >= 240.0 else val
+        except Exception:
+            pass
+    if "TYPE" in m_name or "IEC" in m_name:
+        return 7.4
+    return 60.0
+
+def fetch_jiobp_station(loc_id, token):
+    if not token:
+        return None, 22.5
+    models_map = _load_jiobp_models()
+    loc_models = models_map.get(str(loc_id), [])
+    for attempt in range(2):
+        hdr = {
+            "Content-Type": "application/json",
+            "User-Agent": "Dart/3.4 (dart:io)",
+            "Accept": "application/json",
+            "Accept-Encoding": "gzip",
+            "Authorization": f"Bearer {token}",
+        }
+        req = urllib.request.Request(
+            "https://apid.jiobppulsecharge.com/TIMaster/api/ChrgIntermediate/MBgetChargeConnectorDetail",
+            data=json.dumps({"locId": str(loc_id)}).encode("utf-8"),
+            headers=hdr,
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15, context=SSL_CTX) as r:
+                raw = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    raw = gzip.decompress(raw)
+                cd = json.loads(raw.decode("utf-8")).get("result", {}).get("connectorDetail", [])
+                conns = []
+                tariffs = []
+                cd = sorted(cd, key=lambda x: (str(x.get("chrgBoxId") or ""), int(x.get("connNum") or 0), int(x.get("connID") or 0)))
+                for c in cd:
+                    c_id = c.get("connID") or f"{c.get('chrgBoxId')}_{c.get('connNum')}"
+                    box_id = c.get("chrgBoxId") or "Jio-bp Unit"
+                    g_num = c.get("connNum") or 1
+                    m_name = str(c.get("modelName") or "CCS")
+                    gun_kw = _parse_jiobp_kw(box_id, m_name, loc_models)
+                    is_ac = gun_kw <= 22.0 or ("TYPE" in m_name.upper()) or ("IEC" in m_name.upper()) or ("AC" in m_name.upper())
+                    tar = float(c.get("connTarrif") or 22.5)
+                    tariffs.append(tar)
+                    raw_st = str(c.get("connStatus") or "").upper()
+                    if raw_st in ["CHARGING", "FINISHING", "OCCUPIED", "INUSE", "IN USE", "BUSY", "SUSPENDEDEV", "SUSPENDEDEVSE"]:
+                        st = "CHARGING"
+                    elif raw_st in ["AVAILABLE", "PREPARING", "ONLINE", "IDLE"]:
+                        st = "AVAILABLE"
+                    else:
+                        st = "FAULTED"
+                    conns.append({
+                        "port_id": f"JIO_C{c_id}",
+                        "label": f"{box_id} - Gun {g_num}",
+                        "type": ("Type-2 AC" if "TYPE" in m_name.upper() else "IEC-60309 AC" if "IEC" in m_name.upper() else f"{m_name} DC"),
+                        "mode": "AC" if is_ac else "DC",
+                        "is_ac": is_ac,
+                        "status": st,
+                        "power_kw": gun_kw,
+                        "tariff_inr": tar,
+                        "tariff_display": f"₹{tar:.2f}/kWh",
+                        "start_soc": None,
+                        "current_soc": None,
+                        "time_remaining_str": None,
+                    })
+                avg_tar = round(sum(tariffs) / len(tariffs), 2) if tariffs else 22.5
+                return conns, avg_tar
+        except urllib.error.HTTPError as e:
+            if e.code == 401 and attempt == 0:
+                new_tok = refresh_jiobp_token(force=True)
+                if new_tok:
+                    token = new_tok
+                    continue
+            return None, 22.5
+        except Exception:
+            return None, 22.5
+    return None, 22.5
 
 def seed_last_known_caches():
     """Pre-warms ChargeZone & Statiq hardware layouts on cold boot so stations never flash empty."""
-    if os.path.exists(CZ_BASELINE_FILE):
-        try:
-            with open(CZ_BASELINE_FILE, "r", encoding="utf-8") as f:
-                cz_base = json.load(f)
-                for sid, obj in cz_base.items():
-                    if sid not in LAST_KNOWN_CONNS and obj.get("connectors"):
-                        LAST_KNOWN_CONNS[sid] = (obj["connectors"], float(obj.get("tariff_inr") or 22.0))
-        except Exception:
-            pass
+    for base_path, def_tar in [(CZ_BASELINE_FILE, 22.0), (JIO_BASELINE_FILE, 22.5)]:
+        if os.path.exists(base_path):
+            try:
+                with open(base_path, "r", encoding="utf-8") as f:
+                    base_obj = json.load(f)
+                    for sid, obj in base_obj.items():
+                        if sid not in LAST_KNOWN_CONNS and obj.get("connectors"):
+                            LAST_KNOWN_CONNS[sid] = (obj["connectors"], float(obj.get("tariff_inr") or def_tar))
+            except Exception:
+                pass
     if os.path.exists(TELEMETRY_JSON):
         try:
             with open(TELEMETRY_JSON, "r", encoding="utf-8") as f:
@@ -572,7 +772,7 @@ def check_nhai_tis_daily():
     return {"checked_at": now_str, "status": status, "details": details}
 
 def poll_once(stations, tata_cache=None, poll_chargezone=True):
-    global CZ_ROLLING_CURSOR
+    global CZ_ROLLING_CURSOR, JIO_ROLLING_CURSOR
     t0 = time.time()
     now_ts = time.time()
     now_iso = datetime.datetime.now().isoformat()
@@ -590,11 +790,26 @@ def poll_once(stations, tata_cache=None, poll_chargezone=True):
             cz_batch_ids.add(cz_stns[(start_i + k) % len(cz_stns)]["station_id"])
         CZ_ROLLING_CURSOR = (start_i + batch_sz) % len(cz_stns)
 
+    jio_stns = [st for st in stations if st["api_source"] == "jiobp"]
+    jio_token = refresh_jiobp_token() if jio_stns else None
+    jio_batch_ids = set()
+    if jio_stns and jio_token:
+        unseeded = [st for st in jio_stns if st["station_id"] not in LAST_KNOWN_CONNS]
+        if unseeded:
+            for st in unseeded[:36]:
+                jio_batch_ids.add(st["station_id"])
+        else:
+            j_batch_sz = 36
+            j_start = JIO_ROLLING_CURSOR % len(jio_stns)
+            for k in range(min(j_batch_sz, len(jio_stns))):
+                jio_batch_ids.add(jio_stns[(j_start + k) % len(jio_stns)]["station_id"])
+            JIO_ROLLING_CURSOR = (j_start + j_batch_sz) % len(jio_stns)
+
     cz_token = get_cz_token() if cz_batch_ids else None
     if tata_cache is None:
         tata_cache = fetch_tatapower_batch()
 
-    # Concurrent CPO polling across Statiq (404 hubs) + Tata Power batch; polite low-rate slice for ChargeZone
+    # Concurrent CPO polling across Statiq (404 hubs) + Tata Power batch + Jio-bp TIMaster batch
     live_results = {}
 
     def _poll_non_cz(st):
@@ -605,6 +820,12 @@ def poll_once(stations, tata_cache=None, poll_chargezone=True):
             return sid, fetch_statiq_station(cpo_id)
         elif src == "chargezone":
             return sid, LAST_KNOWN_CONNS.get(sid, ([], 22.0))
+        elif src == "jiobp":
+            if sid in jio_batch_ids and jio_token:
+                res_c, res_t = fetch_jiobp_station(cpo_id, jio_token)
+                if res_c is not None:
+                    return sid, (res_c, res_t)
+            return sid, LAST_KNOWN_CONNS.get(sid, ([], 22.5))
         elif src == "tatapower":
             tp = tata_cache.get(cpo_id)
             if not tp:

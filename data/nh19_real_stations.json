@@ -1,25 +1,24 @@
 {
   "corridor_id": "KOLKATA_DELHI_NH19",
-  "radius_km": 5.0,
-  "discovered_at": "2026-12-08 19:07:06",
-  "total_stations": 646,
+  "radius_km": 10.0,
+  "total_stations": 742,
   "by_cpo": {
-    "ChargeZone": 128,
-    "Statiq": 226,
-    "HPCL e-Charge": 80,
+    "ChargeZone": 127,
+    "HPCL e-Charge": 81,
+    "Statiq": 229,
     "ChargET": 4,
     "Tata Power EZ Charge": 104,
-    "BPCL e-Drive": 74,
-    "Jio-bp pulse": 11,
+    "BPCL e-Drive": 70,
+    "Jio-bp pulse": 108,
     "GLIDA": 8,
     "goEgo Network": 5,
     "EarthtronEV": 6
   },
   "by_api_source": {
-    "chargezone": 128,
+    "chargezone": 127,
     "statiq": 404,
     "tatapower": 103,
-    "jiobp_static": 11
+    "jiobp": 108
   },
   "stations": [
     {
@@ -69,7 +68,7 @@
       "cpo_id": "13644",
       "api_source": "statiq",
       "name": "Ganesvara",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Taltala, Kolkata, West Bengal 700016",
       "lat": 22.555737,
       "lng": 88.353619,
@@ -613,6 +612,21 @@
       "type": "Individual Planted / Roadside Charger"
     },
     {
+      "station_id": "JIO_2370",
+      "cpo_id": "2370",
+      "api_source": "jiobp",
+      "name": "Jiobp (Restricted) Joyville, Howrah",
+      "cpo": "Jio-bp pulse",
+      "address": "Joyville Shapoorji Housing Private Limited Salap Junction Howrah Amta Road And Bombay Crossing, NH6, Howrah,, Salap, Haora, West Bengal, 711403",
+      "lat": 22.6153125,
+      "lng": 88.28764059999999,
+      "dist_to_nh19_km": 1.1,
+      "chainage_km": 12.4,
+      "state": "West Bengal",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
+    },
+    {
       "station_id": "CZ_67a49003abff9bbba7a54580",
       "cpo_id": "67a49003abff9bbba7a54580",
       "api_source": "chargezone",
@@ -672,21 +686,6 @@
       "connector_count": 1
     },
     {
-      "station_id": "JIO_2370",
-      "cpo_id": "2370",
-      "api_source": "jiobp_static",
-      "name": "Jiobp (Restricted) Joyville, Howrah",
-      "cpo": "Jio-bp pulse",
-      "address": "Joyville Shapoorji Housing Private Limited Salap Junction Howrah Amta Road And Bombay Crossing, NH6, Howrah,, Salap, Haora, West Bengal, 711403",
-      "lat": 22.6153125,
-      "lng": 88.28764059999999,
-      "dist_to_nh19_km": 1.1,
-      "chainage_km": 12.4,
-      "state": "West Bengal",
-      "type": "Fuel Outlet / Mobility Plaza",
-      "connector_count": 2
-    },
-    {
       "station_id": "CZ_67e58b562a6dd3b44cadfa2d",
       "cpo_id": "67e58b562a6dd3b44cadfa2d",
       "api_source": "chargezone",
@@ -703,7 +702,7 @@
     {
       "station_id": "JIO_2349",
       "cpo_id": "2349",
-      "api_source": "jiobp_static",
+      "api_source": "jiobp",
       "name": "Jiobp Shivangan Banquets, Howrah",
       "cpo": "Jio-bp pulse",
       "address": "SHIVANGAN BANQUETS KUNDU MARKETT PVT LTD BALLY, DURGAPUR,, Bally, Haora, West Bengal, 711205",
@@ -941,6 +940,21 @@
       "connector_count": 1
     },
     {
+      "station_id": "JIO_2365",
+      "cpo_id": "2365",
+      "api_source": "jiobp",
+      "name": "Jiobp Surya Hotel",
+      "cpo": "Jio-bp pulse",
+      "address": "SURYA HOTEL, Building No-1, Highway NH2, POLBA DADPUR, Town- Hodla, Dist- HOOGHLY, WEST BENGA, Pandua, Hugli, West Bengal, 712305",
+      "lat": 22.9441625,
+      "lng": 88.18289060000001,
+      "dist_to_nh19_km": 0.11,
+      "chainage_km": 52.2,
+      "state": "West Bengal",
+      "type": "Transit Hotel / Stay",
+      "connector_count": 2
+    },
+    {
       "station_id": "STQ_18227",
       "cpo_id": "18227",
       "api_source": "statiq",
@@ -983,6 +997,21 @@
       "chainage_km": 62.0,
       "state": "West Bengal",
       "type": "Fuel Outlet / Mobility Plaza"
+    },
+    {
+      "station_id": "JIO_2374",
+      "cpo_id": "2374",
+      "api_source": "jiobp",
+      "name": "Jiobp Hotel Hindustan Prime Resort",
+      "cpo": "Jio-bp pulse",
+      "address": "NH2, Hindusthan Hotel, Bhastara, Gurap, West Bengal 712303, Barddhaman, Barddhaman, West Bengal, 712303",
+      "lat": 23.0242125,
+      "lng": 88.1374219,
+      "dist_to_nh19_km": 0.05,
+      "chainage_km": 62.4,
+      "state": "West Bengal",
+      "type": "Transit Hotel / Stay",
+      "connector_count": 2
     },
     {
       "station_id": "STQ_19867",
@@ -1058,6 +1087,21 @@
       "type": "Individual Planted / Roadside Charger"
     },
     {
+      "station_id": "JIO_2358",
+      "cpo_id": "2358",
+      "api_source": "jiobp",
+      "name": "Jiobp Masagram Country Resort, Bardhaman",
+      "cpo": "Jio-bp pulse",
+      "address": "MOHANPUR, NH-II, JAMALPUR, AJHAPUR, SANCHRA, Purba Bardhaman, Ajhapur , Barddhaman, Barddhaman, West Bengal, 713401",
+      "lat": 23.1410625,
+      "lng": 88.04414059999999,
+      "dist_to_nh19_km": 0.03,
+      "chainage_km": 78.6,
+      "state": "West Bengal",
+      "type": "Transit Hotel / Stay",
+      "connector_count": 2
+    },
+    {
       "station_id": "STQ_18261",
       "cpo_id": "18261",
       "api_source": "statiq",
@@ -1073,6 +1117,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_2378",
+      "cpo_id": "2378",
+      "api_source": "jiobp",
+      "name": "Jiobp Jio-bp Mobility Station, Burdwan",
+      "cpo": "Jio-bp pulse",
+      "address": "Plot No, Plot No.686,697,698 & 697/1197,J.L. No.89, Mouza-Joteram, Joteram, Burdwan - I, Taluka: Burdwan - I, District: PURBA BARDHAMAN, State: West Bengal,, Barddhaman, Barddhaman, West Bengal, 713101",
+      "lat": 23.2165125,
+      "lng": 87.92932809999999,
+      "dist_to_nh19_km": 0.08,
+      "chainage_km": 94.9,
+      "state": "West Bengal",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
+    },
+    {
       "station_id": "STQ_18438",
       "cpo_id": "18438",
       "api_source": "statiq",
@@ -1086,20 +1145,6 @@
       "state": "West Bengal",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
-    },
-    {
-      "station_id": "CZ_67e58b532a6dd3b44cadda88",
-      "cpo_id": "67e58b532a6dd3b44cadda88",
-      "api_source": "chargezone",
-      "name": "Manna Filling Station.",
-      "cpo": "ChargeZone",
-      "address": "PLOT NO 2746(P)  KHATIAN NO 195,J.L. NO 013 M",
-      "lat": 23.1512367,
-      "lng": 87.8233592,
-      "dist_to_nh19_km": 8.28,
-      "chainage_km": 102.1,
-      "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
     },
     {
       "station_id": "CZ_682c7367a631c29a64a7f0be",
@@ -1161,6 +1206,21 @@
       "connector_count": 1
     },
     {
+      "station_id": "JIO_2357",
+      "cpo_id": "2357",
+      "api_source": "jiobp",
+      "name": "Jiobp Hotel Food Point",
+      "cpo": "Jio-bp pulse",
+      "address": "VILL - SHYAMSUNDARPUR, BLOCK- BURDWAN-I, CITY- BARDHAMAN, DIST- PURBA BARDHAMAN, West Bengal, Barddhaman, Barddhaman, West Bengal, 713141",
+      "lat": 23.2886125,
+      "lng": 87.78089059999999,
+      "dist_to_nh19_km": 3.65,
+      "chainage_km": 113.7,
+      "state": "West Bengal",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 2
+    },
+    {
       "station_id": "CZ_67e58b5b2a6dd3b44cae2832",
       "cpo_id": "67e58b5b2a6dd3b44cae2832",
       "api_source": "chargezone",
@@ -1188,6 +1248,21 @@
       "state": "West Bengal",
       "type": "Transit Hotel / Stay",
       "connector_count": 1
+    },
+    {
+      "station_id": "JIO_2583",
+      "cpo_id": "2583",
+      "api_source": "jiobp",
+      "name": "Jiobp Jio-bp Mobility Station, GALSI",
+      "cpo": "Jio-bp pulse",
+      "address": "Plot No 6837, 6838, JL No 54, Vill: Galigram, Golgram, West Bengal 713406, Barddhaman, Barddhaman, West Bengal, 713406",
+      "lat": 23.35414945,
+      "lng": 87.66067769,
+      "dist_to_nh19_km": 9.26,
+      "chainage_km": 148.4,
+      "state": "West Bengal",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 3
     },
     {
       "station_id": "STQ_7663",
@@ -1548,6 +1623,21 @@
       "connector_count": 2
     },
     {
+      "station_id": "JIO_2362",
+      "cpo_id": "2362",
+      "api_source": "jiobp",
+      "name": "Jiobp Mishra Hotel & Restaurant",
+      "cpo": "Jio-bp pulse",
+      "address": "Dubchuria, Andal, NH 2, Airport Gate, Opposite Durgapur, Durgapur, Barddhaman, West Bengal, 713321",
+      "lat": 23.5825375,
+      "lng": 87.22389059999999,
+      "dist_to_nh19_km": 0.03,
+      "chainage_km": 204.2,
+      "state": "West Bengal",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 2
+    },
+    {
       "station_id": "STQ_17606",
       "cpo_id": "17606",
       "api_source": "statiq",
@@ -1757,6 +1847,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_2167",
+      "cpo_id": "2167",
+      "api_source": "jiobp",
+      "name": "JioBP Hotel Sumandeep",
+      "cpo": "Jio-bp pulse",
+      "address": "BELIYAD, NH-2 BYPASS ROAD, MUGMA, Dhanbad, Jharkhand, Dhanbad, Dhanbad, Jharkhand, 828207",
+      "lat": 23.7652625,
+      "lng": 86.8062344,
+      "dist_to_nh19_km": 0.01,
+      "chainage_km": 253.3,
+      "state": "West Bengal",
+      "type": "Transit Hotel / Stay",
+      "connector_count": 2
+    },
+    {
       "station_id": "TP_Hotels_Hotel_Sumandeep_NH_2_By_Pass_Road",
       "cpo_id": "Hotels_Hotel_Sumandeep_NH_2_By_Pass_Road",
       "api_source": "tatapower",
@@ -1895,7 +2000,7 @@
       "cpo_id": "17368",
       "api_source": "statiq",
       "name": "CITY FUELS",
-      "cpo": "BPCL e-Drive",
+      "cpo": "Statiq",
       "address": "",
       "lat": 23.83377,
       "lng": 86.51153,
@@ -2010,6 +2115,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_2173",
+      "cpo_id": "2173",
+      "api_source": "jiobp",
+      "name": "JioBP Hotel Raj Munmun International",
+      "cpo": "Jio-bp pulse",
+      "address": "G.T.ROAD BRAHMANDIHA, NEAR RELIANCE PETROL PUMP, G.T.ROAD, BRAHMANDIHA, P.S TOPCHANCHI, Dhanbad, Dhanbad, Jharkhand, 828402",
+      "lat": 23.88428331,
+      "lng": 86.28591767881,
+      "dist_to_nh19_km": 0.08,
+      "chainage_km": 309.5,
+      "state": "Jharkhand",
+      "type": "Transit Hotel / Stay",
+      "connector_count": 2
+    },
+    {
       "station_id": "STQ_9839",
       "cpo_id": "9839",
       "api_source": "statiq",
@@ -2117,7 +2237,7 @@
       "cpo_id": "14737",
       "api_source": "statiq",
       "name": "CHOUDHARY FUELS",
-      "cpo": "Statiq",
+      "cpo": "BPCL e-Drive",
       "address": "",
       "lat": 24.186788,
       "lng": 85.573398,
@@ -2184,21 +2304,6 @@
       "type": "Transit Hotel / Stay"
     },
     {
-      "station_id": "STQ_12082",
-      "cpo_id": "12082",
-      "api_source": "statiq",
-      "name": "JH | Tajpur | PK International & Hotel",
-      "cpo": "Statiq",
-      "address": "PK INTERNATIONAL SEAKONI,",
-      "lat": 24.409347,
-      "lng": 85.2479,
-      "dist_to_nh19_km": 0.01,
-      "chainage_km": 435.0,
-      "state": "Jharkhand",
-      "type": "Transit Hotel / Stay",
-      "pinned_city_hub": false
-    },
-    {
       "station_id": "CZ_67e58b592a6dd3b44cae1649",
       "cpo_id": "67e58b592a6dd3b44cae1649",
       "api_source": "chargezone",
@@ -2211,6 +2316,21 @@
       "chainage_km": 445.3,
       "state": "Jharkhand",
       "type": "Fuel Outlet / Mobility Plaza"
+    },
+    {
+      "station_id": "JIO_3375",
+      "cpo_id": "3375",
+      "api_source": "jiobp",
+      "name": "Bajrangi Hotel",
+      "cpo": "Jio-bp pulse",
+      "address": "Delhi - KolKata Highway, Grand Trunk Road, Vi",
+      "lat": 24.50113,
+      "lng": 85.02166,
+      "dist_to_nh19_km": 0.05,
+      "chainage_km": 461.5,
+      "state": "Jharkhand",
+      "type": "Transit Hotel / Stay",
+      "connector_count": 5
     },
     {
       "station_id": "STQ_6873",
@@ -2286,6 +2406,36 @@
       "state": "Bihar",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_2187",
+      "cpo_id": "2187",
+      "api_source": "jiobp",
+      "name": "Jiobp Hotel Mansarowar, Bihar",
+      "cpo": "Jio-bp pulse",
+      "address": "HOTEL MANSAROWAR, RANJ KUA, MADANPUR, BIHAR, Paithan, Aurangabad, Bihar, 824101",
+      "lat": 24.6684625,
+      "lng": 84.55070309999999,
+      "dist_to_nh19_km": 0.0,
+      "chainage_km": 512.9,
+      "state": "Bihar",
+      "type": "Transit Hotel / Stay",
+      "connector_count": 2
+    },
+    {
+      "station_id": "JIO_2186",
+      "cpo_id": "2186",
+      "api_source": "jiobp",
+      "name": "Jiobp Hare Krishna Restaurant & Hotel",
+      "cpo": "Jio-bp pulse",
+      "address": "Baniya, Rani kuan, PS Madanpur, Aurangabad sadar, Paithan, Aurangabad, Bihar, 824208",
+      "lat": 24.6691125,
+      "lng": 84.5510469,
+      "dist_to_nh19_km": 0.08,
+      "chainage_km": 512.9,
+      "state": "Bihar",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 2
     },
     {
       "station_id": "CZ_67e58b522a6dd3b44cadd422",
@@ -2376,6 +2526,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_2720",
+      "cpo_id": "2720",
+      "api_source": "jiobp",
+      "name": "VANI VATIKA & RESTAURANT",
+      "cpo": "Jio-bp pulse",
+      "address": "NH2,DEHRI ON SONE ROHTAS,BIHAR",
+      "lat": 24.917294,
+      "lng": 84.1150063,
+      "dist_to_nh19_km": 0.06,
+      "chainage_km": 568.7,
+      "state": "Bihar",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 2
+    },
+    {
       "station_id": "STQ_14978",
       "cpo_id": "14978",
       "api_source": "statiq",
@@ -2419,6 +2584,21 @@
       "state": "Bihar",
       "type": "Fuel Outlet / Mobility Plaza",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_2188",
+      "cpo_id": "2188",
+      "api_source": "jiobp",
+      "name": "Jiobp BNS Hotel & Resort",
+      "cpo": "Jio-bp pulse",
+      "address": "XX52+896, Auwan, Bihar, India, Sasaram, Rohtas, Bihar, 821113",
+      "lat": 24.9582875,
+      "lng": 83.9508906,
+      "dist_to_nh19_km": 0.03,
+      "chainage_km": 586.4,
+      "state": "Bihar",
+      "type": "Transit Hotel / Stay",
+      "connector_count": 2
     },
     {
       "station_id": "STQ_14867",
@@ -2554,6 +2734,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_655",
+      "cpo_id": "655",
+      "api_source": "jiobp",
+      "name": "Jiobp Raj Rasoi",
+      "cpo": "Jio-bp pulse",
+      "address": "Near Arti Mill, G T Road, Sirsi, Chandauli, Uttar Pradesh, 232104",
+      "lat": 25.25866,
+      "lng": 83.2917659,
+      "dist_to_nh19_km": 0.06,
+      "chainage_km": 663.1,
+      "state": "Bihar",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 2
+    },
+    {
       "station_id": "STQ_18179",
       "cpo_id": "18179",
       "api_source": "statiq",
@@ -2587,7 +2782,7 @@
       "cpo_id": "15892",
       "api_source": "statiq",
       "name": "PADMAJIT SERVICE STATION",
-      "cpo": "BPCL e-Drive",
+      "cpo": "Statiq",
       "address": "",
       "lat": 25.272058,
       "lng": 83.265099,
@@ -2682,6 +2877,21 @@
       "chainage_km": 679.9,
       "state": "Uttar Pradesh",
       "type": "Transit Hotel / Stay"
+    },
+    {
+      "station_id": "STQ_8540",
+      "cpo_id": "8540",
+      "api_source": "statiq",
+      "name": "UP | Chandauli | The Park Green Hotel & Resort",
+      "cpo": "Statiq",
+      "address": "The Park Green Hotel &amp; Resort NH2 GODHA",
+      "lat": 25.259144,
+      "lng": 83.128046,
+      "dist_to_nh19_km": 0.06,
+      "chainage_km": 679.9,
+      "state": "Uttar Pradesh",
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16555",
@@ -2817,6 +3027,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_3848",
+      "cpo_id": "3848",
+      "api_source": "jiobp",
+      "name": "Maurya EV charging Station",
+      "cpo": "Jio-bp pulse",
+      "address": "SH 5A Chunar, Mirzapur, 231305, Uttar Pradesh",
+      "lat": 25.21006,
+      "lng": 83.02879,
+      "dist_to_nh19_km": 4.9,
+      "chainage_km": 691.4,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 3
+    },
+    {
       "station_id": "STQ_15888",
       "cpo_id": "15888",
       "api_source": "statiq",
@@ -2935,6 +3160,21 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "connector_count": 1
+    },
+    {
+      "station_id": "JIO_3215",
+      "cpo_id": "3215",
+      "api_source": "jiobp",
+      "name": "Neelam Tyre House",
+      "cpo": "Jio-bp pulse",
+      "address": "Lehertara Industrial Estate, Lahartara Road, Oppsite-Saat Phere Garden, Village-Shivdaspur, Tehsil- Sadar, District-Varanasi, Uttar Pradesh - 221103",
+      "lat": 25.30397,
+      "lng": 82.96755,
+      "dist_to_nh19_km": 6.24,
+      "chainage_km": 698.2,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 5
     },
     {
       "station_id": "CZ_67e58b592a6dd3b44cae18b9",
@@ -3156,6 +3396,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_2286",
+      "cpo_id": "2286",
+      "api_source": "jiobp",
+      "name": "Jiobp Jio-bp Mobility Station, Varanasi TS",
+      "cpo": "Jio-bp pulse",
+      "address": "PARGANA KASWAR RAJA, Varanasi, Thatra, Uttar Pradesh, 221307",
+      "lat": 25.26444,
+      "lng": 82.69861,
+      "dist_to_nh19_km": 0.12,
+      "chainage_km": 726.4,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
+    },
+    {
       "station_id": "STQ_19433",
       "cpo_id": "19433",
       "api_source": "statiq",
@@ -3229,11 +3484,26 @@
       "type": "Fuel Outlet / Mobility Plaza"
     },
     {
+      "station_id": "JIO_721",
+      "cpo_id": "721",
+      "api_source": "jiobp",
+      "name": "Jiobp Jio-bp Mobility Station, Handia",
+      "cpo": "Jio-bp pulse",
+      "address": "\"UET005, Arazi No. 462, On Allahabad To Varanasi Road,, Village-Upardahan, Tehsil-Handia, Allahabad, Uttar Pradesh 221503",
+      "lat": 25.3505395,
+      "lng": 82.2375127,
+      "dist_to_nh19_km": 0.13,
+      "chainage_km": 775.3,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
+    },
+    {
       "station_id": "STQ_10510",
       "cpo_id": "10510",
       "api_source": "statiq",
       "name": "2001619-GHANSHYAM FILLING STATION",
-      "cpo": "Statiq",
+      "cpo": "BPCL e-Drive",
       "address": "",
       "lat": 25.351579,
       "lng": 82.228643,
@@ -3360,6 +3630,36 @@
       "type": "Fuel Outlet / Mobility Plaza"
     },
     {
+      "station_id": "JIO_809",
+      "cpo_id": "809",
+      "api_source": "jiobp",
+      "name": "Jiobp CWC Naini",
+      "cpo": "Jio-bp pulse",
+      "address": "Plot No.D-1,UPSIDC Ind. Area, PO, TSL, Mirzapur Road, Naini (Allahabad)",
+      "lat": 25.3452935,
+      "lng": 81.8977368,
+      "dist_to_nh19_km": 9.29,
+      "chainage_km": 809.1,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
+    },
+    {
+      "station_id": "JIO_3670",
+      "cpo_id": "3670",
+      "api_source": "jiobp",
+      "name": "Prayag Darshan EVCS",
+      "cpo": "Jio-bp pulse",
+      "address": "H. No. 47/4418 Sachha Baba Nagar, Arail, (Sel",
+      "lat": 25.419063,
+      "lng": 81.8832778,
+      "dist_to_nh19_km": 2.0,
+      "chainage_km": 812.3,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 5
+    },
+    {
       "station_id": "STQ_17411",
       "cpo_id": "17411",
       "api_source": "statiq",
@@ -3373,6 +3673,36 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_3693",
+      "cpo_id": "3693",
+      "api_source": "jiobp",
+      "name": "Global EV Charging Station",
+      "cpo": "Jio-bp pulse",
+      "address": "1566 Kidwai Nagar Matiyara Road Allahpur Alla",
+      "lat": 25.4538265,
+      "lng": 81.8729527,
+      "dist_to_nh19_km": 1.23,
+      "chainage_km": 814.5,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 3
+    },
+    {
+      "station_id": "JIO_3654",
+      "cpo_id": "3654",
+      "api_source": "jiobp",
+      "name": "Subh Indra EVCS",
+      "cpo": "Jio-bp pulse",
+      "address": "1176/c/23/141 kidwai nagar, allahpur, Prayagr",
+      "lat": 25.4580359,
+      "lng": 81.8711621,
+      "dist_to_nh19_km": 1.68,
+      "chainage_km": 814.5,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 2
     },
     {
       "station_id": "STQ_17511",
@@ -3403,6 +3733,21 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_3663",
+      "cpo_id": "3663",
+      "api_source": "jiobp",
+      "name": "SHIVANSH | BANK ROAD | PRAYAGRAJ",
+      "cpo": "Jio-bp pulse",
+      "address": "11/13, Bank Road, near Pehalwan Baba Mandir,",
+      "lat": 25.46897,
+      "lng": 81.859444,
+      "dist_to_nh19_km": 3.08,
+      "chainage_km": 814.8,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 10
     },
     {
       "station_id": "STQ_17429",
@@ -3479,6 +3824,21 @@
       "connector_count": 1
     },
     {
+      "station_id": "JIO_3640",
+      "cpo_id": "3640",
+      "api_source": "jiobp",
+      "name": "Ratan EV Charging Station",
+      "cpo": "Jio-bp pulse",
+      "address": "24 Nawab Yousuf road, Royal Hotel Compaund Ci",
+      "lat": 25.4496211,
+      "lng": 81.8288889,
+      "dist_to_nh19_km": 1.21,
+      "chainage_km": 818.9,
+      "state": "Uttar Pradesh",
+      "type": "Transit Hotel / Stay",
+      "connector_count": 2
+    },
+    {
       "station_id": "STQ_17450",
       "cpo_id": "17450",
       "api_source": "statiq",
@@ -3553,6 +3913,21 @@
       "type": "Fuel Outlet / Mobility Plaza"
     },
     {
+      "station_id": "JIO_3667",
+      "cpo_id": "3667",
+      "api_source": "jiobp",
+      "name": "PARI | JHALWA | PRAYAGRAJ",
+      "cpo": "Jio-bp pulse",
+      "address": "IIIT Gate No. 4, Jhalwa, Prayagraj, Uttar Pra",
+      "lat": 25.433062,
+      "lng": 81.769778,
+      "dist_to_nh19_km": 1.83,
+      "chainage_km": 825.1,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 4
+    },
+    {
       "station_id": "STQ_17446",
       "cpo_id": "17446",
       "api_source": "statiq",
@@ -3566,6 +3941,21 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_847",
+      "cpo_id": "847",
+      "api_source": "jiobp",
+      "name": "Jiobp Prayagraj Domestic Airport",
+      "cpo": "Jio-bp pulse",
+      "address": "Allahabad Airport Terminal, Bamrauli Airport Area, Bamrauli, Prayagraj, Kathula Gospur, Uttar Pradesh 211012",
+      "lat": 25.4303867,
+      "lng": 81.7412384,
+      "dist_to_nh19_km": 1.99,
+      "chainage_km": 827.9,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
     },
     {
       "station_id": "CZ_67e58b542a6dd3b44cade086",
@@ -3595,6 +3985,21 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_810",
+      "cpo_id": "810",
+      "api_source": "jiobp",
+      "name": "Jiobp Rajput Hotel and Restaurant",
+      "cpo": "Jio-bp pulse",
+      "address": "Samaspur Branch Post Office, Kanpur National Highway, Samaspur, Pratapgarh, Uttar Pradesh, 230201",
+      "lat": 25.599781,
+      "lng": 81.5668221,
+      "dist_to_nh19_km": 5.34,
+      "chainage_km": 853.0,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 2
     },
     {
       "station_id": "TP_Hotels_Rajput_Hotel_And_Restaurant_Samaspur",
@@ -3627,6 +4032,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_819",
+      "cpo_id": "819",
+      "api_source": "jiobp",
+      "name": "Jiobp Ram Ji Hotel",
+      "cpo": "Jio-bp pulse",
+      "address": "Makhdompur Kaji, KokhrajUperhar",
+      "lat": 25.581186,
+      "lng": 81.513947,
+      "dist_to_nh19_km": 0.08,
+      "chainage_km": 855.7,
+      "state": "Uttar Pradesh",
+      "type": "Transit Hotel / Stay",
+      "connector_count": 2
+    },
+    {
       "station_id": "TP_Hotels_Ramji_Hotel_Restaurant",
       "cpo_id": "Hotels_Ramji_Hotel_Restaurant",
       "api_source": "tatapower",
@@ -3655,6 +4075,21 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_2305",
+      "cpo_id": "2305",
+      "api_source": "jiobp",
+      "name": "Jiobp Jio-bp Mobility Station, Saini -TS",
+      "cpo": "Jio-bp pulse",
+      "address": "NH2, Kalyanpur, Sirathu, Uttar Pradesh 212201",
+      "lat": 25.610027,
+      "lng": 81.419468,
+      "dist_to_nh19_km": 0.06,
+      "chainage_km": 865.8,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
     },
     {
       "station_id": "STQ_15265",
@@ -3699,6 +4134,21 @@
       "state": "Uttar Pradesh",
       "type": "Fuel Outlet / Mobility Plaza",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_2666",
+      "cpo_id": "2666",
+      "api_source": "jiobp",
+      "name": "Jiobp Jio-bp Mobility Station, Khaga City",
+      "cpo": "Jio-bp pulse",
+      "address": "Khaga, Katoghan, Uttar Pradesh 212655",
+      "lat": 25.7556041,
+      "lng": 81.1617917,
+      "dist_to_nh19_km": 0.06,
+      "chainage_km": 896.6,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
     },
     {
       "station_id": "STQ_19675",
@@ -3805,6 +4255,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_749",
+      "cpo_id": "749",
+      "api_source": "jiobp",
+      "name": "Jiobp Nasheman Hotel, Fatehpur",
+      "cpo": "Jio-bp pulse",
+      "address": "NH19, Narayanpur, Near Medical College, Fatehpur, Uttar Pradesh",
+      "lat": 25.9776269,
+      "lng": 80.7634274,
+      "dist_to_nh19_km": 0.05,
+      "chainage_km": 945.2,
+      "state": "Uttar Pradesh",
+      "type": "Transit Hotel / Stay",
+      "connector_count": 2
+    },
+    {
       "station_id": "STQ_7305",
       "cpo_id": "7305",
       "api_source": "statiq",
@@ -3839,7 +4304,7 @@
       "cpo_id": "16054",
       "api_source": "statiq",
       "name": "SAVITRI FILLING STATION",
-      "cpo": "BPCL e-Drive",
+      "cpo": "Statiq",
       "address": "",
       "lat": 26.014892,
       "lng": 80.583551,
@@ -3865,6 +4330,36 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_1998",
+      "cpo_id": "1998",
+      "api_source": "jiobp",
+      "name": "Jiobp Royal Mansion Lawns",
+      "cpo": "Jio-bp pulse",
+      "address": "Kanpur-Prayag Highway, Sarsol, 209402",
+      "lat": 26.295836,
+      "lng": 80.483416,
+      "dist_to_nh19_km": 0.04,
+      "chainage_km": 991.7,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
+    },
+    {
+      "station_id": "JIO_772",
+      "cpo_id": "772",
+      "api_source": "jiobp",
+      "name": "Jiobp Jio-bp Mobility Station, Kanpur 2",
+      "cpo": "Jio-bp pulse",
+      "address": "UET007, Khasra No. 1481, 1484, Kanpur Fatehpur Road NH-2, Village - Maharajpur, Tehsil - Kanpur,, Kanpur Nagar,209402",
+      "lat": 26.309788,
+      "lng": 80.47679,
+      "dist_to_nh19_km": 0.04,
+      "chainage_km": 993.4,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
+    },
+    {
       "station_id": "STQ_19194",
       "cpo_id": "19194",
       "api_source": "statiq",
@@ -3878,6 +4373,36 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_3716",
+      "cpo_id": "3716",
+      "api_source": "jiobp",
+      "name": "A.E ENTERPRISES | RAMADEVI | KANPUR",
+      "cpo": "Jio-bp pulse",
+      "address": "Plot No. 6, next to Malik Guest House, Vinoba",
+      "lat": 26.412251,
+      "lng": 80.38475,
+      "dist_to_nh19_km": 0.29,
+      "chainage_km": 1007.9,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 20
+    },
+    {
+      "station_id": "JIO_784",
+      "cpo_id": "784",
+      "api_source": "jiobp",
+      "name": "Jiobp Kanpur Municipal Corporation Office Zone-2",
+      "cpo": "Jio-bp pulse",
+      "address": "Besides Motijheel Metro Station, Benjhabar Rd, Swaroop Nagar, Kanpur,U.P.-208001",
+      "lat": 26.420473,
+      "lng": 80.375358,
+      "dist_to_nh19_km": 1.55,
+      "chainage_km": 1008.1,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
     },
     {
       "station_id": "CZ_680c765e66609739d69c4f24",
@@ -3909,6 +4434,36 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_680",
+      "cpo_id": "680",
+      "api_source": "jiobp",
+      "name": "Jiobp KMC, Fountain Park, Kidwai",
+      "cpo": "Jio-bp pulse",
+      "address": "133/152, M Block, Kidwai Nagar, Kanpur, U.P. 208011",
+      "lat": 26.43341,
+      "lng": 80.333,
+      "dist_to_nh19_km": 1.8,
+      "chainage_km": 1014.6,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
+    },
+    {
+      "station_id": "JIO_3655",
+      "cpo_id": "3655",
+      "api_source": "jiobp",
+      "name": "Stellar EV Charging Station",
+      "cpo": "Jio-bp pulse",
+      "address": "133/236, Kidwai Nagar, Bypass Road, Transport",
+      "lat": 26.44259,
+      "lng": 80.336604,
+      "dist_to_nh19_km": 2.88,
+      "chainage_km": 1014.7,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 3
+    },
+    {
       "station_id": "STQ_17523",
       "cpo_id": "17523",
       "api_source": "statiq",
@@ -3924,6 +4479,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_3676",
+      "cpo_id": "3676",
+      "api_source": "jiobp",
+      "name": "Navika EV Charging Station",
+      "cpo": "Jio-bp pulse",
+      "address": "133/150, Naya Purwa, Kidwai Nagar, Kanpur, Ut",
+      "lat": 26.437917,
+      "lng": 80.329535,
+      "dist_to_nh19_km": 2.12,
+      "chainage_km": 1015.4,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 15
+    },
+    {
       "station_id": "STQ_17519",
       "cpo_id": "17519",
       "api_source": "statiq",
@@ -3937,6 +4507,21 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_3696",
+      "cpo_id": "3696",
+      "api_source": "jiobp",
+      "name": "E-DRIVE POWER HUB-2 | NAUBASTA | KANPUR",
+      "cpo": "Jio-bp pulse",
+      "address": "Plot No. 1396 Sector A, Near Jogi Baba Mandir",
+      "lat": 26.405547,
+      "lng": 80.312406,
+      "dist_to_nh19_km": 0.32,
+      "chainage_km": 1017.2,
+      "state": "Uttar Pradesh",
+      "type": "Commercial / CPO Hub",
+      "connector_count": 10
     },
     {
       "station_id": "CZ_67e58b592a6dd3b44cae19a8",
@@ -3993,6 +4578,36 @@
       "chainage_km": 1022.2,
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "JIO_3705",
+      "cpo_id": "3705",
+      "api_source": "jiobp",
+      "name": "BAARA EVCS | BAARA HIGHWAY | KANPUR",
+      "cpo": "Jio-bp pulse",
+      "address": "16 W-2, Juhi Kalan, Barra Bypass Crossing, Ka",
+      "lat": 26.426658,
+      "lng": 80.307739,
+      "dist_to_nh19_km": 0.03,
+      "chainage_km": 1022.7,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 3
+    },
+    {
+      "station_id": "JIO_783",
+      "cpo_id": "783",
+      "api_source": "jiobp",
+      "name": "Jiobp KMC, Saket Nagar",
+      "cpo": "Jio-bp pulse",
+      "address": "Parag Dairy Rd, Niralanagar Juhi, Juhi Kalan, Kanpur, U.P.-208014",
+      "lat": 26.443915,
+      "lng": 80.308922,
+      "dist_to_nh19_km": 1.7,
+      "chainage_km": 1023.5,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
     },
     {
       "station_id": "TP_TPC_CP_Purnima_Enterprises",
@@ -4083,6 +4698,36 @@
       "type": "Fuel Outlet / Mobility Plaza"
     },
     {
+      "station_id": "JIO_3683",
+      "cpo_id": "3683",
+      "api_source": "jiobp",
+      "name": "Kushwaha EV Charging Station",
+      "cpo": "Jio-bp pulse",
+      "address": "116/258B1, Ram lala road, Aadarsh Medical sto",
+      "lat": 26.47478,
+      "lng": 80.27368,
+      "dist_to_nh19_km": 3.64,
+      "chainage_km": 1027.9,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 10
+    },
+    {
+      "station_id": "JIO_3735",
+      "cpo_id": "3735",
+      "api_source": "jiobp",
+      "name": "COCO | RAWATPUR | KANPUR",
+      "cpo": "Jio-bp pulse",
+      "address": "ARJI NO 925 KESHAV PURAM KALYAN PUR KANPUR,KA",
+      "lat": 26.482025,
+      "lng": 80.278184,
+      "dist_to_nh19_km": 4.55,
+      "chainage_km": 1027.9,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 20
+    },
+    {
       "station_id": "STQ_17448",
       "cpo_id": "17448",
       "api_source": "statiq",
@@ -4155,6 +4800,21 @@
       "type": "Individual Planted / Roadside Charger"
     },
     {
+      "station_id": "JIO_3695",
+      "cpo_id": "3695",
+      "api_source": "jiobp",
+      "name": "E - Drive Power Hub EV Charging Station",
+      "cpo": "Jio-bp pulse",
+      "address": "1246/07, MAHAVEER NAGAR PANKI, KANPUR, 208001",
+      "lat": 26.4629737,
+      "lng": 80.2254318,
+      "dist_to_nh19_km": 0.57,
+      "chainage_km": 1031.8,
+      "state": "Uttar Pradesh",
+      "type": "Commercial / CPO Hub",
+      "connector_count": 5
+    },
+    {
       "station_id": "STQ_17416",
       "cpo_id": "17416",
       "api_source": "statiq",
@@ -4214,6 +4874,21 @@
       "type": "Fuel Outlet / Mobility Plaza"
     },
     {
+      "station_id": "JIO_771",
+      "cpo_id": "771",
+      "api_source": "jiobp",
+      "name": "Jiobp Janta Dhaba, Kanpur",
+      "cpo": "Jio-bp pulse",
+      "address": "Bhautipratappur, Uttar Pradesh",
+      "lat": 26.451741,
+      "lng": 80.197213,
+      "dist_to_nh19_km": 0.02,
+      "chainage_km": 1034.6,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 2
+    },
+    {
       "station_id": "STQ_14969",
       "cpo_id": "14969",
       "api_source": "statiq",
@@ -4256,6 +4931,21 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_2337",
+      "cpo_id": "2337",
+      "api_source": "jiobp",
+      "name": "Jiobp Village Da Dhaba- TATA.ev Megacharger",
+      "cpo": "Jio-bp pulse",
+      "address": "ETAWAH ROAD-BISAYAKPUR, Rania, Uttar Pradesh 209101",
+      "lat": 26.412075,
+      "lng": 80.097247,
+      "dist_to_nh19_km": 0.03,
+      "chainage_km": 1046.3,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 4
     },
     {
       "station_id": "STQ_15230",
@@ -4459,6 +5149,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_2692",
+      "cpo_id": "2692",
+      "api_source": "jiobp",
+      "name": "Jiobp Jio-bp Mobility Station, Secundra",
+      "cpo": "Jio-bp pulse",
+      "address": "KHASRA NO. 26, NH19, BHAUPUR, AURAIYA, AURAIYA, UTTAR PRADESH - 206122",
+      "lat": 26.4321658,
+      "lng": 79.5459926,
+      "dist_to_nh19_km": 0.06,
+      "chainage_km": 1105.8,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 1
+    },
+    {
       "station_id": "STQ_7631",
       "cpo_id": "7631",
       "api_source": "statiq",
@@ -4474,6 +5179,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_820",
+      "cpo_id": "820",
+      "api_source": "jiobp",
+      "name": "Jiobp Amardeep Hotel",
+      "cpo": "Jio-bp pulse",
+      "address": "Etawah Kanpur Highway, Samarthpur, 206122",
+      "lat": 26.473128,
+      "lng": 79.48838,
+      "dist_to_nh19_km": 0.04,
+      "chainage_km": 1113.6,
+      "state": "Uttar Pradesh",
+      "type": "Transit Hotel / Stay",
+      "connector_count": 2
+    },
+    {
       "station_id": "CZ_67e58b532a6dd3b44caddba2",
       "cpo_id": "67e58b532a6dd3b44caddba2",
       "api_source": "chargezone",
@@ -4486,6 +5206,51 @@
       "chainage_km": 1115.8,
       "state": "Uttar Pradesh",
       "type": "Fuel Outlet / Mobility Plaza"
+    },
+    {
+      "station_id": "JIO_3401",
+      "cpo_id": "3401",
+      "api_source": "jiobp",
+      "name": "M L Dhaba and Restaurant",
+      "cpo": "Jio-bp pulse",
+      "address": "Etawah-Kanpur Highway, Near-Petrol Pump, Shas",
+      "lat": 26.56765,
+      "lng": 79.3021,
+      "dist_to_nh19_km": 0.01,
+      "chainage_km": 1135.4,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 2
+    },
+    {
+      "station_id": "JIO_3431",
+      "cpo_id": "3431",
+      "api_source": "jiobp",
+      "name": "Hotel Heera Palace",
+      "cpo": "Jio-bp pulse",
+      "address": "Etawah-Kanpur Highway, Village-Sarai Babarpur",
+      "lat": 26.56937,
+      "lng": 79.30118,
+      "dist_to_nh19_km": 0.06,
+      "chainage_km": 1135.6,
+      "state": "Uttar Pradesh",
+      "type": "Transit Hotel / Stay",
+      "connector_count": 2
+    },
+    {
+      "station_id": "JIO_804",
+      "cpo_id": "804",
+      "api_source": "jiobp",
+      "name": "Jiobp Shah Food Court, Etawah",
+      "cpo": "Jio-bp pulse",
+      "address": "Shah Food Court, Etawah Mahewa, Uttar Pradesh",
+      "lat": 26.621495,
+      "lng": 79.2264728,
+      "dist_to_nh19_km": 0.01,
+      "chainage_km": 1145.1,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 2
     },
     {
       "station_id": "STQ_19086",
@@ -4545,6 +5310,21 @@
       "state": "Uttar Pradesh",
       "type": "Highway Dhaba / Food Hub",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_840",
+      "cpo_id": "840",
+      "api_source": "jiobp",
+      "name": "Jiobp Rasoi Family Dhaba",
+      "cpo": "Jio-bp pulse",
+      "address": "Maniya Mau, Mahewa,Etawah, UP",
+      "lat": 26.717315,
+      "lng": 79.126204,
+      "dist_to_nh19_km": 0.06,
+      "chainage_km": 1160.2,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 2
     },
     {
       "station_id": "STQ_16411",
@@ -4665,6 +5445,21 @@
       "type": "Individual Planted / Roadside Charger"
     },
     {
+      "station_id": "JIO_506",
+      "cpo_id": "506",
+      "api_source": "jiobp",
+      "name": "Jiobp Sagar Grand, Etawah",
+      "cpo": "Jio-bp pulse",
+      "address": "Sarai Bhoopat Railway Crossing, Sagar Grand Hotel & Restaurant, NH-2, Agra Road, Malajani, Jaswantnagar, Etawah, Uttar Pradesh, 206245",
+      "lat": 26.839069,
+      "lng": 78.944685,
+      "dist_to_nh19_km": 0.07,
+      "chainage_km": 1183.5,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 2
+    },
+    {
       "station_id": "TP_Hotels_Sagar_Grand_H_R_Jaswantnagar",
       "cpo_id": "Hotels_Sagar_Grand_H_R_Jaswantnagar",
       "api_source": "tatapower",
@@ -4727,7 +5522,7 @@
       "cpo_id": "15501",
       "api_source": "statiq",
       "name": "S.S. FILLING STATION",
-      "cpo": "BPCL e-Drive",
+      "cpo": "Statiq",
       "address": "",
       "lat": 26.9593,
       "lng": 78.82356,
@@ -4736,6 +5531,21 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_1467",
+      "cpo_id": "1467",
+      "api_source": "jiobp",
+      "name": "Jiobp Jio-bp Mobility Station, Agra-II",
+      "cpo": "Jio-bp pulse",
+      "address": "Ground Floor, Bachela Bacheli Nh 2, Agra Kanpur, Near Milestone 287, Rd, Kathpori, Uttar Pradesh 205151",
+      "lat": 26.974661,
+      "lng": 78.806169,
+      "dist_to_nh19_km": 0.35,
+      "chainage_km": 1203.9,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
     },
     {
       "station_id": "STQ_7331",
@@ -4824,6 +5634,21 @@
       "chainage_km": 1278.8,
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "JIO_2819",
+      "cpo_id": "2819",
+      "api_source": "jiobp",
+      "name": "Jiobp Kuberpur Bus Hub",
+      "cpo": "Jio-bp pulse",
+      "address": "64HQ+8PX, Nangla Ram, Baksh, Dhaurra, Uttar Pradesh 283202, Etmadpur, Agra, Uttar Pradesh, 283202",
+      "lat": 27.228297,
+      "lng": 78.139625,
+      "dist_to_nh19_km": 8.3,
+      "chainage_km": 1279.1,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 10
     },
     {
       "station_id": "STQ_11856",
@@ -5251,6 +6076,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_3672",
+      "cpo_id": "3672",
+      "api_source": "jiobp",
+      "name": "PowerHub EV Charging Station",
+      "cpo": "Jio-bp pulse",
+      "address": "K No. 423 Deep Nagar, Dehtora, Bodla Road, Ne",
+      "lat": 27.19485,
+      "lng": 77.949801,
+      "dist_to_nh19_km": 2.14,
+      "chainage_km": 1302.8,
+      "state": "Uttar Pradesh",
+      "type": "Commercial / CPO Hub",
+      "connector_count": 10
+    },
+    {
       "station_id": "STQ_17408",
       "cpo_id": "17408",
       "api_source": "statiq",
@@ -5469,6 +6309,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_92",
+      "cpo_id": "92",
+      "api_source": "jiobp",
+      "name": "Jiobp Jio-bp Mobility Station, Agra",
+      "cpo": "Jio-bp pulse",
+      "address": "7QMW+MRX, Shehzadpur Pauri, Uttar Pradesh 281122",
+      "lat": 27.284398,
+      "lng": 77.79708477,
+      "dist_to_nh19_km": 0.03,
+      "chainage_km": 1322.0,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
+    },
+    {
       "station_id": "STQ_18059",
       "cpo_id": "18059",
       "api_source": "statiq",
@@ -5482,6 +6337,21 @@
       "state": "Uttar Pradesh",
       "type": "Highway Dhaba / Food Hub",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_422",
+      "cpo_id": "422",
+      "api_source": "jiobp",
+      "name": "Jiobp Jio-bp Mobility Station, Mathura",
+      "cpo": "Jio-bp pulse",
+      "address": "Khasra No, 332 & 333, On Agra To Delhi Road(NH-02), Barari, Mathura, Taluka: Mathura, District: MATHURA, State: Uttar Pradesh, PIN: 281005",
+      "lat": 27.360436,
+      "lng": 77.719006,
+      "dist_to_nh19_km": 0.11,
+      "chainage_km": 1334.0,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
     },
     {
       "station_id": "STQ_12844",
@@ -5573,6 +6443,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_3469",
+      "cpo_id": "3469",
+      "api_source": "jiobp",
+      "name": "Dev Dhaba",
+      "cpo": "Jio-bp pulse",
+      "address": "Laxmi Nagar Mathura, Village-Taiyapur, Tehsil",
+      "lat": 27.517309,
+      "lng": 77.716556,
+      "dist_to_nh19_km": 5.76,
+      "chainage_km": 1355.8,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 5
+    },
+    {
       "station_id": "STQ_15479",
       "cpo_id": "15479",
       "api_source": "statiq",
@@ -5586,6 +6471,51 @@
       "state": "Uttar Pradesh",
       "type": "Highway Dhaba / Food Hub",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_3483",
+      "cpo_id": "3483",
+      "api_source": "jiobp",
+      "name": "Saraswat Shudhh Shakahari Family Bhojnalaya",
+      "cpo": "Jio-bp pulse",
+      "address": "Mathura-Aligarh Road, Village- Shahpur Gosana",
+      "lat": 27.524533,
+      "lng": 77.734569,
+      "dist_to_nh19_km": 7.41,
+      "chainage_km": 1356.1,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 5
+    },
+    {
+      "station_id": "JIO_3474",
+      "cpo_id": "3474",
+      "api_source": "jiobp",
+      "name": "Laddu Gopal Dhaba",
+      "cpo": "Jio-bp pulse",
+      "address": "Raya-Virndavan Road, Village-Panigaon Banger,",
+      "lat": 27.56032,
+      "lng": 77.72764,
+      "dist_to_nh19_km": 7.55,
+      "chainage_km": 1356.1,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 5
+    },
+    {
+      "station_id": "JIO_800",
+      "cpo_id": "800",
+      "api_source": "jiobp",
+      "name": "Jiobp Shiva Dhaba",
+      "cpo": "Jio-bp pulse",
+      "address": "Yamuna Expy., Posh Colony, Gaudholi Puram Twp, Vrindavan, Malhai, Uttar Pradesh – 281204",
+      "lat": 27.546014,
+      "lng": 77.7554215,
+      "dist_to_nh19_km": 9.64,
+      "chainage_km": 1356.1,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 2
     },
     {
       "station_id": "STQ_7328",
@@ -5785,7 +6715,7 @@
       "cpo_id": "10440",
       "api_source": "statiq",
       "name": "2022791-SATGURU FILLING STATION",
-      "cpo": "BPCL e-Drive",
+      "cpo": "Statiq",
       "address": "",
       "lat": 27.700066,
       "lng": 77.513951,
@@ -5823,6 +6753,21 @@
       "chainage_km": 1391.7,
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "JIO_3579",
+      "cpo_id": "3579",
+      "api_source": "jiobp",
+      "name": "Shree Govind Garden Restaurant & Guest House",
+      "cpo": "Jio-bp pulse",
+      "address": "Nandgaon Road, Opposite Vijay Ratan Inter Col",
+      "lat": 27.740897,
+      "lng": 77.412876,
+      "dist_to_nh19_km": 5.61,
+      "chainage_km": 1393.5,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 5
     },
     {
       "station_id": "STQ_11284",
@@ -5884,6 +6829,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_3609",
+      "cpo_id": "3609",
+      "api_source": "jiobp",
+      "name": "MUNI JI RESTAURANT AND GARDEN",
+      "cpo": "Jio-bp pulse",
+      "address": "Delhi-Mathura Road, Village-Kotban, Tahsil- C",
+      "lat": 27.835854,
+      "lng": 77.416463,
+      "dist_to_nh19_km": 0.04,
+      "chainage_km": 1399.4,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 5
+    },
+    {
       "station_id": "CZ_67e2409283c7ee1d22a6abeb",
       "cpo_id": "67e2409283c7ee1d22a6abeb",
       "api_source": "chargezone",
@@ -5926,6 +6886,36 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_507",
+      "cpo_id": "507",
+      "api_source": "jiobp",
+      "name": "Jiobp Sukh Sagar Hotel, Kotwan",
+      "cpo": "Jio-bp pulse",
+      "address": "Sukh Sagar Hotel,  NH 19, Kotwan, Uttar Pradesh 281403",
+      "lat": 27.846955,
+      "lng": 77.412331,
+      "dist_to_nh19_km": 0.22,
+      "chainage_km": 1400.6,
+      "state": "Uttar Pradesh",
+      "type": "Transit Hotel / Stay",
+      "connector_count": 2
+    },
+    {
+      "station_id": "JIO_3512",
+      "cpo_id": "3512",
+      "api_source": "jiobp",
+      "name": "Gulshan Dhaba Kotwan",
+      "cpo": "Jio-bp pulse",
+      "address": "NH-1, Chennai-Delhi Highway, Village-Kotwan,",
+      "lat": 27.847269,
+      "lng": 77.409134,
+      "dist_to_nh19_km": 0.03,
+      "chainage_km": 1400.8,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 5
     },
     {
       "station_id": "STQ_1613",
@@ -5988,6 +6978,36 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_3332",
+      "cpo_id": "3332",
+      "api_source": "jiobp",
+      "name": "Royal Shiva Dhaba",
+      "cpo": "Jio-bp pulse",
+      "address": "Delhi-Mathura Road, Near Gau Sewa Dham Hospit",
+      "lat": 27.86654,
+      "lng": 77.39575,
+      "dist_to_nh19_km": 0.05,
+      "chainage_km": 1403.4,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 5
+    },
+    {
+      "station_id": "JIO_1441",
+      "cpo_id": "1441",
+      "api_source": "jiobp",
+      "name": "Jiobp Jio-bp Mobility Station, Hodal",
+      "cpo": "Jio-bp pulse",
+      "address": "Jio Bo Petrol Pump, NH-44, Opp. Chotiwala Punjabi Truck Dhaba, Haryana 121106",
+      "lat": 27.873987,
+      "lng": 77.389444,
+      "dist_to_nh19_km": 0.07,
+      "chainage_km": 1404.4,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 2
+    },
+    {
       "station_id": "STQ_12774",
       "cpo_id": "12774",
       "api_source": "statiq",
@@ -6018,6 +7038,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_3344",
+      "cpo_id": "3344",
+      "api_source": "jiobp",
+      "name": "Dhaba Highway King",
+      "cpo": "Jio-bp pulse",
+      "address": "NH19, Chennai-Delhi Highway, G.T. Road, Villa",
+      "lat": 27.96317,
+      "lng": 77.34601,
+      "dist_to_nh19_km": 0.04,
+      "chainage_km": 1415.7,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 5
+    },
+    {
       "station_id": "STQ_15952",
       "cpo_id": "15952",
       "api_source": "statiq",
@@ -6046,6 +7081,36 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_3490",
+      "cpo_id": "3490",
+      "api_source": "jiobp",
+      "name": "Sukhdev Dhaba (Khatela Sarai)",
+      "cpo": "Jio-bp pulse",
+      "address": "Srinagar - Kanyakumari Hwy, Village- Khatela",
+      "lat": 27.99416,
+      "lng": 77.33051,
+      "dist_to_nh19_km": 0.04,
+      "chainage_km": 1419.4,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 5
+    },
+    {
+      "station_id": "JIO_3205",
+      "cpo_id": "3205",
+      "api_source": "jiobp",
+      "name": "Mama Shiva Dhaba (Khetala)",
+      "cpo": "Jio-bp pulse",
+      "address": "Hodal-Palwal Road, Near-Bharat Petrol Pump,",
+      "lat": 27.99587,
+      "lng": 77.3305,
+      "dist_to_nh19_km": 0.05,
+      "chainage_km": 1419.6,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 5
     },
     {
       "station_id": "STQ_19457",
@@ -6092,6 +7157,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_3320",
+      "cpo_id": "3320",
+      "api_source": "jiobp",
+      "name": "Ambar Dhaba",
+      "cpo": "Jio-bp pulse",
+      "address": "Main NH-2 Delhi-Agra Highway, Village, Bamani",
+      "lat": 28.05201,
+      "lng": 77.34422,
+      "dist_to_nh19_km": 0.02,
+      "chainage_km": 1426.1,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 5
+    },
+    {
       "station_id": "STQ_19201",
       "cpo_id": "19201",
       "api_source": "statiq",
@@ -6120,6 +7200,21 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_3179",
+      "cpo_id": "3179",
+      "api_source": "jiobp",
+      "name": "Haveli By Anndham - ChargeJet",
+      "cpo": "Jio-bp pulse",
+      "address": "38JR+V96 Bahrola",
+      "lat": 28.0821625,
+      "lng": 77.3408906,
+      "dist_to_nh19_km": 0.03,
+      "chainage_km": 1429.6,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 4
     },
     {
       "station_id": "STQ_18039",
@@ -6689,7 +7784,7 @@
       "cpo_id": "7149",
       "api_source": "statiq",
       "name": "2003466-USHA HIGHWAY FILLING STATION",
-      "cpo": "BPCL e-Drive",
+      "cpo": "Statiq",
       "address": "",
       "lat": 28.442212,
       "lng": 77.307914,
@@ -6791,8 +7886,8 @@
     },
     {
       "station_id": "JIO_555",
-      "cpo_id": "JIO_555",
-      "api_source": "jiobp_static",
+      "cpo_id": "555",
+      "api_source": "jiobp",
       "name": "Jiobp FBD One",
       "cpo": "Jio-bp pulse",
       "address": "FBD One Complex ,40 Feet Rd, Block C, Molar Band Extension, Badarpur, New Delhi, Haryana 110044",
@@ -6802,7 +7897,7 @@
       "chainage_km": 1477.5,
       "state": "Uttar Pradesh",
       "type": "Fuel Outlet / Mobility Plaza",
-      "connector_count": 2
+      "connector_count": 113
     },
     {
       "station_id": "CZ_67e2409283c7ee1d22a6ab69",
@@ -6849,6 +7944,51 @@
       "connector_count": 3
     },
     {
+      "station_id": "JIO_3446",
+      "cpo_id": "3446",
+      "api_source": "jiobp",
+      "name": "Badarpur (Mathura Road) Under Flyover",
+      "cpo": "Jio-bp pulse",
+      "address": "NTPC Colony, Gautampuri Awas, Badarpur, New D",
+      "lat": 28.507884,
+      "lng": 77.300052,
+      "dist_to_nh19_km": 0.04,
+      "chainage_km": 1479.9,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 2
+    },
+    {
+      "station_id": "JIO_3331",
+      "cpo_id": "3331",
+      "api_source": "jiobp",
+      "name": "Mathura Road, Mohan Cooperative Industrial Estate Block E",
+      "cpo": "Jio-bp pulse",
+      "address": "Block E, Mohan Cooperative Industrial Estate,",
+      "lat": 28.512295,
+      "lng": 77.297821,
+      "dist_to_nh19_km": 0.0,
+      "chainage_km": 1480.4,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 2
+    },
+    {
+      "station_id": "JIO_3328",
+      "cpo_id": "3328",
+      "api_source": "jiobp",
+      "name": "Mohan Co-operative Estate",
+      "cpo": "Jio-bp pulse",
+      "address": "Mathura Road, Metro Pillar no-29, Block E, Mo",
+      "lat": 28.51318,
+      "lng": 77.297377,
+      "dist_to_nh19_km": 0.0,
+      "chainage_km": 1480.5,
+      "state": "Uttar Pradesh",
+      "type": "Commercial / CPO Hub",
+      "connector_count": 2
+    },
+    {
       "station_id": "CZ_67e2b024b144742e8088582c",
       "cpo_id": "67e2b024b144742e8088582c",
       "api_source": "chargezone",
@@ -6878,6 +8018,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_3343",
+      "cpo_id": "3343",
+      "api_source": "jiobp",
+      "name": "Sarita Vihar, Before Mohan Estate Metro Station",
+      "cpo": "Jio-bp pulse",
+      "address": "Mathura Road, Sarita Vihar, Delhi- 110076",
+      "lat": 28.521442,
+      "lng": 77.294172,
+      "dist_to_nh19_km": 0.03,
+      "chainage_km": 1481.5,
+      "state": "Uttar Pradesh",
+      "type": "Commercial / CPO Hub",
+      "connector_count": 4
+    },
+    {
       "station_id": "STQ_14038",
       "cpo_id": "14038",
       "api_source": "statiq",
@@ -6891,6 +8046,21 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_3399",
+      "cpo_id": "3399",
+      "api_source": "jiobp",
+      "name": "Mohan Cooperative Industrial Estate Block B",
+      "cpo": "Jio-bp pulse",
+      "address": "Block B, Mohan Cooperative Industrial Estate,",
+      "lat": 28.522005,
+      "lng": 77.293067,
+      "dist_to_nh19_km": 0.05,
+      "chainage_km": 1481.6,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 4
     },
     {
       "station_id": "TP_Commercial_Lucerna_Tower_TCS",
@@ -6924,8 +8094,8 @@
     },
     {
       "station_id": "JIO_676",
-      "cpo_id": "JIO_676",
-      "api_source": "jiobp_static",
+      "cpo_id": "676",
+      "api_source": "jiobp",
       "name": "Jiobp (Restricted) Lucerna Tower",
       "cpo": "Jio-bp pulse",
       "address": "Plot A2B, Sector 125, Noida, Uttar Pradesh 201303.",
@@ -6983,6 +8153,36 @@
       "connector_count": 1
     },
     {
+      "station_id": "JIO_3428",
+      "cpo_id": "3428",
+      "api_source": "jiobp",
+      "name": "Sarita Vihar (Mathura Road)",
+      "cpo": "Jio-bp pulse",
+      "address": "Mathura Road, Near -Govt. Senior Secondary sc",
+      "lat": 28.529881,
+      "lng": 77.28815,
+      "dist_to_nh19_km": 0.02,
+      "chainage_km": 1482.6,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 4
+    },
+    {
+      "station_id": "JIO_3555",
+      "cpo_id": "3555",
+      "api_source": "jiobp",
+      "name": "Okhla Industrial Area, Phases-1, Part-2",
+      "cpo": "Jio-bp pulse",
+      "address": "Okhla Industrial Estate Phase 1 New Delhi, 11",
+      "lat": 28.5259,
+      "lng": 77.27933,
+      "dist_to_nh19_km": 0.95,
+      "chainage_km": 1482.6,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 4
+    },
+    {
       "station_id": "STQ_16302",
       "cpo_id": "16302",
       "api_source": "statiq",
@@ -6996,6 +8196,21 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_3268",
+      "cpo_id": "3268",
+      "api_source": "jiobp",
+      "name": "Okhla Industrial Estate Phase-1 (Near Police Station)",
+      "cpo": "Jio-bp pulse",
+      "address": "Madan Lal Baswal Rd, Pocket B, Okhla Phase I,",
+      "lat": 28.527299,
+      "lng": 77.274772,
+      "dist_to_nh19_km": 1.29,
+      "chainage_km": 1482.9,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 4
     },
     {
       "station_id": "STQ_18724",
@@ -7073,6 +8288,36 @@
       "connector_count": 2
     },
     {
+      "station_id": "JIO_3395",
+      "cpo_id": "3395",
+      "api_source": "jiobp",
+      "name": "Sarita Vihar Pocket A",
+      "cpo": "Jio-bp pulse",
+      "address": "GD Birla Marg, Pocket A, Sarita Vihar, New De",
+      "lat": 28.536349,
+      "lng": 77.287487,
+      "dist_to_nh19_km": 0.25,
+      "chainage_km": 1483.3,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 4
+    },
+    {
+      "station_id": "JIO_3326",
+      "cpo_id": "3326",
+      "api_source": "jiobp",
+      "name": "GD Birla Marg Jasola",
+      "cpo": "Jio-bp pulse",
+      "address": "Pocket-1, Jasola Vihar, New Delhi- Delhi-1100",
+      "lat": 28.539638,
+      "lng": 77.294028,
+      "dist_to_nh19_km": 0.98,
+      "chainage_km": 1483.3,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 4
+    },
+    {
       "station_id": "CZ_63523785af27764f2a79e40d",
       "cpo_id": "63523785af27764f2a79e40d",
       "api_source": "chargezone",
@@ -7100,6 +8345,21 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_3814",
+      "cpo_id": "3814",
+      "api_source": "jiobp",
+      "name": "Kos Minar Road, Jasola DC",
+      "cpo": "Jio-bp pulse",
+      "address": "Kos Minar Road, JasolaVihar, District Centre,",
+      "lat": 28.538473,
+      "lng": 77.28579,
+      "dist_to_nh19_km": 0.21,
+      "chainage_km": 1483.6,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 2
     },
     {
       "station_id": "TP_IOCL_IOCL_Auto_Yard",
@@ -7132,6 +8392,21 @@
       "connector_count": 2
     },
     {
+      "station_id": "JIO_3281",
+      "cpo_id": "3281",
+      "api_source": "jiobp",
+      "name": "Okhla Industrial Area Phase 2, Block B",
+      "cpo": "Jio-bp pulse",
+      "address": "Road Number 13, Phase 2 Industrial Area, Jaso",
+      "lat": 28.537871,
+      "lng": 77.277698,
+      "dist_to_nh19_km": 0.51,
+      "chainage_km": 1483.9,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 4
+    },
+    {
       "station_id": "STQ_16178",
       "cpo_id": "16178",
       "api_source": "statiq",
@@ -7159,6 +8434,21 @@
       "chainage_km": 1484.0,
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "JIO_3740",
+      "cpo_id": "3740",
+      "api_source": "jiobp",
+      "name": "Mahindra Skyline Okhla",
+      "cpo": "Jio-bp pulse",
+      "address": "D-15/1, Block T Okhla Industrial Estate Phase",
+      "lat": 28.53446,
+      "lng": 77.2707,
+      "dist_to_nh19_km": 1.28,
+      "chainage_km": 1484.0,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 1
     },
     {
       "station_id": "STQ_17437",
@@ -7281,6 +8571,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_1959",
+      "cpo_id": "1959",
+      "api_source": "jiobp",
+      "name": "Jiobp Kalkaji Mandir, MCD",
+      "cpo": "Jio-bp pulse",
+      "address": "Kalkaji Mandir, New Delhi - 110065",
+      "lat": 28.5501004,
+      "lng": 77.2629414,
+      "dist_to_nh19_km": 0.97,
+      "chainage_km": 1485.9,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
+    },
+    {
       "station_id": "STQ_11739",
       "cpo_id": "11739",
       "api_source": "statiq",
@@ -7296,21 +8601,6 @@
       "pinned_city_hub": false
     },
     {
-      "station_id": "JIO_1959",
-      "cpo_id": "JIO_1959",
-      "api_source": "jiobp_static",
-      "name": "Jiobp Kalkaji Mandir, MCD",
-      "cpo": "Jio-bp pulse",
-      "address": "Kalkaji Mandir, New Delhi - 110065",
-      "lat": 28.5501004,
-      "lng": 77.2629414,
-      "dist_to_nh19_km": 0.97,
-      "chainage_km": 1485.9,
-      "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza",
-      "connector_count": 2
-    },
-    {
       "station_id": "STQ_11785",
       "cpo_id": "11785",
       "api_source": "statiq",
@@ -7324,6 +8614,51 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_2645",
+      "cpo_id": "2645",
+      "api_source": "jiobp",
+      "name": "Jiobp BRPL Sukhdev Vihar Masihgarh, MCD",
+      "cpo": "Jio-bp pulse",
+      "address": "Sukhdev Vihar, Metro Station, Masihgarh, Okhla, New Delhi, Delhi 110025",
+      "lat": 28.5591753,
+      "lng": 77.2739102,
+      "dist_to_nh19_km": 0.48,
+      "chainage_km": 1486.1,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
+    },
+    {
+      "station_id": "JIO_3642",
+      "cpo_id": "3642",
+      "api_source": "jiobp",
+      "name": "Kalkaji EV Charging Station",
+      "cpo": "Jio-bp pulse",
+      "address": "Kalkaji Metro Station Parking, Near gate no.",
+      "lat": 28.550383,
+      "lng": 77.258133,
+      "dist_to_nh19_km": 1.35,
+      "chainage_km": 1486.1,
+      "state": "Uttar Pradesh",
+      "type": "Commercial / CPO Hub",
+      "connector_count": 39
+    },
+    {
+      "station_id": "JIO_1958",
+      "cpo_id": "1958",
+      "api_source": "jiobp",
+      "name": "Jiobp Nehru Enclave Metro Station, MCD",
+      "cpo": "Jio-bp pulse",
+      "address": "DMRC Parking Near Nehru Enclave Gate No-3, Delhi-110019, New Delhi, New Delhi, Delhi, 110019",
+      "lat": 28.546134,
+      "lng": 77.251779,
+      "dist_to_nh19_km": 2.12,
+      "chainage_km": 1486.1,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 2
     },
     {
       "station_id": "STQ_11704",
@@ -7431,46 +8766,31 @@
       "pinned_city_hub": false
     },
     {
-      "station_id": "JIO_2645",
-      "cpo_id": "JIO_2645",
-      "api_source": "jiobp_static",
-      "name": "Jiobp BRPL Sukhdev Vihar Masihgarh, MCD",
+      "station_id": "JIO_3862",
+      "cpo_id": "3862",
+      "api_source": "jiobp",
+      "name": "BSES Rajdhani Nehru Place office",
       "cpo": "Jio-bp pulse",
-      "address": "Sukhdev Vihar, Metro Station, Masihgarh, Okhla, New Delhi, Delhi 110025",
-      "lat": 28.5591753,
-      "lng": 77.2739102,
-      "dist_to_nh19_km": 0.48,
-      "chainage_km": 1486.1,
+      "address": "Nehru Place New Delhi, 110019 Delhi India",
+      "lat": 28.54937,
+      "lng": 77.25474,
+      "dist_to_nh19_km": 1.69,
+      "chainage_km": 1486.2,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza",
+      "type": "Individual Planted / Roadside Charger",
       "connector_count": 2
     },
     {
-      "station_id": "JIO_2965",
-      "cpo_id": "JIO_2965",
-      "api_source": "jiobp_static",
-      "name": "Okhla NSIC Metro Station",
+      "station_id": "JIO_823",
+      "cpo_id": "823",
+      "api_source": "jiobp",
+      "name": "Jiobp Nehru Place, MCD",
       "cpo": "Jio-bp pulse",
-      "address": "Near-The Meriton, Okhla Phase III, Okhla Industrial Estate, New Delhi, Delhi- 110020",
-      "lat": 28.553222,
-      "lng": 77.26463,
-      "dist_to_nh19_km": 0.64,
-      "chainage_km": 1486.1,
-      "state": "Uttar Pradesh",
-      "type": "Commercial / CPO Hub",
-      "connector_count": 2
-    },
-    {
-      "station_id": "JIO_1958",
-      "cpo_id": "JIO_1958",
-      "api_source": "jiobp_static",
-      "name": "Jiobp Nehru Enclave Metro Station, MCD",
-      "cpo": "Jio-bp pulse",
-      "address": "DMRC Parking Near Nehru Enclave Gate No-3, Delhi-110019, New Delhi, New Delhi, Delhi, 110019",
-      "lat": 28.546134,
-      "lng": 77.251779,
-      "dist_to_nh19_km": 2.12,
-      "chainage_km": 1486.1,
+      "address": "Nehru Place Market Road, New Delhi - 110019",
+      "lat": 28.546965,
+      "lng": 77.250263,
+      "dist_to_nh19_km": 2.2,
+      "chainage_km": 1486.2,
       "state": "Uttar Pradesh",
       "type": "Fuel Outlet / Mobility Plaza",
       "connector_count": 2
@@ -7504,21 +8824,6 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
-    },
-    {
-      "station_id": "JIO_823",
-      "cpo_id": "JIO_823",
-      "api_source": "jiobp_static",
-      "name": "Jiobp Nehru Place, MCD",
-      "cpo": "Jio-bp pulse",
-      "address": "Nehru Place Market Road, New Delhi - 110019",
-      "lat": 28.546965,
-      "lng": 77.250263,
-      "dist_to_nh19_km": 2.2,
-      "chainage_km": 1486.2,
-      "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza",
-      "connector_count": 2
     },
     {
       "station_id": "TP_Tata_Communication_Workplace_Tata_Communication_STT_Next_Gen_Tower",
@@ -7657,8 +8962,8 @@
     },
     {
       "station_id": "JIO_2739",
-      "cpo_id": "JIO_2739",
-      "api_source": "jiobp_static",
+      "cpo_id": "2739",
+      "api_source": "jiobp",
       "name": "Jiobp RRTS NEW ASHOK NAGAR",
       "cpo": "Jio-bp pulse",
       "address": "96, New Ashok Nagar Rd, Block B, New Ashok Nagar, Delhi, 110096, India, East Delhi, East Delhi, Delhi, 110096",
@@ -7668,7 +8973,7 @@
       "chainage_km": 1487.6,
       "state": "Uttar Pradesh",
       "type": "Fuel Outlet / Mobility Plaza",
-      "connector_count": 2
+      "connector_count": 14
     },
     {
       "station_id": "STQ_11724",
@@ -7775,6 +9080,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_3440",
+      "cpo_id": "3440",
+      "api_source": "jiobp",
+      "name": "Mayur vihar extension phase 1 gate number 2",
+      "cpo": "Jio-bp pulse",
+      "address": "C-53, Captain Hanifuddin Marg, Samaspur Villa",
+      "lat": 28.598056,
+      "lng": 77.293694,
+      "dist_to_nh19_km": 4.46,
+      "chainage_km": 1488.6,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 7
+    },
+    {
       "station_id": "STQ_15956",
       "cpo_id": "15956",
       "api_source": "statiq",
@@ -7863,6 +9183,21 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_3253",
+      "cpo_id": "3253",
+      "api_source": "jiobp",
+      "name": "Lala Lajpat Rai Marg, Defence Colony",
+      "cpo": "Jio-bp pulse",
+      "address": "Block-D, Defence Colony, New Delhi, Delhi- 110024",
+      "lat": 28.568793,
+      "lng": 77.234932,
+      "dist_to_nh19_km": 2.12,
+      "chainage_km": 1489.1,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 4
     },
     {
       "station_id": "STQ_18231",
@@ -8074,6 +9409,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_3267",
+      "cpo_id": "3267",
+      "api_source": "jiobp",
+      "name": "JLN Stadium Marg",
+      "cpo": "Jio-bp pulse",
+      "address": "JLN Stadium Marg, CGO Complex, Pragati Vihar,",
+      "lat": 28.587228,
+      "lng": 77.236233,
+      "dist_to_nh19_km": 0.96,
+      "chainage_km": 1490.8,
+      "state": "Uttar Pradesh",
+      "type": "Commercial / CPO Hub",
+      "connector_count": 4
+    },
+    {
       "station_id": "STQ_11774",
       "cpo_id": "11774",
       "api_source": "statiq",
@@ -8102,6 +9452,21 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "pinned_city_hub": false
+    },
+    {
+      "station_id": "JIO_3393",
+      "cpo_id": "3393",
+      "api_source": "jiobp",
+      "name": "Lala Lajpat Rai Marg, Nizamuddin",
+      "cpo": "Jio-bp pulse",
+      "address": "Near- Acko Welcome Change, Nizamuddin, West,",
+      "lat": 28.592072,
+      "lng": 77.240254,
+      "dist_to_nh19_km": 0.34,
+      "chainage_km": 1491.0,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 2
     },
     {
       "station_id": "STQ_17703",
@@ -8269,6 +9634,21 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_3358",
+      "cpo_id": "3358",
+      "api_source": "jiobp",
+      "name": "Indraprastha (Ring Road)",
+      "cpo": "Jio-bp pulse",
+      "address": "Ring Road, Near Gas Turbine Power Station, In",
+      "lat": 28.618939,
+      "lng": 77.249173,
+      "dist_to_nh19_km": 1.89,
+      "chainage_km": 1493.1,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 4
+    },
+    {
       "station_id": "STQ_9852",
       "cpo_id": "9852",
       "api_source": "statiq",
@@ -8372,6 +9752,21 @@
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger",
       "connector_count": 1
+    },
+    {
+      "station_id": "JIO_3826",
+      "cpo_id": "3826",
+      "api_source": "jiobp",
+      "name": "Ranjit Singh Marg Area",
+      "cpo": "Jio-bp pulse",
+      "address": "Near G.B Pant Resdential Colony, Gate no-9,",
+      "lat": 28.640359,
+      "lng": 77.233098,
+      "dist_to_nh19_km": 3.3,
+      "chainage_km": 1493.7,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 2
     },
     {
       "station_id": "STQ_11744",
@@ -9077,6 +10472,21 @@
       "connector_count": 2
     },
     {
+      "station_id": "JIO_3750",
+      "cpo_id": "3750",
+      "api_source": "jiobp",
+      "name": "Rajendra Place Charging Station",
+      "cpo": "Jio-bp pulse",
+      "address": "3, Rajendra Place, New Delhi, Delhi 110008",
+      "lat": 28.642749,
+      "lng": 77.175469,
+      "dist_to_nh19_km": 4.16,
+      "chainage_km": 1496.7,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 8
+    },
+    {
       "station_id": "STQ_14459",
       "cpo_id": "14459",
       "api_source": "statiq",
@@ -9182,6 +10592,36 @@
       "pinned_city_hub": false
     },
     {
+      "station_id": "JIO_3851",
+      "cpo_id": "3851",
+      "api_source": "jiobp",
+      "name": "Panchkuian Road, Jhandewalan",
+      "cpo": "Jio-bp pulse",
+      "address": "Panchkuian Road, Block E 3, Jhandewalan Exten",
+      "lat": 28.643548,
+      "lng": 77.203323,
+      "dist_to_nh19_km": 3.25,
+      "chainage_km": 1497.1,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 2
+    },
+    {
+      "station_id": "JIO_3742",
+      "cpo_id": "3742",
+      "api_source": "jiobp",
+      "name": "Skyline -Jhandewala",
+      "cpo": "Jio-bp pulse",
+      "address": "1E/8 Swami Ramtirath Nagar, near metro gate n",
+      "lat": 28.64429,
+      "lng": 77.19992,
+      "dist_to_nh19_km": 3.36,
+      "chainage_km": 1497.1,
+      "state": "Uttar Pradesh",
+      "type": "Commercial / CPO Hub",
+      "connector_count": 1
+    },
+    {
       "station_id": "STQ_10310",
       "cpo_id": "10310",
       "api_source": "statiq",
@@ -9243,8 +10683,8 @@
     },
     {
       "station_id": "JIO_2677",
-      "cpo_id": "JIO_2677",
-      "api_source": "jiobp_static",
+      "cpo_id": "2677",
+      "api_source": "jiobp",
       "name": "Jiobp Novotel New Delhi City Centre",
       "cpo": "Jio-bp pulse",
       "address": "Community Centre, Plot 1, Desh Bandhu Gupta Rd, Motia Khan, Sadar Bazaar, New Delhi, Delhi 110055",
