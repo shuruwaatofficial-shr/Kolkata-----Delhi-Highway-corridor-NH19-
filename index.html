@@ -41,6 +41,7 @@
     /* MAP CANVAS — Muted editorial dark contrast on tiles so data pops cleanly */
     #map { width: 100vw; height: 100vh; background: var(--bg-void); z-index: 1; }
     #map.draw-cursor { cursor: crosshair !important; }
+    #map.draw-cursor .leaflet-interactive, #map.draw-cursor .leaflet-marker-icon { pointer-events: none !important; }
     .leaflet-tile-pane.muted-sat { filter: brightness(0.72) contrast(1.12) saturate(0.62); }
     .leaflet-tile-pane.muted-dark { filter: brightness(0.88) contrast(1.08); }
 
@@ -308,6 +309,23 @@
     .slider-top { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-secondary); margin-bottom: 2px; }
     .slider-top span:last-child { font-family: 'JetBrains Mono', monospace; color: var(--text-primary); }
     .slider-row input[type=range] { width: 100%; accent-color: var(--accent-amber); height: 4px; cursor: pointer; }
+    .reason-box {
+      margin-top: 6px; padding: 6px 8px; border-radius: 4px;
+      background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border-hairline);
+      font-size: 10.5px; line-height: 1.45; color: var(--text-secondary);
+    }
+    .reason-head {
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600;
+      color: var(--accent-teal); letter-spacing: 0.3px; margin-bottom: 4px;
+    }
+    .reason-pt { margin-bottom: 2px; }
+    .reason-pt strong { color: var(--text-primary); font-weight: 600; }
+    .reason-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .reason-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; padding: 1px 5px;
+      border-radius: 3px; border: 1px solid var(--border-hairline); color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.02);
+    }
   </style>
 </head>
 <body>
@@ -450,6 +468,7 @@
       <span id="stretch-margin-label" style="color: var(--accent-teal);">8 km</span>
     </div>
 
+    <button class="reset-sm" id="finish-poly-btn" onclick="finishPolyDraw()" style="display:none;color:var(--accent-teal);border-color:rgba(45,212,191,0.45);">Finish</button>
     <button class="reset-sm" id="clear-draw-btn" onclick="clearSpatialSelection()" style="display:none;color:var(--accent-coral);border-color:rgba(224,82,82,0.4);">Clear</button>
   </div>
   <div class="draw-hint" id="draw-hint-pill"></div>
@@ -486,19 +505,21 @@
           <span style="font-size:11px;font-weight:600;color:var(--accent-amber);">Site Opportunity Weights (0–100)</span>
           <button class="reset-sm" onclick="resetScoringWeights()">Default</button>
         </div>
-        <div class="slider-row"><div class="slider-top"><span>EV Traffic Volume</span><span id="w-lbl-traffic">25%</span></div><input type="range" id="w-traffic" min="0" max="50" value="25" oninput="recomputeScoresLive()"></div>
-        <div class="slider-row"><div class="slider-top"><span>Working &gt;=50kW DC Void</span><span id="w-lbl-void">25%</span></div><input type="range" id="w-void" min="0" max="50" value="25" oninput="recomputeScoresLive()"></div>
-        <div class="slider-row"><div class="slider-top"><span>Fault / Offline Deficit</span><span id="w-lbl-fault">20%</span></div><input type="range" id="w-fault" min="0" max="50" value="20" oninput="recomputeScoresLive()"></div>
-        <div class="slider-row"><div class="slider-top"><span>Range Depletion Ring</span><span id="w-lbl-ring">15%</span></div><input type="range" id="w-ring" min="0" max="40" value="15" oninput="recomputeScoresLive()"></div>
-        <div class="slider-row"><div class="slider-top"><span>City / Junction Link</span><span id="w-lbl-jdn">10%</span></div><input type="range" id="w-jdn" min="0" max="30" value="10" oninput="recomputeScoresLive()"></div>
-        <div class="slider-row" style="margin-bottom:0;"><div class="slider-top"><span>Dhaba / Hotel Dwell Anchor</span><span id="w-lbl-anchor">5%</span></div><input type="range" id="w-anchor" min="0" max="20" value="5" oninput="recomputeScoresLive()"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;">
+          <div class="slider-row" style="margin-bottom:0;"><div class="slider-top"><span>EV Traffic</span><span id="w-lbl-traffic">25%</span></div><input type="range" id="w-traffic" min="0" max="50" value="25" oninput="recomputeScoresLive()"></div>
+          <div class="slider-row" style="margin-bottom:0;"><div class="slider-top"><span>>=50kW DC Void</span><span id="w-lbl-void">25%</span></div><input type="range" id="w-void" min="0" max="50" value="25" oninput="recomputeScoresLive()"></div>
+          <div class="slider-row" style="margin-bottom:0;"><div class="slider-top"><span>Fault Deficit</span><span id="w-lbl-fault">20%</span></div><input type="range" id="w-fault" min="0" max="50" value="20" oninput="recomputeScoresLive()"></div>
+          <div class="slider-row" style="margin-bottom:0;"><div class="slider-top"><span>Range Ring</span><span id="w-lbl-ring">15%</span></div><input type="range" id="w-ring" min="0" max="40" value="15" oninput="recomputeScoresLive()"></div>
+          <div class="slider-row" style="margin-bottom:0;"><div class="slider-top"><span>City / Junction</span><span id="w-lbl-jdn">10%</span></div><input type="range" id="w-jdn" min="0" max="30" value="10" oninput="recomputeScoresLive()"></div>
+          <div class="slider-row" style="margin-bottom:0;"><div class="slider-top"><span>Dwell Anchor</span><span id="w-lbl-anchor">5%</span></div><input type="range" id="w-anchor" min="0" max="20" value="5" oninput="recomputeScoresLive()"></div>
+        </div>
       </div>
 
-      <div style="font-size:10.5px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">TOP SCORED 10-KM CORRIDOR SEGMENTS</div>
-      <div id="scored-top-list" style="margin-bottom:12px;"></div>
-
       <div style="font-size:10.5px;font-weight:600;color:var(--accent-amber);margin-bottom:6px;">VERIFIED TOP 4 DEPLOYMENT TARGETS</div>
-      <div id="recs-list"></div>
+      <div id="recs-list" style="margin-bottom:12px;"></div>
+
+      <div style="font-size:10.5px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">TOP SCORED 10-KM CORRIDOR SEGMENTS</div>
+      <div id="scored-top-list"></div>
     </div>
 
     <div class="tab-pane" id="content-stretch" style="display:none;">
@@ -578,9 +599,11 @@
     let showDcFastOnly = false;
     let activeSpeedFilter = null, activeCpoFilter = null, activeRevFilter = null;
     let currentDrawTool = 'pan';
-    let spatialPolygon = null, rulerPoints = [], rulerMarginKm = 8;
+    let spatialPolygon = null, rulerPoints = [], rulerLabels = [null, null], rulerMarginKm = 8;
     let isDrawingRect = false, rectStart = null, activeRect = null, isMovingRect = false, rectMoveStart = null;
     let polyPoints = [], tempPolyLine = null, rulerTempLine = null;
+    let isDraggingPoly = false, polyDragStartPx = null, polyLassoMoved = false, polyLassoPts = [];
+    let isDraggingRuler = false, rulerDragStartPx = null, rulerDragged = false, rulerPendingStart = null;
 
     document.addEventListener("DOMContentLoaded", async () => {
       initMap();
@@ -679,6 +702,7 @@
       const qLat = parseFloat(p.get('lat')), qLng = parseFloat(p.get('lng')), qZoom = parseInt(p.get('z'), 10);
       if (!isNaN(qLat) && !isNaN(qLng)) map.setView([qLat, qLng], !isNaN(qZoom) ? qZoom : 12);
       else if (layers.route) map.fitBounds(layers.route.getBounds(), { paddingTopLeft: [336, 70], paddingBottomRight: [406, 80] });
+      const qTab = p.get('tab'); if (qTab) openDrawerTab(qTab);
     }
 
     function renderRoutePolyline() {
@@ -743,21 +767,41 @@
       });
     }
 
+    function explainSegmentRank(b, rankIdx, totalBins) {
+      const s = b.subscores || {};
+      const drivers = [];
+      if (s.dc_void >= 80) drivers.push(`<strong>Longest/Severe Fast-DC Void</strong> (${b.nearest_working_50kw_km} km to nearest live >=50kW bay)`);
+      else drivers.push(`<strong>${b.nearest_working_50kw_km} km DC Separation</strong> from working >=50kW bays`);
+      if (b.nearby_fault_pct >= 65) drivers.push(`<strong>${b.nearby_fault_pct}% Neighbor Faulted/Offline</strong> (existing CPO reliability collapse)`);
+      if (s.depletion_ring >= 70) drivers.push(`<strong>Prime EV Range Depletion Zone</strong> (${Math.round(s.depletion_ring)}/100 battery top-up demand)`);
+      drivers.push(`<strong>${b.daily_cars.toLocaleString()} cars/day</strong> NHAI corridor volume`);
+      if (s.junction >= 60) drivers.push(`<strong>Major Highway/City Confluence</strong> (${Math.round(s.junction)}/100 feed)`);
+      const lead = rankIdx === 0
+        ? `Ranks #1 of ${totalBins} segments along the entire 1,497 km NH 19 corridor:`
+        : `Ranks #${rankIdx + 1} of ${totalBins} corridor segments under current weights:`;
+      return `<div class="reason-box"><div class="reason-head">WHY BEST SPOT HERE • CORRIDOR RANK #${rankIdx + 1}</div><div>${lead} ${drivers.join(' • ')}.</div></div>`;
+    }
+
     function recomputeScoresLive() {
       const ids = [['w-traffic','w-lbl-traffic'],['w-void','w-lbl-void'],['w-fault','w-lbl-fault'],['w-ring','w-lbl-ring'],['w-jdn','w-lbl-jdn'],['w-anchor','w-lbl-anchor']];
       const vals = ids.map(([id]) => parseFloat(document.getElementById(id).value || 0));
       const sum = Math.max(1, vals.reduce((a, b) => a + b, 0));
       ids.forEach(([, l], idx) => document.getElementById(l).innerText = `${Math.round((vals[idx] / sum) * 100)}%`);
       renderScoreBinsLayer();
-      const sorted = [...(corridorData.scored_corridor_bins || [])].sort((a, b) => b.live_score - a.live_score).slice(0, 6);
+      const allBins = corridorData.scored_corridor_bins || [];
+      const sorted = [...allBins].sort((a, b) => b.live_score - a.live_score).slice(0, 6);
       document.getElementById('scored-top-list').innerHTML = sorted.map((b, i) => `
-        <div class="list-row" onclick="map.flyTo([${b.lat},${b.lng}],12)" style="border-left:2px solid ${getScoreColor(b.live_score)};display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <div style="font-size:11.5px;font-weight:600;">#${i+1} • NH 19 KM ${b.km}</div>
-            <div style="font-size:10px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;">${b.daily_cars.toLocaleString()} cars/d • ${b.nearest_working_50kw_km}km void</div>
+        <div class="list-row" onclick="map.flyTo([${b.lat},${b.lng}],12)" style="border-left:2px solid ${getScoreColor(b.live_score)};">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:11.5px;font-weight:600;">#${i+1} • NH 19 KM ${b.km}</div>
+              <div style="font-size:10px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;">${b.daily_cars.toLocaleString()} cars/d • ${b.nearest_working_50kw_km}km void • ${b.nearby_fault_pct}% flt</div>
+            </div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:${getScoreColor(b.live_score)};">${b.live_score}</div>
           </div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:${getScoreColor(b.live_score)};">${b.live_score}</div>
+          ${explainSegmentRank(b, i, allBins.length)}
         </div>`).join('');
+      if (corridorData.recommended_sites) renderRecommendationsList();
     }
 
     function resetScoringWeights() {
@@ -919,14 +963,29 @@
       currentDrawTool = tool;
       ['pan', 'rect', 'poly', 'ruler'].forEach(t => document.getElementById('tool-' + t).classList.toggle('active', t === tool));
       const hint = document.getElementById('draw-hint-pill'), mWrap = document.getElementById('margin-slider-wrap'), mapEl = document.getElementById('map');
+      const finBtn = document.getElementById('finish-poly-btn');
+      isDraggingPoly = false; polyLassoMoved = false; isDraggingRuler = false; rulerDragged = false; rulerPendingStart = null;
       if (tool === 'pan') {
-        mapEl.classList.remove('draw-cursor'); map.dragging.enable(); hint.style.display = 'none';
+        mapEl.classList.remove('draw-cursor');
+        map.dragging.enable(); map.doubleClickZoom.enable(); map.boxZoom.enable();
+        hint.style.display = 'none'; finBtn.style.display = 'none';
         mWrap.classList.toggle('visible', rulerPoints.length === 2);
       } else {
         mapEl.classList.add('draw-cursor');
-        if (tool === 'rect') { map.dragging.disable(); hint.innerText = 'Drag box on map; drag inside afterwards to pan selection live.'; }
-        else if (tool === 'poly') { map.dragging.enable(); polyPoints = []; hint.innerText = 'Click polygon vertices along highway; double-click to finish.'; }
-        else if (tool === 'ruler') { map.dragging.enable(); rulerPoints = []; hint.innerText = 'Click Point A then Point B on highway to analyze stretch margin.'; mWrap.classList.add('visible'); }
+        map.dragging.disable(); map.doubleClickZoom.disable(); map.boxZoom.disable();
+        finBtn.style.display = (tool === 'poly' && polyPoints.length >= 3) ? 'inline-block' : 'none';
+        if (tool === 'rect') {
+          hint.innerText = 'Drag box across map/markers; drag inside afterwards to pan selection.';
+          mWrap.classList.toggle('visible', rulerPoints.length === 2);
+        } else if (tool === 'poly') {
+          polyPoints = [];
+          hint.innerText = 'Drag freehand polygon OR click points on map/markers (click Finish or double-click).';
+          mWrap.classList.remove('visible');
+        } else if (tool === 'ruler') {
+          rulerPoints = []; rulerLabels = [null, null];
+          hint.innerText = 'Drag A→B (or click A then B) across highway/markers to map stretch margin.';
+          mWrap.classList.add('visible');
+        }
         hint.style.display = 'block';
       }
     }
@@ -934,70 +993,170 @@
     function updateMarginValue(val) {
       rulerMarginKm = parseFloat(val);
       document.getElementById('stretch-margin-label').innerText = `${rulerMarginKm} km`;
-      if (rulerPoints.length === 2) computeStretchAnalysis(rulerPoints[0], rulerPoints[1]);
+      if (rulerPoints.length === 2) computeStretchAnalysis(rulerPoints[0], rulerPoints[1], rulerLabels[0], rulerLabels[1]);
     }
 
     function clearSpatialSelection() {
-      spatialPolygon = null; rulerPoints = []; polyPoints = []; isDrawingRect = false; isMovingRect = false;
+      spatialPolygon = null; rulerPoints = []; rulerLabels = [null, null]; polyPoints = [];
+      isDrawingRect = false; isMovingRect = false; isDraggingPoly = false; isDraggingRuler = false;
       if (layers.drawLayer) layers.drawLayer.clearLayers();
       document.getElementById('clear-draw-btn').style.display = 'none';
+      document.getElementById('finish-poly-btn').style.display = 'none';
       document.getElementById('margin-slider-wrap').classList.remove('visible');
       setDrawTool('pan');
       applyFilters();
     }
 
+    function snapPointToMarkerIfNear(latlng, maxPx = 22) {
+      if (!corridorData || !map) return { latlng: [latlng.lat, latlng.lng], snappedLabel: null };
+      const clickPt = map.latLngToContainerPoint(latlng);
+      let bestDist = maxPx, bestLatLng = [latlng.lat, latlng.lng], bestLabel = null;
+      const checkCandidate = (lat, lng, label) => {
+        const pt = map.latLngToContainerPoint([lat, lng]);
+        const d = Math.hypot(pt.x - clickPt.x, pt.y - clickPt.y);
+        if (d < bestDist) { bestDist = d; bestLatLng = [lat, lng]; bestLabel = label; }
+      };
+      if (layerVisibility.recs) (corridorData.recommended_sites || []).forEach(r => checkCandidate(r.lat, r.lng, `T${r.rank} (KM ${r.chainage_km})`));
+      if (layerVisibility.tolls) (corridorData.toll_plazas || []).forEach(t => checkCandidate(t.lat, t.lng, `${t.name} Toll (KM ${t.chainage_km})`));
+      if (layerVisibility.chargers) getFilteredStations().forEach(s => checkCandidate(s.lat, s.lng, `${s.name} (KM ${s.chainage_km})`));
+      return { latlng: bestLatLng, snappedLabel: bestLabel };
+    }
+
+    function drawRulerPreview(ptA, ptB) {
+      if (!layers.drawLayer) return;
+      layers.drawLayer.clearLayers();
+      const previewPoly = buildCorridorMarginPolygon(ptA, ptB, rulerMarginKm);
+      L.polygon(previewPoly, { color: '#2dd4bf', weight: 1, dashArray: '4,4', fillColor: '#2dd4bf', fillOpacity: 0.1 }).addTo(layers.drawLayer);
+      L.polyline([ptA, ptB], { color: '#2dd4bf', dashArray: '5,5', weight: 2.5 }).addTo(layers.drawLayer);
+      L.circleMarker(ptA, { radius: 6, color: '#eceef2', weight: 1.5, fillColor: '#34d399', fillOpacity: 1 }).addTo(layers.drawLayer);
+      L.circleMarker(ptB, { radius: 5, color: '#eceef2', weight: 1.5, fillColor: '#e5a93b', fillOpacity: 1 }).addTo(layers.drawLayer);
+    }
+
+    function drawPolyPreview(pts) {
+      layers.drawLayer.clearLayers();
+      if (pts.length >= 2) L.polygon(pts, { color: '#2dd4bf', weight: 1.5, fillColor: '#2dd4bf', fillOpacity: 0.14 }).addTo(layers.drawLayer);
+      pts.forEach((p, idx) => L.circleMarker(p, { radius: idx === 0 ? 6 : 4, color: '#eceef2', fillColor: idx === 0 ? '#34d399' : '#2dd4bf', fillOpacity: 1 }).addTo(layers.drawLayer));
+    }
+
+    function finishPolyDraw() {
+      if (polyPoints.length < 3) return;
+      spatialPolygon = [...polyPoints];
+      drawPolyPreview(spatialPolygon);
+      document.getElementById('clear-draw-btn').style.display = 'inline-block';
+      document.getElementById('finish-poly-btn').style.display = 'none';
+      setDrawTool('pan');
+      applyFilters();
+      renderStretchReport(getFilteredStations(), null, null, null, null, null, null, null, null);
+    }
+
     function bindMapDrawEvents() {
       map.on('mousedown', e => {
+        if (e.originalEvent && e.originalEvent.button !== 0) return;
         if (currentDrawTool === 'rect') {
           if (activeRect && activeRect.getBounds().contains(e.latlng)) { isMovingRect = true; rectMoveStart = e.latlng; }
           else {
             isDrawingRect = true; rectStart = e.latlng; layers.drawLayer.clearLayers();
             activeRect = L.rectangle([rectStart, rectStart], { color: '#2dd4bf', weight: 1.5, fillOpacity: 0.12 }).addTo(layers.drawLayer);
           }
+        } else if (currentDrawTool === 'poly') {
+          const snap = snapPointToMarkerIfNear(e.latlng);
+          isDraggingPoly = true; polyDragStartPx = e.containerPoint; polyLassoMoved = false;
+          polyLassoPts = [snap.latlng];
+        } else if (currentDrawTool === 'ruler') {
+          const snap = snapPointToMarkerIfNear(e.latlng);
+          isDraggingRuler = true; rulerDragStartPx = e.containerPoint; rulerDragged = false;
+          rulerPendingStart = (rulerPoints.length === 1)
+            ? { pt: rulerPoints[0], label: rulerLabels[0] }
+            : { pt: snap.latlng, label: snap.snappedLabel };
         }
       });
+
       map.on('mousemove', e => {
-        if (isDrawingRect && activeRect) activeRect.setBounds([rectStart, e.latlng]);
-        else if (isMovingRect && activeRect && rectMoveStart) {
+        if (isDrawingRect && activeRect) {
+          activeRect.setBounds([rectStart, e.latlng]);
+        } else if (isMovingRect && activeRect && rectMoveStart) {
           const dLat = e.latlng.lat - rectMoveStart.lat, dLng = e.latlng.lng - rectMoveStart.lng, b = activeRect.getBounds();
           activeRect.setBounds([[b.getSouth()+dLat, b.getWest()+dLng],[b.getNorth()+dLat, b.getEast()+dLng]]);
           rectMoveStart = e.latlng; applyRectPolygon(activeRect.getBounds());
-        } else if (currentDrawTool === 'ruler' && rulerPoints.length === 1) {
-          if (rulerTempLine) layers.drawLayer.removeLayer(rulerTempLine);
-          rulerTempLine = L.polyline([rulerPoints[0], [e.latlng.lat, e.latlng.lng]], { color: '#2dd4bf', dashArray: '5,5', weight: 2.5 }).addTo(layers.drawLayer);
-        }
-      });
-      map.on('mouseup', () => {
-        if (isDrawingRect && activeRect) {
-          isDrawingRect = false; applyRectPolygon(activeRect.getBounds());
-          document.getElementById('clear-draw-btn').style.display = 'inline-block';
-          document.getElementById('draw-hint-pill').innerText = 'Drag inside box to pan across highway / cities.';
-        } else if (isMovingRect) isMovingRect = false;
-      });
-      map.on('click', e => {
-        if (currentDrawTool === 'poly') {
-          polyPoints.push([e.latlng.lat, e.latlng.lng]);
-          if (tempPolyLine) layers.drawLayer.removeLayer(tempPolyLine);
-          tempPolyLine = L.polygon(polyPoints, { color: '#2dd4bf', weight: 1.5, fillOpacity: 0.14 }).addTo(layers.drawLayer);
-          document.getElementById('clear-draw-btn').style.display = 'inline-block';
+        } else if (currentDrawTool === 'poly' && isDraggingPoly && polyDragStartPx) {
+          const movedFromStart = e.containerPoint.distanceTo(polyDragStartPx);
+          if (movedFromStart > 12) polyLassoMoved = true;
+          if (polyLassoMoved) {
+            const lastPt = polyLassoPts[polyLassoPts.length - 1];
+            const lastPx = map.latLngToContainerPoint(lastPt);
+            if (e.containerPoint.distanceTo(lastPx) >= 10) {
+              polyLassoPts.push([e.latlng.lat, e.latlng.lng]);
+              drawPolyPreview(polyLassoPts);
+            }
+          }
         } else if (currentDrawTool === 'ruler') {
-          rulerPoints.push([e.latlng.lat, e.latlng.lng]);
-          if (rulerPoints.length === 1) {
-            layers.drawLayer.clearLayers();
-            L.circleMarker(rulerPoints[0], { radius: 6, color: '#eceef2', fillColor: '#2dd4bf', fillOpacity: 1 }).addTo(layers.drawLayer);
-            document.getElementById('draw-hint-pill').innerText = 'Click Point B on map to finish corridor stretch.';
-          } else if (rulerPoints.length >= 2) {
-            const p1 = rulerPoints[0], p2 = rulerPoints[1]; rulerPoints = [p1, p2];
-            computeStretchAnalysis(p1, p2); setDrawTool('pan');
-            document.getElementById('clear-draw-btn').style.display = 'inline-block';
-            document.getElementById('margin-slider-wrap').classList.add('visible');
+          const snap = snapPointToMarkerIfNear(e.latlng);
+          if (isDraggingRuler && rulerDragStartPx && rulerPendingStart) {
+            if (e.containerPoint.distanceTo(rulerDragStartPx) > 10) rulerDragged = true;
+            if (rulerDragged) drawRulerPreview(rulerPendingStart.pt, snap.latlng);
+          } else if (!isDraggingRuler && rulerPoints.length === 1) {
+            drawRulerPreview(rulerPoints[0], snap.latlng);
           }
         }
       });
+
+      map.on('mouseup', e => {
+        if (currentDrawTool === 'rect') {
+          if (isDrawingRect && activeRect) {
+            isDrawingRect = false; applyRectPolygon(activeRect.getBounds());
+            document.getElementById('clear-draw-btn').style.display = 'inline-block';
+            document.getElementById('draw-hint-pill').innerText = 'Drag inside box to pan across highway / cities.';
+          } else if (isMovingRect) isMovingRect = false;
+        } else if (currentDrawTool === 'poly' && isDraggingPoly) {
+          isDraggingPoly = false;
+          if (polyLassoMoved && polyLassoPts.length >= 3) {
+            polyPoints = polyLassoPts;
+            finishPolyDraw();
+          } else {
+            const snap = snapPointToMarkerIfNear(e.latlng);
+            if (polyPoints.length >= 3) {
+              const p0Px = map.latLngToContainerPoint(polyPoints[0]);
+              if (e.containerPoint.distanceTo(p0Px) <= 16) { finishPolyDraw(); return; }
+            }
+            polyPoints.push(snap.latlng);
+            drawPolyPreview(polyPoints);
+            document.getElementById('clear-draw-btn').style.display = 'inline-block';
+            document.getElementById('finish-poly-btn').style.display = polyPoints.length >= 3 ? 'inline-block' : 'none';
+            if (snap.snappedLabel) document.getElementById('draw-hint-pill').innerText = `Vertex locked: ${snap.snappedLabel} (${polyPoints.length} pts)`;
+          }
+        } else if (currentDrawTool === 'ruler' && isDraggingRuler) {
+          isDraggingRuler = false;
+          const snap = snapPointToMarkerIfNear(e.latlng);
+          if (rulerDragged && rulerPendingStart) {
+            rulerPoints = [rulerPendingStart.pt, snap.latlng];
+            rulerLabels = [rulerPendingStart.label, snap.snappedLabel];
+            computeStretchAnalysis(rulerPoints[0], rulerPoints[1], rulerLabels[0], rulerLabels[1]);
+            document.getElementById('clear-draw-btn').style.display = 'inline-block';
+            document.getElementById('margin-slider-wrap').classList.add('visible');
+            setDrawTool('pan');
+          } else if (rulerPoints.length === 1) {
+            rulerPoints = [rulerPoints[0], snap.latlng];
+            rulerLabels = [rulerLabels[0], snap.snappedLabel];
+            computeStretchAnalysis(rulerPoints[0], rulerPoints[1], rulerLabels[0], rulerLabels[1]);
+            document.getElementById('clear-draw-btn').style.display = 'inline-block';
+            document.getElementById('margin-slider-wrap').classList.add('visible');
+            setDrawTool('pan');
+          } else {
+            rulerPoints = [snap.latlng];
+            rulerLabels = [snap.snappedLabel];
+            layers.drawLayer.clearLayers();
+            L.circleMarker(rulerPoints[0], { radius: 6, color: '#eceef2', weight: 1.5, fillColor: '#34d399', fillOpacity: 1 }).addTo(layers.drawLayer);
+            document.getElementById('clear-draw-btn').style.display = 'inline-block';
+            document.getElementById('draw-hint-pill').innerText = (snap.snappedLabel ? `Point A (${snap.snappedLabel}) — ` : 'Point A set — ') + 'Click or drag Point B on map/marker.';
+          }
+          rulerPendingStart = null; rulerDragged = false;
+        }
+      });
+
       map.on('dblclick', e => {
         if (currentDrawTool === 'poly' && polyPoints.length >= 3) {
-          L.DomEvent.stopPropagation(e); spatialPolygon = polyPoints; setDrawTool('pan'); applyFilters();
-          renderStretchReport(getFilteredStations(), null, null, null, null, null, null);
+          L.DomEvent.stopPropagation(e);
+          finishPolyDraw();
         }
       });
     }
@@ -1028,13 +1187,15 @@
       return { dist: bestD, wp: bestWp };
     }
 
-    function computeStretchAnalysis(p1, p2) {
+    function computeStretchAnalysis(p1, p2, lblA = null, lblB = null) {
       layers.drawLayer.clearLayers();
       spatialPolygon = buildCorridorMarginPolygon(p1, p2, rulerMarginKm);
       L.polygon(spatialPolygon, { color: '#2dd4bf', weight: 1.5, fillColor: '#2dd4bf', fillOpacity: 0.12 }).addTo(layers.drawLayer);
       L.polyline([p1, p2], { color: '#2dd4bf', weight: 2.5 }).addTo(layers.drawLayer);
-      L.circleMarker(p1, { radius: 5, color: '#eceef2', fillColor: '#34d399', fillOpacity: 1 }).addTo(layers.drawLayer);
-      L.circleMarker(p2, { radius: 5, color: '#eceef2', fillColor: '#e5a93b', fillOpacity: 1 }).addTo(layers.drawLayer);
+      const mA = L.circleMarker(p1, { radius: 5, color: '#eceef2', fillColor: '#34d399', fillOpacity: 1 }).addTo(layers.drawLayer);
+      const mB = L.circleMarker(p2, { radius: 5, color: '#eceef2', fillColor: '#e5a93b', fillOpacity: 1 }).addTo(layers.drawLayer);
+      if (lblA) mA.bindTooltip(`Start: ${lblA}`, { direction: 'top' });
+      if (lblB) mB.bindTooltip(`End: ${lblB}`, { direction: 'top' });
       applyFilters();
 
       const wA = nearestHighwayWp(p1), wB = nearestHighwayWp(p2);
@@ -1043,14 +1204,15 @@
       const straightKm = Math.round(haversineKm(p1[0], p1[1], p2[0], p2[1]) * 10) / 10;
       const inStretch = getFilteredStations();
       const workingDC = inStretch.filter(s => s.connectors && s.connectors.some(c => !c.is_ac && c.power_kw >= 50 && (c.status === 'AVAILABLE' || c.status === 'CHARGING'))).sort((a,b) => a.chainage_km - b.chainage_km);
+      const midKms = workingDC.map(s => s.chainage_km).filter(k => k >= kmStart && k <= kmEnd);
+      const spanPts = [kmStart, ...midKms, kmEnd];
       let maxDcGap = 0;
-      for (let i = 0; i < workingDC.length - 1; i++) maxDcGap = Math.max(maxDcGap, workingDC[i+1].chainage_km - workingDC[i].chainage_km);
-      if (workingDC.length <= 1 && roadKm > 0) maxDcGap = roadKm;
+      for (let i = 0; i < spanPts.length - 1; i++) maxDcGap = Math.max(maxDcGap, spanPts[i+1] - spanPts[i]);
       const bins = (corridorData.scored_corridor_bins || []).filter(b => b.km >= kmStart && b.km <= kmEnd).sort((a,b) => (b.live_score||b.total_score) - (a.live_score||a.total_score));
-      renderStretchReport(inStretch, roadKm, straightKm, kmStart, kmEnd, Math.round(maxDcGap * 10) / 10, bins[0]);
+      renderStretchReport(inStretch, roadKm, straightKm, kmStart, kmEnd, Math.round(maxDcGap * 10) / 10, bins[0], lblA, lblB);
     }
 
-    function renderStretchReport(stns, roadKm, straightKm, kmA, kmB, maxDcGap, bestBin) {
+    function renderStretchReport(stns, roadKm, straightKm, kmA, kmB, maxDcGap, bestBin, lblA = null, lblB = null) {
       openDrawerTab('stretch');
       const totG = stns.reduce((a,s) => a + (s.total_sockets||0), 0);
       const wrkG = stns.reduce((a,s) => a + (s.available_sockets||0) + (s.charging_sockets||0), 0);
@@ -1058,6 +1220,10 @@
       const fltPct = totG ? Math.round(fltG / totG * 100) : 0;
       const sumKwh = Math.round(stns.reduce((a,s) => a + (s.est_kwh_per_day||0), 0));
       const sumRev = Math.round(stns.reduce((a,s) => a + (s.est_rev_per_day_inr||0), 0));
+
+      const endpointsRow = (lblA || lblB)
+        ? `<div style="font-size:10px;color:var(--accent-teal);font-family:'JetBrains Mono',monospace;margin-bottom:7px;padding:5px 8px;border:1px solid rgba(45,212,191,0.28);border-radius:4px;background:rgba(45,212,191,0.06);">Anchored Markers: ${lblA || 'Highway Pt A'} → ${lblB || 'Highway Pt B'}</div>`
+        : '';
 
       const distBlock = roadKm !== null ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px;">
         <div class="metric-sm"><div class="metric-label">NH 19 Road Distance</div><div class="metric-sm-val" style="color:var(--accent-teal);">${roadKm} km</div><div class="metric-sub">KM ${Math.round(kmA)} → ${Math.round(kmB)} (Air ${straightKm}km)</div></div>
@@ -1070,7 +1236,7 @@
         <div style="font-size:10.5px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;">${bestBin.daily_cars.toLocaleString()} cars/d • ${bestBin.nearest_working_50kw_km}km DC void • ${bestBin.nearby_fault_pct}% flt</div>
       </div>` : '';
 
-      document.getElementById('stretch-report-body').innerHTML = `${distBlock}${bestBlock}
+      document.getElementById('stretch-report-body').innerHTML = `${endpointsRow}${distBlock}${bestBlock}
         <div class="metric-block" style="margin-bottom:10px;">
           <table class="spec-tbl" style="margin:0;">
             <tr><td>Stations Inside Selection</td><td>${stns.length}</td></tr>
@@ -1083,6 +1249,29 @@
         ${stns.slice(0, 35).map(s => `<div class="list-row" onclick="map.flyTo([${s.lat},${s.lng}],14)" style="display:flex;justify-content:space-between;font-size:11px;padding:6px 8px;"><span><strong>KM ${s.chainage_km}</strong> • ${s.name.slice(0,26)} (${s.cpo})</span><span style="font-family:'JetBrains Mono',monospace;color:var(--accent-emerald);">₹${Math.round(s.est_rev_per_day_inr||0)}/d</span></div>`).join('')}`;
     }
 
+    function getNearestBinForTarget(km) {
+      const bins = corridorData.scored_corridor_bins || [];
+      if (!bins.length) return null;
+      return bins.reduce((best, b) => Math.abs(b.km - km) < Math.abs(best.km - km) ? b : best, bins[0]);
+    }
+
+    function buildTargetReasonHtml(rec) {
+      const bin = getNearestBinForTarget(rec.chainage_km);
+      const binScore = bin ? (bin.live_score || bin.total_score) : null;
+      const allRanked = [...(corridorData.scored_corridor_bins || [])].sort((a,b) => (b.live_score||b.total_score) - (a.live_score||a.total_score));
+      const corRank = bin ? (allRanked.findIndex(x => x.km === bin.km) + 1) : null;
+      return `<div class="reason-box">
+        <div class="reason-head" style="color:var(--accent-amber);">WHY PRIORITY #${rec.rank} IN ENTIRE 1,497 KM CORRIDOR${binScore ? ` • SCORE ${binScore}/100` : ''}${corRank > 0 ? ` (#${corRank} SEGMENT)` : ''}</div>
+        <div class="reason-pt"><strong>1. Fast-DC Vacuum:</strong> ${rec.adjacent_chargers}</div>
+        <div class="reason-pt"><strong>2. Corridor Demand:</strong> ${rec.daily_highway_cars.toLocaleString()} daily NHAI vehicles • Est. ${rec.projected_ev_footfall_daily}.</div>
+        <div class="reason-pt"><strong>3. Why Best Spot:</strong> ${rec.why_install_here}</div>
+        <div class="reason-tags">
+          <span class="reason-pill" style="color:var(--accent-emerald);border-color:rgba(52,211,153,0.3);">${rec.estimated_monthly_revenue_inr}/mo</span>
+          <span class="reason-pill">${rec.recommended_hardware}</span>
+        </div>
+      </div>`;
+    }
+
     function renderRecommendationMarkers() {
       if (layers.recs) map.removeLayer(layers.recs);
       layers.recs = L.layerGroup();
@@ -1091,16 +1280,16 @@
         const icon = L.divIcon({ className: '', html: `<div style="width:22px;height:22px;border-radius:4px;background:#e5a93b;border:1.5px solid #050608;color:#050608;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;">T${rec.rank}</div>`, iconSize: [22, 22], iconAnchor: [11, 11] });
         const m = L.marker([rec.lat, rec.lng], { icon }).addTo(layers.recs);
         markersMap['rec_' + rec.rank] = m;
-        m.bindPopup(`<div style="font-size:10px;font-weight:700;color:var(--accent-amber);">PRIORITY TARGET #${rec.rank}</div><div style="font-size:12.5px;font-weight:600;margin:2px 0 4px;">${rec.title}</div><table class="spec-tbl"><tr><td>Working DC Void</td><td style="color:var(--accent-coral);">${rec.gap_distance_km} km</td></tr><tr><td>Daily Traffic</td><td>${rec.daily_highway_cars.toLocaleString()} cars</td></tr><tr><td>Est. Monthly Rev</td><td style="color:var(--accent-emerald);">${rec.estimated_monthly_revenue_inr}</td></tr></table><div style="font-size:10.5px;color:var(--text-secondary);margin-top:4px;">${rec.why_install_here}</div>`);
+        m.bindPopup(`<div style="max-height:340px;overflow-y:auto;"><div style="font-size:10px;font-weight:700;color:var(--accent-amber);">PRIORITY TARGET #${rec.rank} • ${rec.gap_severity}</div><div style="font-size:12.5px;font-weight:600;margin:2px 0 4px;">${rec.title}</div><table class="spec-tbl"><tr><td>Working DC Void</td><td style="color:var(--accent-coral);">${rec.gap_distance_km} km</td></tr><tr><td>Daily Traffic</td><td>${rec.daily_highway_cars.toLocaleString()} cars</td></tr><tr><td>Est. Monthly Rev</td><td style="color:var(--accent-emerald);">${rec.estimated_monthly_revenue_inr}</td></tr></table>${buildTargetReasonHtml(rec)}</div>`);
       });
     }
 
     function renderRecommendationsList() {
       document.getElementById('recs-list').innerHTML = (corridorData.recommended_sites || []).map(rec => `
         <div class="list-row" onclick="map.flyTo([${rec.lat},${rec.lng}],12);if(markersMap['rec_${rec.rank}'])markersMap['rec_${rec.rank}'].openPopup();" style="border-left:2px solid var(--accent-amber);">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:11.5px;">${rec.title}</strong><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent-amber);font-weight:700;">T${rec.rank}</span></div>
-          <div style="font-size:10px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;margin:3px 0;">${rec.gap_distance_km} km void • ${rec.daily_highway_cars.toLocaleString()} cars/d • ${rec.estimated_monthly_revenue_inr}</div>
-          <div style="font-size:10.5px;color:var(--text-tertiary);">${rec.why_install_here}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:11.5px;">${rec.title}</strong><span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--accent-amber);font-weight:700;white-space:nowrap;margin-left:6px;">RANK #${rec.rank}</span></div>
+          <div style="font-size:10px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;margin:3px 0;">${rec.gap_distance_km} km void • ${rec.daily_highway_cars.toLocaleString()} cars/d • ${rec.location_desc}</div>
+          ${buildTargetReasonHtml(rec)}
         </div>`).join('');
     }
 
