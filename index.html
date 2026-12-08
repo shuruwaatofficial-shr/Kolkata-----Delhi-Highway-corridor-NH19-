@@ -750,6 +750,8 @@
       document.getElementById('chip-stations-label').innerText = `Stations (${cnt})`;
       document.getElementById('tab-stations-label').innerText = `Stations (${cnt})`;
       document.getElementById('legend-stations-count').innerText = cnt;
+      const rs = document.getElementById('route-charger-search');
+      if (rs) rs.placeholder = `Search ${cnt} chargers, CPO, city, KM...`;
       const totalKm = (corridorData.corridor && corridorData.corridor.total_length_km) || 1497;
       document.getElementById('corridor-total-km-hdr').innerText = `${totalKm.toLocaleString()} km`;
       document.getElementById('ribbon-km-span').innerText = `(0 km Kolkata — ${totalKm.toLocaleString()} km New Delhi)`;
@@ -1178,7 +1180,7 @@
       document.getElementById('clear-scope-btn').style.display = hasAny ? 'inline-block' : 'none';
 
       renderBars('chart-speed-bars', speedCounts, activeSpeedFilter, '#e5a93b', k => { activeSpeedFilter = (activeSpeedFilter === k) ? null : k; applyFilters(); });
-      renderBars('chart-cpo-bars', Object.fromEntries(Object.entries(cpoCounts).sort((a,b) => b[1]-a[1]).slice(0, 7)), activeCpoFilter, '#38bdf8', k => { activeCpoFilter = (activeCpoFilter === k) ? null : k; applyFilters(); });
+      renderBars('chart-cpo-bars', Object.fromEntries(Object.entries(cpoCounts).sort((a,b) => b[1]-a[1]).slice(0, 10)), activeCpoFilter, '#38bdf8', k => { activeCpoFilter = (activeCpoFilter === k) ? null : k; applyFilters(); });
       if (showEst) renderBars('chart-rev-bars', revCounts, activeRevFilter, '#2dd4bf', k => { activeRevFilter = (activeRevFilter === k) ? null : k; applyFilters(); });
     }
 

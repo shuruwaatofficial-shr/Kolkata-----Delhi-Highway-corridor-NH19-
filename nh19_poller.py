@@ -20,6 +20,7 @@ import sqlite3
 import ssl
 import sys
 import time
+import urllib.error
 import urllib.request
 import uuid
 
@@ -39,8 +40,34 @@ SSL_CTX.check_hostname = False
 SSL_CTX.verify_mode = ssl.CERT_NONE
 
 CZ_API_KEY = "pk_live_3f9aB2cD4eF5gH6iJ7kL8mN9oP0qR1sT"
+CZ_BASELINE_FILE = os.path.join(BASE_DIR, "data", "cz_baseline_cache.json")
 
 LAST_KNOWN_CONNS = {}
+CZ_COOLDOWN_UNTIL = 0.0
+CZ_ROLLING_CURSOR = 0
+
+def seed_last_known_caches():
+    """Pre-warms ChargeZone & Statiq hardware layouts on cold boot so stations never flash empty."""
+    if os.path.exists(CZ_BASELINE_FILE):
+        try:
+            with open(CZ_BASELINE_FILE, "r", encoding="utf-8") as f:
+                cz_base = json.load(f)
+                for sid, obj in cz_base.items():
+                    if sid not in LAST_KNOWN_CONNS and obj.get("connectors"):
+                        LAST_KNOWN_CONNS[sid] = (obj["connectors"], float(obj.get("tariff_inr") or 22.0))
+        except Exception:
+            pass
+    if os.path.exists(TELEMETRY_JSON):
+        try:
+            with open(TELEMETRY_JSON, "r", encoding="utf-8") as f:
+                prev = json.load(f).get("stations", [])
+                for st in prev:
+                    sid = st.get("station_id")
+                    conns = st.get("connectors") or []
+                    if sid and conns and st.get("api_source") != "jiobp_static":
+                        LAST_KNOWN_CONNS[sid] = (conns, float(st.get("tariff_inr") or 21.0))
+        except Exception:
+            pass
 
 def init_db():
     conn = sqlite3.connect(DB_PATH, timeout=15.0)
@@ -395,8 +422,9 @@ def fetch_statiq_station(cpo_id):
     return conns, avg_tariff
 
 def fetch_chargezone_station(cpo_id, token):
-    if not token:
-        return [], 22.0
+    global CZ_COOLDOWN_UNTIL
+    if not token or time.time() < CZ_COOLDOWN_UNTIL:
+        return None, 22.0
     headers = {
         "x-api-key": CZ_API_KEY,
         "Authorization": f"Bearer {token}",
@@ -475,10 +503,14 @@ def fetch_chargezone_station(cpo_id, token):
                         "current_soc": curr_soc,
                         "time_remaining_str": time_rem_str
                     })
+        avg_tariff = round(sum(tariffs) / len(tariffs), 2) if tariffs else 22.0
+        return conns, avg_tariff
+    except urllib.error.HTTPError as e:
+        if e.code == 403:
+            CZ_COOLDOWN_UNTIL = time.time() + 180.0
+        return None, 22.0
     except Exception:
-        pass
-    avg_tariff = round(sum(tariffs) / len(tariffs), 2) if tariffs else 22.0
-    return conns, avg_tariff
+        return None, 22.0
 
 def fetch_tatapower_batch():
     url = f"https://ezcharge.tatapower.com/HobsIntegration/syncRequestHandler?transid={uuid.uuid4()}&service=GET_CHARGING_STATIONS_ALL"
@@ -491,7 +523,7 @@ def fetch_tatapower_batch():
     res_map = {}
     try:
         req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers)
-        with urllib.request.urlopen(req, timeout=15, context=SSL_CTX) as res:
+        with urllib.request.urlopen(req, timeout=30, context=SSL_CTX) as res:
             for s in json.loads(res.read().decode("utf-8")).get("chargingStations", []):
                 code = str(s.get("station_code") or s.get("id") or "")
                 if code:
@@ -540,57 +572,69 @@ def check_nhai_tis_daily():
     return {"checked_at": now_str, "status": status, "details": details}
 
 def poll_once(stations, tata_cache=None, poll_chargezone=True):
+    global CZ_ROLLING_CURSOR
     t0 = time.time()
     now_ts = time.time()
     now_iso = datetime.datetime.now().isoformat()
     now_display = datetime.datetime.now().strftime("%H:%M:%S")
 
-    cz_token = get_cz_token() if poll_chargezone else None
+    if not LAST_KNOWN_CONNS:
+        seed_last_known_caches()
+
+    cz_stns = [st for st in stations if st["api_source"] == "chargezone"]
+    cz_batch_ids = set()
+    if poll_chargezone and cz_stns and now_ts >= CZ_COOLDOWN_UNTIL:
+        batch_sz = 16
+        start_i = CZ_ROLLING_CURSOR % len(cz_stns)
+        for k in range(min(batch_sz, len(cz_stns))):
+            cz_batch_ids.add(cz_stns[(start_i + k) % len(cz_stns)]["station_id"])
+        CZ_ROLLING_CURSOR = (start_i + batch_sz) % len(cz_stns)
+
+    cz_token = get_cz_token() if cz_batch_ids else None
     if tata_cache is None:
         tata_cache = fetch_tatapower_batch()
 
-    # Concurrent CPO polling across Statiq (348) + Tata Power batch; gentle throttled polling for ChargeZone
+    # Concurrent CPO polling across Statiq (404 hubs) + Tata Power batch; polite low-rate slice for ChargeZone
     live_results = {}
 
-    def _poll_one(st):
+    def _poll_non_cz(st):
         sid = st["station_id"]
         src = st["api_source"]
         cpo_id = st["cpo_id"]
         if src == "statiq":
             return sid, fetch_statiq_station(cpo_id)
         elif src == "chargezone":
-            if poll_chargezone and cz_token:
-                return sid, fetch_chargezone_station(cpo_id, cz_token)
             return sid, LAST_KNOWN_CONNS.get(sid, ([], 22.0))
         elif src == "tatapower":
             tp = tata_cache.get(cpo_id)
+            if not tp:
+                return sid, LAST_KNOWN_CONNS.get(sid, ([], 22.0))
             conns = []
-            if tp:
-                st_stat = (tp.get("station_status") or "AVAILABLE").upper()
-                cnt = int(tp.get("connector_count") or st.get("connector_count") or 2)
-                for i in range(1, cnt + 1):
-                    if st_stat == "OUTOFORDER":
-                        c_st = "FAULTED"
-                    elif st_stat == "CHARGING":
-                        c_st = "CHARGING" if i == 1 else "AVAILABLE"
-                    elif st_stat in ("AVAILABLE", "ONLINE"):
-                        c_st = "AVAILABLE"
-                    else:
-                        c_st = "FAULTED"
-                    conns.append({
-                        "port_id": f"TP_G{i}",
-                        "label": f"Gun {i}",
-                        "type": "CCS-2 DC",
-                        "mode": "DC",
-                        "is_ac": False,
-                        "status": c_st,
-                        "power_kw": 30.0 if cnt > 2 else 60.0,
-                        "tariff_inr": 22.0,
-                        "tariff_display": "₹22.00/kWh",
-                        "start_soc": None,
-                        "current_soc": None,
-                        "time_remaining_str": None
-                    })
+            st_stat = (tp.get("station_status") or "AVAILABLE").upper()
+            cnt = int(tp.get("connector_count") or st.get("connector_count") or 2)
+            for i in range(1, cnt + 1):
+                if st_stat == "OUTOFORDER":
+                    c_st = "FAULTED"
+                elif st_stat == "CHARGING":
+                    c_st = "CHARGING" if i == 1 else "AVAILABLE"
+                elif st_stat in ("AVAILABLE", "ONLINE"):
+                    c_st = "AVAILABLE"
+                else:
+                    c_st = "FAULTED"
+                conns.append({
+                    "port_id": f"TP_G{i}",
+                    "label": f"Gun {i}",
+                    "type": "CCS-2 DC",
+                    "mode": "DC",
+                    "is_ac": False,
+                    "status": c_st,
+                    "power_kw": 30.0 if cnt > 2 else 60.0,
+                    "tariff_inr": 22.0,
+                    "tariff_display": "₹22.00/kWh",
+                    "start_soc": None,
+                    "current_soc": None,
+                    "time_remaining_str": None
+                })
             return sid, (conns, 22.0)
         else:
             # Jio-bp static directory (no live token yet)
@@ -611,14 +655,24 @@ def poll_once(stations, tata_cache=None, poll_chargezone=True):
             } for i in range(1, cnt + 1)]
             return sid, (conns, 22.5)
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=32) as ex:
-        futs = [ex.submit(_poll_one, st) for st in stations]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=24) as ex:
+        futs = [ex.submit(_poll_non_cz, st) for st in stations]
         for fut in concurrent.futures.as_completed(futs):
             try:
                 sid, res = fut.result()
                 live_results[sid] = res
             except Exception:
                 pass
+
+    if cz_token and cz_batch_ids:
+        for st in cz_stns:
+            sid = st["station_id"]
+            if sid not in cz_batch_ids or time.time() < CZ_COOLDOWN_UNTIL:
+                continue
+            conns, tar = fetch_chargezone_station(st["cpo_id"], cz_token)
+            if conns is not None:
+                live_results[sid] = (conns, tar)
+            time.sleep(0.12)
 
     # Persist real state & dwell durations in SQLite
     conn = sqlite3.connect(DB_PATH, timeout=15.0)

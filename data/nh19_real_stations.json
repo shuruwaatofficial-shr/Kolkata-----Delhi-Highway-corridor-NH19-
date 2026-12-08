@@ -1,22 +1,24 @@
 {
   "corridor_id": "KOLKATA_DELHI_NH19",
   "radius_km": 5.0,
-  "discovered_at": "2026-12-01 10:09:44",
-  "total_stations": 539,
+  "discovered_at": "2026-12-08 19:07:06",
+  "total_stations": 646,
   "by_cpo": {
-    "ChargeZone": 88,
-    "Statiq": 280,
-    "Tata Power EZ Charge": 93,
-    "BPCL e-Drive": 54,
+    "ChargeZone": 128,
+    "Statiq": 226,
+    "HPCL e-Charge": 80,
+    "ChargET": 4,
+    "Tata Power EZ Charge": 104,
+    "BPCL e-Drive": 74,
     "Jio-bp pulse": 11,
-    "HPCL e-Charge": 1,
-    "GLIDA": 7,
-    "goEgo Network": 5
+    "GLIDA": 8,
+    "goEgo Network": 5,
+    "EarthtronEV": 6
   },
   "by_api_source": {
-    "chargezone": 88,
-    "statiq": 348,
-    "tatapower": 92,
+    "chargezone": 128,
+    "statiq": 404,
+    "tatapower": 103,
     "jiobp_static": 11
   },
   "stations": [
@@ -74,7 +76,23 @@
       "dist_to_nh19_km": 2.17,
       "chainage_km": 0.0,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_19827",
+      "cpo_id": "19827",
+      "api_source": "statiq",
+      "name": "RAWDON AUTO CENTRE",
+      "cpo": "Statiq",
+      "address": "",
+      "lat": 22.545379,
+      "lng": 88.358746,
+      "dist_to_nh19_km": 3.09,
+      "chainage_km": 0.0,
+      "state": "West Bengal",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18593",
@@ -88,35 +106,83 @@
       "dist_to_nh19_km": 3.1,
       "chainage_km": 0.0,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_14108",
+      "cpo_id": "14108",
+      "api_source": "statiq",
+      "name": "L3 30kW CCS2 (The Golden Park)",
+      "cpo": "Statiq",
+      "address": "Park Street area, Kolkata, West Bengal 700071",
+      "lat": 22.547798,
+      "lng": 88.349525,
+      "dist_to_nh19_km": 3.15,
+      "chainage_km": 0.0,
+      "state": "West Bengal",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_12759",
       "cpo_id": "12759",
       "api_source": "statiq",
       "name": "ID(dt87y2) Standard vulcanizing corporation Limited",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Beck Bagan, Ballygunge, Kolkata, Kolkata, Presidency Division, West Bengal, India, 700019",
       "lat": 22.539013,
       "lng": 88.35854,
       "dist_to_nh19_km": 3.78,
       "chainage_km": 0.0,
       "state": "West Bengal",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16259",
       "cpo_id": "16259",
       "api_source": "statiq",
       "name": "Forum Mall EV Charging Staion",
-      "cpo": "Statiq",
+      "cpo": "ChargET",
       "address": "10/3, Elgin Rd, Sreepally, Bhowanipore, Kolkata, West Bengal 700020",
       "lat": 22.53851,
       "lng": 88.35131,
       "dist_to_nh19_km": 4.02,
       "chainage_km": 0.0,
       "state": "West Bengal",
-      "type": "Commercial / CPO Hub"
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_16260",
+      "cpo_id": "16260",
+      "api_source": "statiq",
+      "name": "ChargET Hub — Salt Lake Sector V (EverFuels Wing)",
+      "cpo": "ChargET",
+      "address": "Plot No. X1, 2 & 3, EP Block, Sector V,  Bidhannagar, Kolkata, West Bengal 700091.",
+      "lat": 22.571616,
+      "lng": 88.43554,
+      "dist_to_nh19_km": 7.15,
+      "chainage_km": 0.0,
+      "state": "West Bengal",
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": true
+    },
+    {
+      "station_id": "STQ_18616",
+      "cpo_id": "18616",
+      "api_source": "statiq",
+      "name": "ChargET Hub — Salt Lake Sector V (ElectricFuel Wing)",
+      "cpo": "ChargET",
+      "address": "Plot No. X1, 2 & 3, EP Block, Sector V,  Bidhannagar, Kolkata, West Bengal 700091.",
+      "lat": 22.571616,
+      "lng": 88.43554,
+      "dist_to_nh19_km": 7.15,
+      "chainage_km": 0.0,
+      "state": "West Bengal",
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": true
     },
     {
       "station_id": "TP_The_Park_Hotels_The_Park_Park_Street",
@@ -195,14 +261,15 @@
       "cpo_id": "19555",
       "api_source": "statiq",
       "name": "ID(5yacho) Maitra Servicenter",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Kadapara, Phool Bagan, Kankurgachi, Kolkata, Kolkata, Presidency Division, West Bengal, India, 700054",
       "lat": 22.573494,
       "lng": 88.389771,
       "dist_to_nh19_km": 2.44,
       "chainage_km": 0.4,
       "state": "West Bengal",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_19766",
@@ -216,21 +283,23 @@
       "dist_to_nh19_km": 3.51,
       "chainage_km": 0.4,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16254",
       "cpo_id": "16254",
       "api_source": "statiq",
       "name": "JW Marriott Hotel Kolkata",
-      "cpo": "Statiq",
+      "cpo": "ChargET",
       "address": "4A, JBS Haldane Ave, Tangra, Kolkata, West Bengal",
       "lat": 22.548355,
       "lng": 88.399148,
       "dist_to_nh19_km": 4.45,
       "chainage_km": 0.4,
       "state": "West Bengal",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_19780",
@@ -244,7 +313,8 @@
       "dist_to_nh19_km": 4.45,
       "chainage_km": 0.4,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15865",
@@ -258,7 +328,8 @@
       "dist_to_nh19_km": 4.49,
       "chainage_km": 0.4,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_6513",
@@ -272,7 +343,8 @@
       "dist_to_nh19_km": 4.58,
       "chainage_km": 0.4,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18877",
@@ -286,7 +358,8 @@
       "dist_to_nh19_km": 4.76,
       "chainage_km": 0.4,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_IHCL_Taj_Raajkutir_Kolkata_Seleqtions_Hotel_By_IHCL_Private",
@@ -352,14 +425,15 @@
       "cpo_id": "12763",
       "api_source": "statiq",
       "name": "ID(pd6whg) Belgachia Service Station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Khudiram Bose Road, Dutta Bagan, Belgachia, Kolkata, Kolkata, Presidency Division, West Bengal, India, 700037",
       "lat": 22.607431,
       "lng": 88.391444,
       "dist_to_nh19_km": 4.38,
       "chainage_km": 0.7,
       "state": "West Bengal",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_IOCL_Drive_In_Dutta_Bagan_Belgachia",
@@ -409,14 +483,15 @@
       "cpo_id": "12754",
       "api_source": "statiq",
       "name": "ID(h26jnv)Cossipore Service Station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "East Kolkata Township, Sawdagarh Pally, Cossipore, Kolkata, Kolkata, Presidency Division, West Bengal, India, 700002",
       "lat": 22.61525,
       "lng": 88.378185,
       "dist_to_nh19_km": 4.43,
       "chainage_km": 1.0,
       "state": "West Bengal",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16397",
@@ -430,7 +505,8 @@
       "dist_to_nh19_km": 1.44,
       "chainage_km": 2.4,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_TPC_CP_Pioneer_Co_Operative_Car_Parking_Servicing_And_Construction_Society_Limited",
@@ -452,14 +528,15 @@
       "cpo_id": "12877",
       "api_source": "statiq",
       "name": "ID(pwudqj)Shankar Service Station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Maulana Abul Kalam Azad Road, Gulmohar Railway Quarters, Mali Panchghara, Howrah, Howrah, Presidency Division, West Bengal, India, 711101",
       "lat": 22.588057,
       "lng": 88.340175,
       "dist_to_nh19_km": 0.28,
       "chainage_km": 3.8,
       "state": "West Bengal",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Banks_SBI_SBI_Strand_Road",
@@ -488,7 +565,8 @@
       "dist_to_nh19_km": 2.23,
       "chainage_km": 4.6,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_TML_TC_Motors_Foreshore_Road",
@@ -560,7 +638,8 @@
       "dist_to_nh19_km": 4.36,
       "chainage_km": 12.4,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_TML_TC_Motors_Domjur",
@@ -641,56 +720,75 @@
       "cpo_id": "18410",
       "api_source": "statiq",
       "name": "ID(fowk5z)Dakha Service Station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "NH 2, Durgapur Expressway, Maity Para, Belanagar, Howrah, Dankuni, Hooghly, Burdwan Division, West Bengal, India, 712311",
       "lat": 22.671635,
       "lng": 88.302012,
       "dist_to_nh19_km": 0.1,
       "chainage_km": 18.5,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_19172",
       "cpo_id": "19172",
       "api_source": "statiq",
       "name": "ID(v1k1wv)Barada Petroleum Agency (Adhoc)",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "NH 2, Durgapur Expressway, Monoharpur, Gobra, Dankuni, Hooghly, Burdwan Division, West Bengal, India, 712310",
       "lat": 22.691778,
       "lng": 88.291411,
       "dist_to_nh19_km": 0.06,
       "chainage_km": 21.9,
       "state": "West Bengal",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_19266",
       "cpo_id": "19266",
       "api_source": "statiq",
       "name": "ID(isirrt)Bhadua Super Service",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Delhi Road, Bamunari, Rishra, Dankuni, Hooghly, Burdwan Division, West Bengal, India, 712250",
       "lat": 22.716379,
       "lng": 88.30474,
       "dist_to_nh19_km": 2.28,
       "chainage_km": 23.8,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_16708",
+      "cpo_id": "16708",
+      "api_source": "statiq",
+      "name": "B.DEY INDIA PVT.LTD",
+      "cpo": "BPCL e-Drive",
+      "address": "",
+      "lat": 22.751669,
+      "lng": 88.330394,
+      "dist_to_nh19_km": 6.18,
+      "chainage_km": 26.9,
+      "state": "West Bengal",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_12466",
       "cpo_id": "12466",
       "api_source": "statiq",
       "name": "ID(h5hkjf)Kalipada service station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Joykrishnapur, Begampur, Hooghly, Burdwan Division, West Bengal, India, 712306",
       "lat": 22.74682,
       "lng": 88.267989,
       "dist_to_nh19_km": 0.05,
       "chainage_km": 28.5,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Commercial_Prospace_Industrial_Park",
@@ -708,18 +806,49 @@
       "connector_count": 2
     },
     {
+      "station_id": "STQ_19147",
+      "cpo_id": "19147",
+      "api_source": "statiq",
+      "name": "ID(tnbmea)HP SERVICE CENTRE KRISHNARAMPUR",
+      "cpo": "HPCL e-Charge",
+      "address": "JKD High School, Krishnarampur, Chanditala, Hooghly, Burdwan Division, West Bengal, India, 712702",
+      "lat": 22.72865,
+      "lng": 88.209986,
+      "dist_to_nh19_km": 6.34,
+      "chainage_km": 28.6,
+      "state": "West Bengal",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_19095",
+      "cpo_id": "19095",
+      "api_source": "statiq",
+      "name": "ID(pka5a2)Uttarbahini Service Station",
+      "cpo": "HPCL e-Charge",
+      "address": "Nandi Gali, Sehakhala, Srirampur, Hooghly, Burdwan Division, West Bengal, India, 712706",
+      "lat": 22.76642,
+      "lng": 88.175923,
+      "dist_to_nh19_km": 7.97,
+      "chainage_km": 33.8,
+      "state": "West Bengal",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
       "station_id": "STQ_18312",
       "cpo_id": "18312",
       "api_source": "statiq",
       "name": "ID(7u96t7)Nasibpur Service Station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "R76F+FC3, State Highway 2, Hooghly, Burdwan Division, West Bengal, India, 712223",
       "lat": 22.810984,
       "lng": 88.272886,
       "dist_to_nh19_km": 3.05,
       "chainage_km": 35.1,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Hotels_Hotel_New_Hindustan",
@@ -752,18 +881,34 @@
       "connector_count": 1
     },
     {
+      "station_id": "STQ_19400",
+      "cpo_id": "19400",
+      "api_source": "statiq",
+      "name": "ID(p95est) HP SERVICE CENTRE MALIA",
+      "cpo": "HPCL e-Charge",
+      "address": "Malia, Hooghly, Burdwan Division, West Bengal, India, 712405",
+      "lat": 22.836193,
+      "lng": 88.143077,
+      "dist_to_nh19_km": 8.0,
+      "chainage_km": 43.2,
+      "state": "West Bengal",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
       "station_id": "STQ_13118",
       "cpo_id": "13118",
       "api_source": "statiq",
       "name": "ID(ujd9r3)HP SERVICE CENTRE GOBINDAPUR",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Mahishdanga, Hooghly, Burdwan Division, West Bengal, India, 712305",
       "lat": 22.910682,
       "lng": 88.197203,
       "dist_to_nh19_km": 0.06,
       "chainage_km": 48.1,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15420",
@@ -777,7 +922,8 @@
       "dist_to_nh19_km": 0.33,
       "chainage_km": 49.8,
       "state": "West Bengal",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_TML_Dadpur_Motors_LLP",
@@ -799,14 +945,15 @@
       "cpo_id": "18227",
       "api_source": "statiq",
       "name": "ID(svdzqb)Misra Service Station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Durgapur Expressway, Gopalpur, Dhaniakhali, Hooghly, Burdwan Division, West Bengal, India, 712303",
       "lat": 22.997736,
       "lng": 88.148137,
       "dist_to_nh19_km": 0.06,
       "chainage_km": 59.2,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_7182",
@@ -820,7 +967,8 @@
       "dist_to_nh19_km": 0.01,
       "chainage_km": 59.6,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b542a6dd3b44cade0d1",
@@ -837,18 +985,34 @@
       "type": "Fuel Outlet / Mobility Plaza"
     },
     {
+      "station_id": "STQ_19867",
+      "cpo_id": "19867",
+      "api_source": "statiq",
+      "name": "BHARAT SERVICE STATION",
+      "cpo": "Statiq",
+      "address": "",
+      "lat": 23.024865,
+      "lng": 88.137254,
+      "dist_to_nh19_km": 0.03,
+      "chainage_km": 62.5,
+      "state": "West Bengal",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
       "station_id": "STQ_19219",
       "cpo_id": "19219",
       "api_source": "statiq",
       "name": "ID(s6ipnz)Mogra Service Station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "National Highway 19, Gurap, Hooghly, Burdwan Division, West Bengal, India, 712303",
       "lat": 23.039583,
       "lng": 88.126757,
       "dist_to_nh19_km": 0.05,
       "chainage_km": 64.4,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18728",
@@ -862,7 +1026,22 @@
       "dist_to_nh19_km": 0.06,
       "chainage_km": 65.7,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b562a6dd3b44cadfaf2",
+      "cpo_id": "67e58b562a6dd3b44cadfaf2",
+      "api_source": "chargezone",
+      "name": "SRIHARI PETROLEUM",
+      "cpo": "ChargeZone",
+      "address": "142, G.T.ROAD, Bowbazar, Chatra, HOOGHLY",
+      "lat": 23.1033083,
+      "lng": 88.19351,
+      "dist_to_nh19_km": 9.48,
+      "chainage_km": 66.6,
+      "state": "West Bengal",
+      "type": "Fuel Outlet / Mobility Plaza"
     },
     {
       "station_id": "CZ_67e58b572a6dd3b44cadff1d",
@@ -883,26 +1062,42 @@
       "cpo_id": "18261",
       "api_source": "statiq",
       "name": "ID(1hw6of)Guha Filling Station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Konarpara, Purba Bardhaman, Burdwan Division, West Bengal, India, 713151",
       "lat": 23.196406,
       "lng": 87.985724,
       "dist_to_nh19_km": 0.04,
       "chainage_km": 88.4,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18438",
       "cpo_id": "18438",
       "api_source": "statiq",
       "name": "ID(irbk8n)SWAPAN SERVICE STATION",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Youth Club Playground, Chandmari Road, Ichlabad, Bardhaman, Purba Bardhaman, Burdwan Division, West Bengal, India, 713103",
       "lat": 23.228011,
       "lng": 87.880849,
       "dist_to_nh19_km": 1.47,
       "chainage_km": 99.4,
+      "state": "West Bengal",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b532a6dd3b44cadda88",
+      "cpo_id": "67e58b532a6dd3b44cadda88",
+      "api_source": "chargezone",
+      "name": "Manna Filling Station.",
+      "cpo": "ChargeZone",
+      "address": "PLOT NO 2746(P)  KHATIAN NO 195,J.L. NO 013 M",
+      "lat": 23.1512367,
+      "lng": 87.8233592,
+      "dist_to_nh19_km": 8.28,
+      "chainage_km": 102.1,
       "state": "West Bengal",
       "type": "Individual Planted / Roadside Charger"
     },
@@ -932,21 +1127,23 @@
       "dist_to_nh19_km": 0.07,
       "chainage_km": 107.4,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18326",
       "cpo_id": "18326",
       "api_source": "statiq",
       "name": "ID(1bckca)Rambhagat Hariprasad Burdwan",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Grand Trunk Road, Indraprostho, Bardhaman, Purba Bardhaman, Burdwan Division, West Bengal, India, 713104",
       "lat": 23.254588,
       "lng": 87.857523,
       "dist_to_nh19_km": 2.49,
       "chainage_km": 107.7,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_TML_Banerjee_Automobiles_Pvt_Ltd",
@@ -964,6 +1161,20 @@
       "connector_count": 1
     },
     {
+      "station_id": "CZ_67e58b5b2a6dd3b44cae2832",
+      "cpo_id": "67e58b5b2a6dd3b44cae2832",
+      "api_source": "chargezone",
+      "name": "Fill And Run Fuel Station",
+      "cpo": "ChargeZone",
+      "address": "KARJANA, KARJANA-PURBA BARDHAMAN, BARDHAMAN, Pin 713102",
+      "lat": 23.347837,
+      "lng": 87.89206897,
+      "dist_to_nh19_km": 9.05,
+      "chainage_km": 115.3,
+      "state": "West Bengal",
+      "type": "Fuel Outlet / Mobility Plaza"
+    },
+    {
       "station_id": "TP_Hotels_Hotel_Guskara_Inn_NH_28",
       "cpo_id": "Hotels_Hotel_Guskara_Inn_NH_28",
       "api_source": "tatapower",
@@ -979,6 +1190,21 @@
       "connector_count": 1
     },
     {
+      "station_id": "STQ_7663",
+      "cpo_id": "7663",
+      "api_source": "statiq",
+      "name": "2004760-MANDAL FUEL SERVICE STATION",
+      "cpo": "BPCL e-Drive",
+      "address": "",
+      "lat": 23.360353,
+      "lng": 87.649715,
+      "dist_to_nh19_km": 8.43,
+      "chainage_km": 152.5,
+      "state": "West Bengal",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
+    },
+    {
       "station_id": "STQ_13161",
       "cpo_id": "13161",
       "api_source": "statiq",
@@ -990,7 +1216,38 @@
       "dist_to_nh19_km": 4.15,
       "chainage_km": 164.1,
       "state": "West Bengal",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_13199",
+      "cpo_id": "13199",
+      "api_source": "statiq",
+      "name": "ID(e4a5za) Kunur service station",
+      "cpo": "HPCL e-Charge",
+      "address": "GFM5+JXQ, Panagarh - Morgram State Highway, Domra, Paschim Bardhaman, Burdwan Division, West Bengal, India, 713172",
+      "lat": 23.533097,
+      "lng": 87.460443,
+      "dist_to_nh19_km": 8.08,
+      "chainage_km": 176.8,
+      "state": "West Bengal",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_14251",
+      "cpo_id": "14251",
+      "api_source": "statiq",
+      "name": "2004719-BALAJI SERVICE STATION",
+      "cpo": "Statiq",
+      "address": "",
+      "lat": 23.527743,
+      "lng": 87.455646,
+      "dist_to_nh19_km": 7.43,
+      "chainage_km": 177.2,
+      "state": "West Bengal",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16596",
@@ -1004,7 +1261,8 @@
       "dist_to_nh19_km": 0.05,
       "chainage_km": 181.0,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14252",
@@ -1018,7 +1276,8 @@
       "dist_to_nh19_km": 0.01,
       "chainage_km": 181.8,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b582a6dd3b44cae0e3f",
@@ -1046,7 +1305,8 @@
       "dist_to_nh19_km": 0.04,
       "chainage_km": 184.8,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Commercial_Kejriwal_Castings_Gopalpur",
@@ -1064,46 +1324,78 @@
       "connector_count": 1
     },
     {
+      "station_id": "CZ_67e58b572a6dd3b44cadfef0",
+      "cpo_id": "67e58b572a6dd3b44cadfef0",
+      "api_source": "chargezone",
+      "name": "PRATISHTHAN KISAN FILLING CENTRE",
+      "cpo": "ChargeZone",
+      "address": "Vill & P.O - Malandighi P.S - Kanksa Dist - Paschim Burdwan, WB",
+      "lat": 23.566881,
+      "lng": 87.403862,
+      "dist_to_nh19_km": 8.63,
+      "chainage_km": 187.4,
+      "state": "West Bengal",
+      "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "TP_Educational_Sanaka_Educational_Trust_Kansa",
+      "cpo_id": "Educational_Sanaka_Educational_Trust_Kansa",
+      "api_source": "tatapower",
+      "name": "Sanaka Educational Trust Kansa",
+      "cpo": "Tata Power EZ Charge",
+      "address": "BARDHAMAN, West Bengal",
+      "lat": 23.572667,
+      "lng": 87.404197,
+      "dist_to_nh19_km": 9.2,
+      "chainage_km": 187.6,
+      "state": "West Bengal",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 1
+    },
+    {
       "station_id": "STQ_18360",
       "cpo_id": "18360",
       "api_source": "statiq",
       "name": "ID(q5fz4s)Auto Fuel Centre",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Muchipara, Grand Trunk Road, Muchipara, Durgapur, Paschim Bardhaman, Burdwan Division, West Bengal, India, 713212",
       "lat": 23.503932,
       "lng": 87.353963,
       "dist_to_nh19_km": 0.05,
       "chainage_km": 188.3,
       "state": "West Bengal",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18321",
       "cpo_id": "18321",
       "api_source": "statiq",
       "name": "ID(56gwxi)Indu Fuels",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Road, Sagarbhanga, Durgapur, Paschim Bardhaman, Burdwan Division, West Bengal, India, 713211",
       "lat": 23.498082,
       "lng": 87.330935,
       "dist_to_nh19_km": 1.71,
       "chainage_km": 190.0,
       "state": "West Bengal",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_12838",
       "cpo_id": "12838",
       "api_source": "statiq",
       "name": "ID(33rw6a)HP Service Centre Durgapur",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "National Highway 19, Bidhannagar, Durgapur, Paschim Bardhaman, Burdwan Division, West Bengal, India, 713206",
       "lat": 23.514977,
       "lng": 87.331763,
       "dist_to_nh19_km": 0.06,
       "chainage_km": 190.8,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14274",
@@ -1117,7 +1409,8 @@
       "dist_to_nh19_km": 2.17,
       "chainage_km": 192.2,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15208",
@@ -1131,21 +1424,23 @@
       "dist_to_nh19_km": 1.93,
       "chainage_km": 194.5,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_12654",
       "cpo_id": "12654",
       "api_source": "statiq",
       "name": "ID(hgfjcc) Jagat jyoti auto care centre",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "City Center, Durgapur, Paschim Bardhaman, Burdwan Division, West Bengal, India, 713205",
       "lat": 23.549139,
       "lng": 87.312179,
       "dist_to_nh19_km": 2.16,
       "chainage_km": 194.5,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Hotels_Fortune_Park_Pushpanjali_Hotel_City_Centre",
@@ -1167,28 +1462,30 @@
       "cpo_id": "18323",
       "api_source": "statiq",
       "name": "ID(39b3q3)Durgapur Highway Service",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Grand Trunk Road, Benachity, Durgapur, Paschim Bardhaman, Burdwan Division, West Bengal, India, 713213",
       "lat": 23.542859,
       "lng": 87.283,
       "dist_to_nh19_km": 0.04,
       "chainage_km": 196.7,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_12703",
       "cpo_id": "12703",
       "api_source": "statiq",
       "name": "ID(5mar2t)RAMBHAGAT HARIPRASAD",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Bhiringi More Road, Bhiringi, Benachity, Durgapur, Paschim Bardhaman, Burdwan Division, West Bengal, India, 713213",
       "lat": 23.547781,
       "lng": 87.274112,
       "dist_to_nh19_km": 0.05,
       "chainage_km": 197.7,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15204",
@@ -1202,7 +1499,8 @@
       "dist_to_nh19_km": 0.05,
       "chainage_km": 200.1,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14272",
@@ -1216,21 +1514,23 @@
       "dist_to_nh19_km": 0.05,
       "chainage_km": 201.0,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_12721",
       "cpo_id": "12721",
       "api_source": "statiq",
       "name": "ID(gebo3c) Rajasthan Auto Service",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "NH 2, Banogram, Gopalmath, Durgapur, Paschim Bardhaman, Burdwan Division, West Bengal, India, 713217",
       "lat": 23.573037,
       "lng": 87.238257,
       "dist_to_nh19_km": 0.05,
       "chainage_km": 202.4,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Workplace_Shyamsunder_Transport_Co_Andal",
@@ -1259,7 +1559,23 @@
       "dist_to_nh19_km": 0.03,
       "chainage_km": 206.1,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_14247",
+      "cpo_id": "14247",
+      "api_source": "statiq",
+      "name": "2004761-MAA AUTO CENTRE",
+      "cpo": "BPCL e-Drive",
+      "address": "",
+      "lat": 23.568905,
+      "lng": 87.098365,
+      "dist_to_nh19_km": 7.07,
+      "chainage_km": 212.6,
+      "state": "West Bengal",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_7682",
@@ -1273,21 +1589,23 @@
       "dist_to_nh19_km": 0.03,
       "chainage_km": 214.1,
       "state": "West Bengal",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14246",
       "cpo_id": "14246",
       "api_source": "statiq",
       "name": "2004743-FUEL POINT",
-      "cpo": "BPCL e-Drive",
+      "cpo": "Statiq",
       "address": "",
       "lat": 23.656559,
       "lng": 87.128133,
       "dist_to_nh19_km": 2.45,
       "chainage_km": 217.0,
       "state": "West Bengal",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14250",
@@ -1301,7 +1619,8 @@
       "dist_to_nh19_km": 0.05,
       "chainage_km": 217.1,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_TML_Chandrani_Enterprises_Bogra_Bardhman",
@@ -1330,21 +1649,23 @@
       "dist_to_nh19_km": 0.53,
       "chainage_km": 229.3,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18135",
       "cpo_id": "18135",
       "api_source": "statiq",
       "name": "ID(vdy69y)Renuka Fuels",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Amberkar Road, Dildar Nagar, Asansol, Paschim Bardhaman, Burdwan Division, West Bengal, India, 713303",
       "lat": 23.680245,
       "lng": 86.985676,
       "dist_to_nh19_km": 1.45,
       "chainage_km": 230.8,
       "state": "West Bengal",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Commercial_Asansol_Sentrum_MSPL_Bardhaman",
@@ -1387,7 +1708,8 @@
       "dist_to_nh19_km": 3.07,
       "chainage_km": 240.7,
       "state": "West Bengal",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Hotels_Trishul_Hotel_NH_19",
@@ -1409,14 +1731,30 @@
       "cpo_id": "12881",
       "api_source": "statiq",
       "name": "ID(8983zs) Ruma highway petroleum",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Delhi - Kolkata Highway, Asansol, Paschim Bardhaman, Burdwan Division, West Bengal, India, 713357",
       "lat": 23.75427,
       "lng": 86.875188,
       "dist_to_nh19_km": 0.09,
       "chainage_km": 245.5,
       "state": "West Bengal",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_9474",
+      "cpo_id": "9474",
+      "api_source": "statiq",
+      "name": "ESHAN FUEL & SERVICE CENTRE",
+      "cpo": "BPCL e-Drive",
+      "address": "",
+      "lat": 23.831275,
+      "lng": 86.886922,
+      "dist_to_nh19_km": 7.56,
+      "chainage_km": 248.1,
+      "state": "West Bengal",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Hotels_Hotel_Sumandeep_NH_2_By_Pass_Road",
@@ -1445,35 +1783,38 @@
       "dist_to_nh19_km": 0.01,
       "chainage_km": 260.2,
       "state": "Jharkhand",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18388",
       "cpo_id": "18388",
       "api_source": "statiq",
       "name": "ID(ajt5z8)Rajendra prasad fuel station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Marma, Dhanbad, North Chotanagpur Division, Jharkhand, India, 828204",
       "lat": 23.767315,
       "lng": 86.739053,
       "dist_to_nh19_km": 0.04,
       "chainage_km": 260.5,
       "state": "Jharkhand",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16497",
       "cpo_id": "16497",
       "api_source": "statiq",
       "name": "MAA UMASHAKTI FILLING POINT",
-      "cpo": "BPCL e-Drive",
+      "cpo": "Statiq",
       "address": "",
       "lat": 23.789621,
       "lng": 86.683977,
       "dist_to_nh19_km": 0.04,
       "chainage_km": 266.8,
       "state": "Jharkhand",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b592a6dd3b44cae16de",
@@ -1494,28 +1835,30 @@
       "cpo_id": "13512",
       "api_source": "statiq",
       "name": "ID(cn8p54)AKASH HP FUELS",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Tetulia, Dhanbad, Jharkhand, India, 828205",
       "lat": 23.798227,
       "lng": 86.646772,
       "dist_to_nh19_km": 0.04,
       "chainage_km": 270.7,
       "state": "Jharkhand",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_19667",
       "cpo_id": "19667",
       "api_source": "statiq",
       "name": "ID(darq5h)Friends Automobile",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Benagajor, Dhanbad, Jharkhand, India, 828109",
       "lat": 23.82126,
       "lng": 86.543746,
       "dist_to_nh19_km": 0.03,
       "chainage_km": 281.6,
       "state": "Jharkhand",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_6883",
@@ -1529,21 +1872,23 @@
       "dist_to_nh19_km": 0.03,
       "chainage_km": 283.9,
       "state": "Jharkhand",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16500",
       "cpo_id": "16500",
       "api_source": "statiq",
       "name": "RELIABLE FUEL STATION",
-      "cpo": "Statiq",
+      "cpo": "BPCL e-Drive",
       "address": "",
       "lat": 23.843947,
       "lng": 86.519786,
       "dist_to_nh19_km": 1.09,
       "chainage_km": 284.9,
       "state": "Jharkhand",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_17368",
@@ -1557,7 +1902,8 @@
       "dist_to_nh19_km": 0.27,
       "chainage_km": 285.2,
       "state": "Jharkhand",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_TML_SS_Motogen_Barwadda_Dhanbad",
@@ -1586,7 +1932,23 @@
       "dist_to_nh19_km": 0.05,
       "chainage_km": 293.2,
       "state": "Jharkhand",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_16665",
+      "cpo_id": "16665",
+      "api_source": "statiq",
+      "name": "LAXMI SERVICE STATION",
+      "cpo": "Statiq",
+      "address": "",
+      "lat": 23.784841,
+      "lng": 86.416649,
+      "dist_to_nh19_km": 7.47,
+      "chainage_km": 293.5,
+      "state": "Jharkhand",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16643",
@@ -1600,21 +1962,23 @@
       "dist_to_nh19_km": 0.04,
       "chainage_km": 296.3,
       "state": "Jharkhand",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_13025",
       "cpo_id": "13025",
       "api_source": "statiq",
       "name": "ID(yr4t8j)Aditya Multicom",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "National Highway 19, Udaypur, Dhanbad, Jharkhand, India, 826006",
       "lat": 23.860008,
       "lng": 86.387437,
       "dist_to_nh19_km": 0.07,
       "chainage_km": 298.2,
       "state": "Jharkhand",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b542a6dd3b44cade886",
@@ -1635,14 +1999,15 @@
       "cpo_id": "12560",
       "api_source": "statiq",
       "name": "ID(yr96bh)Shiva petroleum",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Jarmunai alias Murchakocha, Jharkhand, India, 826006",
       "lat": 23.88047,
       "lng": 86.308732,
       "dist_to_nh19_km": 0.07,
       "chainage_km": 307.0,
       "state": "Jharkhand",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_9839",
@@ -1656,7 +2021,8 @@
       "dist_to_nh19_km": 0.05,
       "chainage_km": 328.7,
       "state": "Jharkhand",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_9837",
@@ -1670,7 +2036,8 @@
       "dist_to_nh19_km": 0.05,
       "chainage_km": 330.7,
       "state": "Jharkhand",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Hotels_Hotel_Green_Garden",
@@ -1692,14 +2059,15 @@
       "cpo_id": "13009",
       "api_source": "statiq",
       "name": "ID(b0s89q)Jain Filling Station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Dumri, Giridih, Jharkhand, India, 825106",
       "lat": 24.002544,
       "lng": 85.99302,
       "dist_to_nh19_km": 0.02,
       "chainage_km": 342.5,
       "state": "Jharkhand",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_9830",
@@ -1713,7 +2081,8 @@
       "dist_to_nh19_km": 0.0,
       "chainage_km": 351.2,
       "state": "Jharkhand",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b552a6dd3b44cade95a",
@@ -1748,14 +2117,15 @@
       "cpo_id": "14737",
       "api_source": "statiq",
       "name": "CHOUDHARY FUELS",
-      "cpo": "BPCL e-Drive",
+      "cpo": "Statiq",
       "address": "",
       "lat": 24.186788,
       "lng": 85.573398,
       "dist_to_nh19_km": 0.06,
       "chainage_km": 391.5,
       "state": "Jharkhand",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b582a6dd3b44cae11ff",
@@ -1770,6 +2140,20 @@
       "chainage_km": 411.0,
       "state": "Jharkhand",
       "type": "Fuel Outlet / Mobility Plaza"
+    },
+    {
+      "station_id": "CZ_67e58b592a6dd3b44cae1524",
+      "cpo_id": "67e58b592a6dd3b44cae1524",
+      "api_source": "chargezone",
+      "name": "M/s. Aditya Automobiles",
+      "cpo": "ChargeZone",
+      "address": "AT- Urwan P.O- Chandwara Dist- Koderma,Jharkhand",
+      "lat": 24.35096,
+      "lng": 85.48209,
+      "dist_to_nh19_km": 7.01,
+      "chainage_km": 411.6,
+      "state": "Jharkhand",
+      "type": "Individual Planted / Roadside Charger"
     },
     {
       "station_id": "CZ_67e58b562a6dd3b44cadf6e3",
@@ -1800,6 +2184,21 @@
       "type": "Transit Hotel / Stay"
     },
     {
+      "station_id": "STQ_12082",
+      "cpo_id": "12082",
+      "api_source": "statiq",
+      "name": "JH | Tajpur | PK International & Hotel",
+      "cpo": "Statiq",
+      "address": "PK INTERNATIONAL SEAKONI,",
+      "lat": 24.409347,
+      "lng": 85.2479,
+      "dist_to_nh19_km": 0.01,
+      "chainage_km": 435.0,
+      "state": "Jharkhand",
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
+    },
+    {
       "station_id": "CZ_67e58b592a6dd3b44cae1649",
       "cpo_id": "67e58b592a6dd3b44cae1649",
       "api_source": "chargezone",
@@ -1825,7 +2224,8 @@
       "dist_to_nh19_km": 0.05,
       "chainage_km": 470.7,
       "state": "Bihar",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_TML_Sara_Automobile_Suramandal_Dobhi",
@@ -1847,28 +2247,30 @@
       "cpo_id": "13459",
       "api_source": "statiq",
       "name": "ID(mv2djo)Prem Service Station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Nehuta, Gaya, Magadh Division, Bihar, India, 824220",
       "lat": 24.548913,
       "lng": 84.861362,
       "dist_to_nh19_km": 0.08,
       "chainage_km": 478.6,
       "state": "Bihar",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_13053",
       "cpo_id": "13053",
       "api_source": "statiq",
       "name": "ID(djwbww) Pratyaksha Hp junction",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Shamsher Khap, Gaya, Magadh Division, Bihar, India, 824219",
       "lat": 24.596059,
       "lng": 84.71314,
       "dist_to_nh19_km": 0.08,
       "chainage_km": 494.5,
       "state": "Bihar",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_6874",
@@ -1882,7 +2284,8 @@
       "dist_to_nh19_km": 0.05,
       "chainage_km": 508.9,
       "state": "Bihar",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b522a6dd3b44cadd422",
@@ -1903,14 +2306,15 @@
       "cpo_id": "19528",
       "api_source": "statiq",
       "name": "ID(cg1s3q)Ms karma naresh hp",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Khaira Bind, Aurangabad, Magadh Division, Bihar, India, 824102",
       "lat": 24.786265,
       "lng": 84.347896,
       "dist_to_nh19_km": 1.33,
       "chainage_km": 538.3,
       "state": "Bihar",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b562a6dd3b44cadf53a",
@@ -1931,28 +2335,30 @@
       "cpo_id": "14721",
       "api_source": "statiq",
       "name": "S. DEO FILLING STATION",
-      "cpo": "BPCL e-Drive",
+      "cpo": "Statiq",
       "address": "",
       "lat": 24.803744,
       "lng": 84.30265,
       "dist_to_nh19_km": 0.04,
       "chainage_km": 544.2,
       "state": "Bihar",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_19576",
       "cpo_id": "19576",
       "api_source": "statiq",
       "name": "ID(cepc3n)shekhawati.fillng.station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Bhopatpur, Aurangabad, Magadh Division, Bihar, India, 824112",
       "lat": 24.816848,
       "lng": 84.286536,
       "dist_to_nh19_km": 0.04,
       "chainage_km": 546.4,
       "state": "Bihar",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14720",
@@ -1966,7 +2372,8 @@
       "dist_to_nh19_km": 0.38,
       "chainage_km": 562.1,
       "state": "Bihar",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14978",
@@ -1980,7 +2387,8 @@
       "dist_to_nh19_km": 0.07,
       "chainage_km": 573.4,
       "state": "Bihar",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_TML_Shri_Satya_Sai_Motors",
@@ -2009,21 +2417,38 @@
       "dist_to_nh19_km": 4.95,
       "chainage_km": 585.3,
       "state": "Bihar",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14867",
       "cpo_id": "14867",
       "api_source": "statiq",
       "name": "MAA SERVICE STATION",
-      "cpo": "Statiq",
+      "cpo": "BPCL e-Drive",
       "address": "",
       "lat": 24.958845,
       "lng": 83.949165,
       "dist_to_nh19_km": 0.03,
       "chainage_km": 586.6,
       "state": "Bihar",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_16670",
+      "cpo_id": "16670",
+      "api_source": "statiq",
+      "name": "ATS FUEL",
+      "cpo": "Statiq",
+      "address": "",
+      "lat": 25.097544,
+      "lng": 83.622375,
+      "dist_to_nh19_km": 5.97,
+      "chainage_km": 621.6,
+      "state": "Bihar",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b552a6dd3b44cadebe4",
@@ -2059,12 +2484,27 @@
       "cpo_id": "10522",
       "api_source": "statiq",
       "name": "2023469-R J CHANDAULI",
-      "cpo": "BPCL e-Drive",
+      "cpo": "Statiq",
       "address": "",
       "lat": 25.247777,
       "lng": 83.3745,
       "dist_to_nh19_km": 0.04,
       "chainage_km": 654.6,
+      "state": "Bihar",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b592a6dd3b44cae13d8",
+      "cpo_id": "67e58b592a6dd3b44cae13d8",
+      "api_source": "chargezone",
+      "name": "Sharda Filling Station",
+      "cpo": "ChargeZone",
+      "address": "SAYEDRAJA VILLAGE BAGAIKUMBHAPUR,NH-2 DISTRICT CHANDAULI,CHANDAULI",
+      "lat": 25.248708,
+      "lng": 83.364935,
+      "dist_to_nh19_km": 0.03,
+      "chainage_km": 655.5,
       "state": "Bihar",
       "type": "Individual Planted / Roadside Charger"
     },
@@ -2080,7 +2520,8 @@
       "dist_to_nh19_km": 0.05,
       "chainage_km": 655.6,
       "state": "Bihar",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_10521",
@@ -2094,35 +2535,52 @@
       "dist_to_nh19_km": 0.04,
       "chainage_km": 656.4,
       "state": "Bihar",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_7607",
       "cpo_id": "7607",
       "api_source": "statiq",
       "name": "2001655-BP-CHANDAULI",
-      "cpo": "Statiq",
+      "cpo": "BPCL e-Drive",
       "address": "",
       "lat": 25.2472,
       "lng": 83.3551,
       "dist_to_nh19_km": 0.09,
       "chainage_km": 656.5,
       "state": "Bihar",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18179",
       "cpo_id": "18179",
       "api_source": "statiq",
       "name": "ID(yyg9vy)Power point",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Narsinghpur Khurd, Chandauli, Varanasi Division, Uttar Pradesh, India, 232104",
       "lat": 25.257553,
       "lng": 83.29226,
       "dist_to_nh19_km": 0.06,
       "chainage_km": 663.1,
       "state": "Bihar",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b552a6dd3b44cadf1ff",
+      "cpo_id": "67e58b552a6dd3b44cadf1ff",
+      "api_source": "chargezone",
+      "name": "Karma Fuels",
+      "cpo": "ChargeZone",
+      "address": "CHITTON,NH 2,CHANDAULI",
+      "lat": 25.258118,
+      "lng": 83.28286,
+      "dist_to_nh19_km": 0.04,
+      "chainage_km": 664.0,
+      "state": "Bihar",
+      "type": "Fuel Outlet / Mobility Plaza"
     },
     {
       "station_id": "STQ_15892",
@@ -2136,7 +2594,8 @@
       "dist_to_nh19_km": 1.29,
       "chainage_km": 665.8,
       "state": "Bihar",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15904",
@@ -2150,6 +2609,49 @@
       "dist_to_nh19_km": 0.06,
       "chainage_km": 671.2,
       "state": "Bihar",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b592a6dd3b44cae1a2f",
+      "cpo_id": "67e58b592a6dd3b44cae1a2f",
+      "api_source": "chargezone",
+      "name": "Jan Suvidha Ksk",
+      "cpo": "ChargeZone",
+      "address": "VILL-JEEVANPUR,TALUKA-MUGHALSARAI,MUGHALSARAI",
+      "lat": 25.304201,
+      "lng": 83.1821838,
+      "dist_to_nh19_km": 4.02,
+      "chainage_km": 674.4,
+      "state": "Bihar",
+      "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "CZ_67e58b592a6dd3b44cae18ef",
+      "cpo_id": "67e58b592a6dd3b44cae18ef",
+      "api_source": "chargezone",
+      "name": "V M Oil Centre",
+      "cpo": "ChargeZone",
+      "address": "REWSANH-2,CHANDAULI,CHANDAULI",
+      "lat": 25.268635,
+      "lng": 83.179848,
+      "dist_to_nh19_km": 0.08,
+      "chainage_km": 674.5,
+      "state": "Bihar",
+      "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "CZ_67e58b532a6dd3b44cadde55",
+      "cpo_id": "67e58b532a6dd3b44cadde55",
+      "api_source": "chargezone",
+      "name": "Mughalsarai Terminal",
+      "cpo": "ChargeZone",
+      "address": "Indian Oil Corporation Limited , Mughalsarai Terminal , Alinagar , Chandauli, Uttar Pradesh-232101",
+      "lat": 25.2774355,
+      "lng": 83.13970385,
+      "dist_to_nh19_km": 1.58,
+      "chainage_km": 678.1,
+      "state": "Uttar Pradesh",
       "type": "Fuel Outlet / Mobility Plaza"
     },
     {
@@ -2164,7 +2666,8 @@
       "dist_to_nh19_km": 0.04,
       "chainage_km": 678.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_670796ec65efa8b51d1031eb",
@@ -2192,7 +2695,37 @@
       "dist_to_nh19_km": 4.04,
       "chainage_km": 681.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b562a6dd3b44cadfcef",
+      "cpo_id": "67e58b562a6dd3b44cadfcef",
+      "api_source": "chargezone",
+      "name": "SANGEETA FILLING STATION",
+      "cpo": "ChargeZone",
+      "address": "INDIAN OIL DEALER VILLAGE - CHAKIA TEHSIL - MUGHALSA DISTRICT - CHANDAULI",
+      "lat": 25.253047,
+      "lng": 83.105174,
+      "dist_to_nh19_km": 0.04,
+      "chainage_km": 682.3,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza"
+    },
+    {
+      "station_id": "STQ_16419",
+      "cpo_id": "16419",
+      "api_source": "statiq",
+      "name": "SABHARWAL BROS M BRIDGE",
+      "cpo": "BPCL e-Drive",
+      "address": "",
+      "lat": 25.312579,
+      "lng": 83.04859,
+      "dist_to_nh19_km": 6.06,
+      "chainage_km": 688.9,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_TPC_CP_RAMSUCHIT_VISHWAKARMA",
@@ -2235,7 +2768,8 @@
       "dist_to_nh19_km": 3.01,
       "chainage_km": 689.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_10447",
@@ -2249,7 +2783,8 @@
       "dist_to_nh19_km": 0.62,
       "chainage_km": 689.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16071",
@@ -2263,21 +2798,38 @@
       "dist_to_nh19_km": 2.12,
       "chainage_km": 689.9,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15889",
       "cpo_id": "15889",
       "api_source": "statiq",
       "name": "ARAV HIGHWAY ENERGY",
-      "cpo": "BPCL e-Drive",
+      "cpo": "Statiq",
       "address": "",
       "lat": 25.23675,
       "lng": 83.036086,
       "dist_to_nh19_km": 2.24,
       "chainage_km": 690.0,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_15888",
+      "cpo_id": "15888",
+      "api_source": "statiq",
+      "name": "AMIT FILLING STATTION",
+      "cpo": "Statiq",
+      "address": "",
+      "lat": 25.189533,
+      "lng": 83.030601,
+      "dist_to_nh19_km": 7.14,
+      "chainage_km": 691.8,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Hotels_Hotel_Tridev_Grand_Durgakund",
@@ -2295,6 +2847,51 @@
       "connector_count": 1
     },
     {
+      "station_id": "TP_TPC_CP_Hotel_City_Inn",
+      "cpo_id": "TPC_CP_Hotel_City_Inn",
+      "api_source": "tatapower",
+      "name": "Hotel City Inn",
+      "cpo": "Tata Power EZ Charge",
+      "address": "VARANASI, Uttar Pradesh",
+      "lat": 25.327063,
+      "lng": 82.988522,
+      "dist_to_nh19_km": 8.64,
+      "chainage_km": 692.2,
+      "state": "Uttar Pradesh",
+      "type": "Transit Hotel / Stay",
+      "connector_count": 2
+    },
+    {
+      "station_id": "TP_IHCL_Taj_Taj_Ganges_Nadesar_Palace_Grounds_Public",
+      "cpo_id": "IHCL_Taj_Taj_Ganges_Nadesar_Palace_Grounds_Public",
+      "api_source": "tatapower",
+      "name": "Taj Ganges, Nadesar Palace Grounds",
+      "cpo": "Tata Power EZ Charge",
+      "address": "VARANASI, Uttar Pradesh",
+      "lat": 25.335932,
+      "lng": 82.985504,
+      "dist_to_nh19_km": 9.66,
+      "chainage_km": 692.2,
+      "state": "Uttar Pradesh",
+      "type": "Transit Hotel / Stay",
+      "connector_count": 3
+    },
+    {
+      "station_id": "TP_TPC_CP_Vinayak_Platina",
+      "cpo_id": "TPC_CP_Vinayak_Platina",
+      "api_source": "tatapower",
+      "name": "Vinayak Platina",
+      "cpo": "Tata Power EZ Charge",
+      "address": "VARANASI, Uttar Pradesh",
+      "lat": 25.307078,
+      "lng": 82.986318,
+      "dist_to_nh19_km": 6.52,
+      "chainage_km": 693.3,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 4
+    },
+    {
       "station_id": "TP_Hotels_Hotel_NMD_Private",
       "cpo_id": "Hotels_Hotel_NMD_Private",
       "api_source": "tatapower",
@@ -2308,6 +2905,94 @@
       "state": "Uttar Pradesh",
       "type": "Transit Hotel / Stay",
       "connector_count": 1
+    },
+    {
+      "station_id": "STQ_15793",
+      "cpo_id": "15793",
+      "api_source": "statiq",
+      "name": "Verde Office Test Charger",
+      "cpo": "Statiq",
+      "address": "Varanasi, Uttar Pradesh, India",
+      "lat": 25.317645,
+      "lng": 82.973914,
+      "dist_to_nh19_km": 7.79,
+      "chainage_km": 698.0,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "TP_TML_Brijlax_Motors_Lahartara",
+      "cpo_id": "TML_Brijlax_Motors_Lahartara",
+      "api_source": "tatapower",
+      "name": "TML Brijlax Motors Lahartara Charging Station",
+      "cpo": "Tata Power EZ Charge",
+      "address": "VARANASI, Uttar Pradesh",
+      "lat": 25.3175508,
+      "lng": 82.9694423,
+      "dist_to_nh19_km": 7.75,
+      "chainage_km": 698.1,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 1
+    },
+    {
+      "station_id": "CZ_67e58b592a6dd3b44cae18b9",
+      "cpo_id": "67e58b592a6dd3b44cae18b9",
+      "api_source": "chargezone",
+      "name": "Shastri Meena Raj Fuel Point",
+      "cpo": "ChargeZone",
+      "address": "AT-LEHARTARA TALUKA-SADAR,DISTT-VARANASI,VARANASI",
+      "lat": 25.316206,
+      "lng": 82.968301,
+      "dist_to_nh19_km": 7.59,
+      "chainage_km": 698.2,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza"
+    },
+    {
+      "station_id": "STQ_18943",
+      "cpo_id": "18943",
+      "api_source": "statiq",
+      "name": "Neelam Tyre House",
+      "cpo": "Statiq",
+      "address": "Lehertara Industrial Estate, Lahartara Road,",
+      "lat": 25.30397,
+      "lng": 82.96755,
+      "dist_to_nh19_km": 6.24,
+      "chainage_km": 698.2,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_6954bd688cf183eceb1ab499",
+      "cpo_id": "6954bd688cf183eceb1ab499",
+      "api_source": "chargezone",
+      "name": "Kabir Kia",
+      "cpo": "ChargeZone",
+      "address": "Pama Complex, DLW, Lahartara Rd, Shivdaspur",
+      "lat": 25.3113105,
+      "lng": 82.9674563,
+      "dist_to_nh19_km": 7.05,
+      "chainage_km": 698.3,
+      "state": "Uttar Pradesh",
+      "type": "Commercial / CPO Hub"
+    },
+    {
+      "station_id": "STQ_17650",
+      "cpo_id": "17650",
+      "api_source": "statiq",
+      "name": "Kabir Kia",
+      "cpo": "Statiq",
+      "address": "Pama Complex, DLW, Lahartara Rd, Shivdaspur",
+      "lat": 25.311311,
+      "lng": 82.967456,
+      "dist_to_nh19_km": 7.05,
+      "chainage_km": 698.3,
+      "state": "Uttar Pradesh",
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b582a6dd3b44cae0d3f",
@@ -2335,21 +3020,23 @@
       "dist_to_nh19_km": 0.04,
       "chainage_km": 703.7,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_19319",
       "cpo_id": "19319",
       "api_source": "statiq",
       "name": "ID(yjaorf)Shri Bala ji energy solutions",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Bhadawar, Varanasi, Varanasi Division, Uttar Pradesh, India, 221311",
       "lat": 25.26152,
       "lng": 82.90973,
       "dist_to_nh19_km": 0.09,
       "chainage_km": 704.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b562a6dd3b44cadf588",
@@ -2370,14 +3057,15 @@
       "cpo_id": "19269",
       "api_source": "statiq",
       "name": "ID(q64ynk) Bhagyashree Filling station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Harpur, Varanasi, Varanasi Division, Uttar Pradesh, India, 221311",
       "lat": 25.291479,
       "lng": 82.843958,
       "dist_to_nh19_km": 2.45,
       "chainage_km": 710.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b582a6dd3b44cae0fa8",
@@ -2398,14 +3086,15 @@
       "cpo_id": "10449",
       "api_source": "statiq",
       "name": "121566-MISHRA AUTO SALES (HSD)",
-      "cpo": "Statiq",
+      "cpo": "BPCL e-Drive",
       "address": "",
       "lat": 25.275697,
       "lng": 82.809244,
       "dist_to_nh19_km": 0.04,
       "chainage_km": 714.6,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16051",
@@ -2419,7 +3108,37 @@
       "dist_to_nh19_km": 0.01,
       "chainage_km": 716.8,
       "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b542a6dd3b44cade8dd",
+      "cpo_id": "67e58b542a6dd3b44cade8dd",
+      "api_source": "chargezone",
+      "name": "Maa Kalika Service Centre",
+      "cpo": "ChargeZone",
+      "address": "VARANASI BHADOHI ROAD",
+      "lat": 25.353639,
+      "lng": 82.731691,
+      "dist_to_nh19_km": 7.98,
+      "chainage_km": 720.0,
+      "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "STQ_10457",
+      "cpo_id": "10457",
+      "api_source": "statiq",
+      "name": "2016800-LALA AUTO FUELS",
+      "cpo": "BPCL e-Drive",
+      "address": "",
+      "lat": 25.364163,
+      "lng": 82.728192,
+      "dist_to_nh19_km": 9.2,
+      "chainage_km": 720.0,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16052",
@@ -2433,21 +3152,23 @@
       "dist_to_nh19_km": 4.17,
       "chainage_km": 723.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_19433",
       "cpo_id": "19433",
       "api_source": "statiq",
       "name": "ID(ip12ti)Shree shiv savitri filling",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Patkhauli, Bhadohi, Mirzapur Division, Uttar Pradesh, India, 221314",
       "lat": 25.252385,
       "lng": 82.628602,
       "dist_to_nh19_km": 0.03,
       "chainage_km": 733.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15566",
@@ -2461,7 +3182,8 @@
       "dist_to_nh19_km": 0.01,
       "chainage_km": 738.4,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b542a6dd3b44cade288",
@@ -2482,14 +3204,15 @@
       "cpo_id": "19162",
       "api_source": "statiq",
       "name": "ID(mzkztx)Modern filling station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Manga Patti, Bhadohi, Mirzapur Division, Uttar Pradesh, India, 221310",
       "lat": 25.311208,
       "lng": 82.357276,
       "dist_to_nh19_km": 0.06,
       "chainage_km": 762.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e5351a9b0a1be6c38bb84e",
@@ -2517,7 +3240,8 @@
       "dist_to_nh19_km": 0.06,
       "chainage_km": 776.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b562a6dd3b44cadf8ad",
@@ -2545,7 +3269,23 @@
       "dist_to_nh19_km": 3.42,
       "chainage_km": 785.2,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_15459",
+      "cpo_id": "15459",
+      "api_source": "statiq",
+      "name": "RISHIRAM FILLING STATION",
+      "cpo": "BPCL e-Drive",
+      "address": "",
+      "lat": 25.48843,
+      "lng": 82.01085,
+      "dist_to_nh19_km": 7.29,
+      "chainage_km": 801.4,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_6954bd688cf183eceb1ab38b",
@@ -2572,6 +3312,21 @@
       "lng": 81.994064,
       "dist_to_nh19_km": 0.04,
       "chainage_km": 801.6,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b552a6dd3b44cadf1f3",
+      "cpo_id": "67e58b552a6dd3b44cadf1f3",
+      "api_source": "chargezone",
+      "name": "Anjani Fillings Ksk",
+      "cpo": "ChargeZone",
+      "address": "vill - Kakra Uparhar,Tehsil Phulpur,Prayagraj",
+      "lat": 25.378677,
+      "lng": 81.979804,
+      "dist_to_nh19_km": 5.22,
+      "chainage_km": 802.2,
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger"
     },
@@ -2616,7 +3371,8 @@
       "dist_to_nh19_km": 2.0,
       "chainage_km": 812.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_17511",
@@ -2630,7 +3386,8 @@
       "dist_to_nh19_km": 1.23,
       "chainage_km": 814.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_17430",
@@ -2644,7 +3401,8 @@
       "dist_to_nh19_km": 1.68,
       "chainage_km": 814.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_17429",
@@ -2658,7 +3416,8 @@
       "dist_to_nh19_km": 3.08,
       "chainage_km": 814.8,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_10511",
@@ -2672,6 +3431,21 @@
       "dist_to_nh19_km": 4.35,
       "chainage_km": 814.8,
       "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b5a2a6dd3b44cae2474",
+      "cpo_id": "67e58b5a2a6dd3b44cae2474",
+      "api_source": "chargezone",
+      "name": "Gyan Automobiles",
+      "cpo": "ChargeZone",
+      "address": "Village Gohani,Tehsil bara,District Allahabad,Uttar Pradesh-212106",
+      "lat": 25.381947,
+      "lng": 81.84024,
+      "dist_to_nh19_km": 6.01,
+      "chainage_km": 817.2,
+      "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger"
     },
     {
@@ -2679,14 +3453,15 @@
       "cpo_id": "13278",
       "api_source": "statiq",
       "name": "ID(3h9t6w) Highway service station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "National Highway 35, Gangotri Nagar, Prayagraj, Prayagraj, Prayagraj Division, Uttar Pradesh, India, 211008",
       "lat": 25.403999,
       "lng": 81.838786,
       "dist_to_nh19_km": 3.6,
       "chainage_km": 817.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Hotels_Advantage_Inn",
@@ -2715,7 +3490,8 @@
       "dist_to_nh19_km": 1.21,
       "chainage_km": 818.9,
       "state": "Uttar Pradesh",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Hotels_Hotel_Rama_International_Civil_Lines",
@@ -2752,14 +3528,15 @@
       "cpo_id": "18793",
       "api_source": "statiq",
       "name": "India Auto Service",
-      "cpo": "Statiq",
+      "cpo": "BPCL e-Drive",
       "address": "",
       "lat": 25.448692,
       "lng": 81.782396,
       "dist_to_nh19_km": 0.04,
       "chainage_km": 823.8,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b542a6dd3b44cade171",
@@ -2787,7 +3564,52 @@
       "dist_to_nh19_km": 1.83,
       "chainage_km": 825.1,
       "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b542a6dd3b44cade086",
+      "cpo_id": "67e58b542a6dd3b44cade086",
+      "api_source": "chargezone",
+      "name": "Yashi Filling Station",
+      "cpo": "ChargeZone",
+      "address": "VILLAGE-CHARWA TEHSIL-CHAIL DISTRICT-KAUSHAMBI UTTAR PRADESH",
+      "lat": 25.48985,
+      "lng": 81.57502,
+      "dist_to_nh19_km": 3.82,
+      "chainage_km": 844.8,
+      "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "STQ_19214",
+      "cpo_id": "19214",
+      "api_source": "statiq",
+      "name": "ID(sewtwe) Shri Gauri Shankar Filling Station",
+      "cpo": "HPCL e-Charge",
+      "address": "NH 19, Varanasi - Kanpur Road, Bhadshiv, Pratapgarh, Prayagraj Division, Uttar Pradesh, India, 230201",
+      "lat": 25.606107,
+      "lng": 81.587954,
+      "dist_to_nh19_km": 7.22,
+      "chainage_km": 849.9,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "TP_Hotels_Rajput_Hotel_And_Restaurant_Samaspur",
+      "cpo_id": "Hotels_Rajput_Hotel_And_Restaurant_Samaspur",
+      "api_source": "tatapower",
+      "name": "Rajput Hotel And Restaurant Samaspur",
+      "cpo": "Tata Power EZ Charge",
+      "address": "PRATAPGARH, Uttar Pradesh",
+      "lat": 25.5997717,
+      "lng": 81.5667533,
+      "dist_to_nh19_km": 5.33,
+      "chainage_km": 853.0,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "connector_count": 2
     },
     {
       "station_id": "STQ_15250",
@@ -2801,7 +3623,8 @@
       "dist_to_nh19_km": 3.8,
       "chainage_km": 853.9,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Hotels_Ramji_Hotel_Restaurant",
@@ -2823,14 +3646,15 @@
       "cpo_id": "15264",
       "api_source": "statiq",
       "name": "ZENOM FILLING STATION",
-      "cpo": "Statiq",
+      "cpo": "BPCL e-Drive",
       "address": "",
       "lat": 25.597461,
       "lng": 81.440821,
       "dist_to_nh19_km": 0.04,
       "chainage_km": 863.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15265",
@@ -2844,35 +3668,52 @@
       "dist_to_nh19_km": 0.05,
       "chainage_km": 878.1,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b5a2a6dd3b44cae2129",
+      "cpo_id": "67e58b5a2a6dd3b44cae2129",
+      "api_source": "chargezone",
+      "name": "Balaji Petro Service",
+      "cpo": "ChargeZone",
+      "address": "SAINI CROSIING,SAINI,KAUSHAMBI",
+      "lat": 25.678067,
+      "lng": 81.304225,
+      "dist_to_nh19_km": 0.02,
+      "chainage_km": 879.8,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger"
     },
     {
       "station_id": "STQ_19545",
       "cpo_id": "19545",
       "api_source": "statiq",
       "name": "ID(8n9p2u)MAA SHEETALA PETROLEUM",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Amaon, Fatehpur, Prayagraj Division, Uttar Pradesh, India, 212655",
       "lat": 25.728376,
       "lng": 81.207911,
       "dist_to_nh19_km": 0.07,
       "chainage_km": 891.1,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_19675",
       "cpo_id": "19675",
       "api_source": "statiq",
       "name": "ID(beo88p)MAA SHARDA PETROLEUM",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "National Highway 19, Gopalpur, Fatehpur, Prayagraj Division, Uttar Pradesh, India, 212655",
       "lat": 25.784647,
       "lng": 81.094535,
       "dist_to_nh19_km": 0.05,
       "chainage_km": 904.3,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15263",
@@ -2886,7 +3727,52 @@
       "dist_to_nh19_km": 0.05,
       "chainage_km": 911.3,
       "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b552a6dd3b44cadeb90",
+      "cpo_id": "67e58b552a6dd3b44cadeb90",
+      "api_source": "chargezone",
+      "name": "SUBEDAR SHIV SINGH FILLING STATION",
+      "cpo": "ChargeZone",
+      "address": "GATA NO 91 VILL BAUNDAR ASOTHARTEHSIL FATEHP SADAR FATEHPUR",
+      "lat": 25.780461,
+      "lng": 80.917075,
+      "dist_to_nh19_km": 9.9,
+      "chainage_km": 922.2,
+      "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "STQ_19634",
+      "cpo_id": "19634",
+      "api_source": "statiq",
+      "name": "ID(9p6nek)Saubhagya filling station",
+      "cpo": "HPCL e-Charge",
+      "address": "Sirapur Bera, Fatehpur, Prayagraj Division, Uttar Pradesh, India, 212601",
+      "lat": 25.969082,
+      "lng": 80.881158,
+      "dist_to_nh19_km": 5.88,
+      "chainage_km": 937.3,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_16129",
+      "cpo_id": "16129",
+      "api_source": "statiq",
+      "name": "RAJENDRA FILLING STATION",
+      "cpo": "BPCL e-Drive",
+      "address": "",
+      "lat": 25.984105,
+      "lng": 80.906834,
+      "dist_to_nh19_km": 8.93,
+      "chainage_km": 937.3,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Hotels_The_Raj_Rani_Restaurant",
@@ -2908,14 +3794,15 @@
       "cpo_id": "19624",
       "api_source": "statiq",
       "name": "ID(c2vt53)AMAR PETROLEUM",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Narayanpur, Fatehpur, Prayagraj Division, Uttar Pradesh, India, 212601",
       "lat": 25.96853,
       "lng": 80.770977,
       "dist_to_nh19_km": 0.47,
       "chainage_km": 944.0,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_7305",
@@ -2929,35 +3816,97 @@
       "dist_to_nh19_km": 0.08,
       "chainage_km": 949.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_7617",
       "cpo_id": "7617",
       "api_source": "statiq",
       "name": "2007885-VANDANA FILLING STATION",
-      "cpo": "Statiq",
+      "cpo": "BPCL e-Drive",
       "address": "",
       "lat": 26.073624,
       "lng": 80.642982,
       "dist_to_nh19_km": 0.05,
       "chainage_km": 961.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_16054",
+      "cpo_id": "16054",
+      "api_source": "statiq",
+      "name": "SAVITRI FILLING STATION",
+      "cpo": "BPCL e-Drive",
+      "address": "",
+      "lat": 26.014892,
+      "lng": 80.583551,
+      "dist_to_nh19_km": 8.66,
+      "chainage_km": 962.0,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_19538",
       "cpo_id": "19538",
       "api_source": "statiq",
       "name": "ID(9xhs2y)Tirupati HP",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Godhrauli, Fatehpur, Prayagraj Division, Uttar Pradesh, India, 212665",
       "lat": 26.136773,
       "lng": 80.57718,
       "dist_to_nh19_km": 0.06,
       "chainage_km": 971.4,
       "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_19194",
+      "cpo_id": "19194",
+      "api_source": "statiq",
+      "name": "ID(yvexq6)United Filling Station",
+      "cpo": "HPCL e-Charge",
+      "address": "Charlestown Institutional Area, Ata, Unnao, Lucknow Division, Uttar Pradesh, India, 209862",
+      "lat": 26.476439,
+      "lng": 80.450441,
+      "dist_to_nh19_km": 9.63,
+      "chainage_km": 1007.6,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_680c765e66609739d69c4f24",
+      "cpo_id": "680c765e66609739d69c4f24",
+      "api_source": "chargezone",
+      "name": "UP | Kanpur | Prime Star – Kanpur 1S",
+      "cpo": "ChargeZone",
+      "address": "PR Wheels LLP, Chandak Imperial Square, 16/105, MG Road, Civil Lines, Kanpur Nagar – 208001",
+      "lat": 26.47206758,
+      "lng": 80.35501555,
+      "dist_to_nh19_km": 6.59,
+      "chainage_km": 1014.2,
+      "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "STQ_11104",
+      "cpo_id": "11104",
+      "api_source": "statiq",
+      "name": "UP | Kanpur | Prime Star – Kanpur 1S",
+      "cpo": "Statiq",
+      "address": "PR Wheels LLP, Chandak Imperial Square,",
+      "lat": 26.472068,
+      "lng": 80.355016,
+      "dist_to_nh19_km": 6.59,
+      "chainage_km": 1014.2,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_17523",
@@ -2971,7 +3920,8 @@
       "dist_to_nh19_km": 2.88,
       "chainage_km": 1014.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_17519",
@@ -2985,7 +3935,8 @@
       "dist_to_nh19_km": 2.12,
       "chainage_km": 1015.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b592a6dd3b44cae19a8",
@@ -2998,6 +3949,20 @@
       "lng": 80.296083,
       "dist_to_nh19_km": 1.96,
       "chainage_km": 1017.3,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "CZ_67e58b532a6dd3b44cadde9a",
+      "cpo_id": "67e58b532a6dd3b44cadde9a",
+      "api_source": "chargezone",
+      "name": "RAM YASHODA FILLING STATION",
+      "cpo": "ChargeZone",
+      "address": "RAMAIPUR,RAMAIPUR TOWARDS SADH,KANPUR NAGAR",
+      "lat": 26.33331,
+      "lng": 80.30277,
+      "dist_to_nh19_km": 7.58,
+      "chainage_km": 1018.1,
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger"
     },
@@ -3016,6 +3981,79 @@
       "type": "Individual Planted / Roadside Charger"
     },
     {
+      "station_id": "CZ_6a0f3c1e6a28f172a0a7f6a0",
+      "cpo_id": "6a0f3c1e6a28f172a0a7f6a0",
+      "api_source": "chargezone",
+      "name": "UP |  Kanpur | BMW -  Speed Motorwagen",
+      "cpo": "ChargeZone",
+      "address": "64, Industrial Estate, Kalpi Road, Kanpur, Uttar Pradesh - 208012",
+      "lat": 26.481415,
+      "lng": 80.346014,
+      "dist_to_nh19_km": 7.11,
+      "chainage_km": 1022.2,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "TP_TPC_CP_Purnima_Enterprises",
+      "cpo_id": "TPC_CP_Purnima_Enterprises",
+      "api_source": "tatapower",
+      "name": "Purnima Enterprises Charging Station",
+      "cpo": "Tata Power EZ Charge",
+      "address": "KANPUR NAGAR, Uttar Pradesh",
+      "lat": 26.472151,
+      "lng": 80.322195,
+      "dist_to_nh19_km": 5.07,
+      "chainage_km": 1023.9,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 3
+    },
+    {
+      "station_id": "TP_TPC_CP_Emerald_Garden_Resident_Welfare_Society",
+      "cpo_id": "TPC_CP_Emerald_Garden_Resident_Welfare_Society",
+      "api_source": "tatapower",
+      "name": "Emerald Garden Resident Welfare Society",
+      "cpo": "Tata Power EZ Charge",
+      "address": "KANPUR NAGAR, Uttar Pradesh",
+      "lat": 26.4889892,
+      "lng": 80.3184975,
+      "dist_to_nh19_km": 6.56,
+      "chainage_km": 1024.4,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 4
+    },
+    {
+      "station_id": "TP_Residential_Emerald_Garden",
+      "cpo_id": "Residential_Emerald_Garden",
+      "api_source": "tatapower",
+      "name": "Emerald Garden (Private Charger)",
+      "cpo": "Tata Power EZ Charge",
+      "address": "KANPUR NAGAR, Uttar Pradesh",
+      "lat": 26.488585,
+      "lng": 80.320391,
+      "dist_to_nh19_km": 6.59,
+      "chainage_km": 1024.4,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 2
+    },
+    {
+      "station_id": "CZ_67e58b592a6dd3b44cae13d5",
+      "cpo_id": "67e58b592a6dd3b44cae13d5",
+      "api_source": "chargezone",
+      "name": "N K FUEL CENTRE",
+      "cpo": "ChargeZone",
+      "address": "ARAZI NO.61 MI VILL. JYORA Tehsil Kanpur Sadar",
+      "lat": 26.50175,
+      "lng": 80.31301,
+      "dist_to_nh19_km": 7.68,
+      "chainage_km": 1024.7,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza"
+    },
+    {
       "station_id": "STQ_15217",
       "cpo_id": "15217",
       "api_source": "statiq",
@@ -3027,7 +4065,8 @@
       "dist_to_nh19_km": 0.01,
       "chainage_km": 1024.8,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b562a6dd3b44cadfbdd",
@@ -3055,7 +4094,8 @@
       "dist_to_nh19_km": 3.64,
       "chainage_km": 1027.9,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_17400",
@@ -3069,7 +4109,8 @@
       "dist_to_nh19_km": 4.55,
       "chainage_km": 1027.9,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b542a6dd3b44cade458",
@@ -3125,7 +4166,8 @@
       "dist_to_nh19_km": 0.57,
       "chainage_km": 1031.8,
       "state": "Uttar Pradesh",
-      "type": "Commercial / CPO Hub"
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_2241",
@@ -3139,7 +4181,8 @@
       "dist_to_nh19_km": 0.04,
       "chainage_km": 1033.4,
       "state": "Uttar Pradesh",
-      "type": "Highway Dhaba / Food Hub"
+      "type": "Highway Dhaba / Food Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_TPC_CP_DC_SONS_FOOD_COURT",
@@ -3157,6 +4200,20 @@
       "connector_count": 4
     },
     {
+      "station_id": "CZ_67e58b582a6dd3b44cae0b55",
+      "cpo_id": "67e58b582a6dd3b44cae0b55",
+      "api_source": "chargezone",
+      "name": "JHAMMANLAL NIRANKARI PETROLEUM",
+      "cpo": "ChargeZone",
+      "address": "GATA NO 732 VILL RAIKEPUR, NEW SHIVLI ROAD, KALYANPUR, KANPUR, UP",
+      "lat": 26.5121611,
+      "lng": 80.1763794,
+      "dist_to_nh19_km": 6.79,
+      "chainage_km": 1034.0,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza"
+    },
+    {
       "station_id": "STQ_14969",
       "cpo_id": "14969",
       "api_source": "statiq",
@@ -3168,7 +4225,8 @@
       "dist_to_nh19_km": 0.04,
       "chainage_km": 1039.4,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_680c77b366609739d69ce87c",
@@ -3196,21 +4254,23 @@
       "dist_to_nh19_km": 0.08,
       "chainage_km": 1040.9,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15230",
       "cpo_id": "15230",
       "api_source": "statiq",
       "name": "DARSHAN AUTO FILL",
-      "cpo": "Statiq",
+      "cpo": "BPCL e-Drive",
       "address": "",
       "lat": 26.390237,
       "lng": 80.029571,
       "dist_to_nh19_km": 0.07,
       "chainage_km": 1053.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16687",
@@ -3223,6 +4283,21 @@
       "lng": 80.022805,
       "dist_to_nh19_km": 0.05,
       "chainage_km": 1054.3,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b592a6dd3b44cae1b19",
+      "cpo_id": "67e58b592a6dd3b44cae1b19",
+      "api_source": "chargezone",
+      "name": "Shivanshi Filling Station Ksk",
+      "cpo": "ChargeZone",
+      "address": "ARAZI NO.207, MOUZA ARRA, KANPUR NAGAR, Kanpu",
+      "lat": 26.302548,
+      "lng": 80.041133,
+      "dist_to_nh19_km": 9.33,
+      "chainage_km": 1055.3,
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger"
     },
@@ -3270,6 +4345,20 @@
       "type": "Individual Planted / Roadside Charger"
     },
     {
+      "station_id": "CZ_67e58b592a6dd3b44cae179a",
+      "cpo_id": "67e58b592a6dd3b44cae179a",
+      "api_source": "chargezone",
+      "name": "Bhole Baba KSK",
+      "cpo": "ChargeZone",
+      "address": "Village Murra, Derapur Kanpur Dehat",
+      "lat": 26.4192453,
+      "lng": 79.7904085,
+      "dist_to_nh19_km": 7.14,
+      "chainage_km": 1078.8,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger"
+    },
+    {
       "station_id": "CZ_67e58b592a6dd3b44cae1ae0",
       "cpo_id": "67e58b592a6dd3b44cae1ae0",
       "api_source": "chargezone",
@@ -3284,6 +4373,20 @@
       "type": "Individual Planted / Roadside Charger"
     },
     {
+      "station_id": "CZ_67e58b562a6dd3b44cadf77c",
+      "cpo_id": "67e58b562a6dd3b44cadf77c",
+      "api_source": "chargezone",
+      "name": "Radhey Radhey Kisan Seva Kendra",
+      "cpo": "ChargeZone",
+      "address": "Village- Salempur Derapur,Block Derapur,Tehsil Derapur,Kanpur Dehat,Uttar Pradesh-209301",
+      "lat": 26.4102508,
+      "lng": 79.7742823,
+      "dist_to_nh19_km": 6.21,
+      "chainage_km": 1079.7,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger"
+    },
+    {
       "station_id": "CZ_67e58b552a6dd3b44cadea88",
       "cpo_id": "67e58b552a6dd3b44cadea88",
       "api_source": "chargezone",
@@ -3294,6 +4397,20 @@
       "lng": 79.6998695,
       "dist_to_nh19_km": 0.74,
       "chainage_km": 1087.5,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "CZ_67e58b562a6dd3b44cadf5ca",
+      "cpo_id": "67e58b562a6dd3b44cadf5ca",
+      "api_source": "chargezone",
+      "name": "Vaishali Kisan Seva Kendra",
+      "cpo": "ChargeZone",
+      "address": "GATA NO 87 ON RASOOLABAD SIKANDRA R VILLAGE J",
+      "lat": 26.411699,
+      "lng": 79.670181,
+      "dist_to_nh19_km": 5.01,
+      "chainage_km": 1092.6,
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger"
     },
@@ -3323,7 +4440,8 @@
       "dist_to_nh19_km": 0.05,
       "chainage_km": 1102.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_7639",
@@ -3337,7 +4455,8 @@
       "dist_to_nh19_km": 0.07,
       "chainage_km": 1104.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_7631",
@@ -3351,7 +4470,8 @@
       "dist_to_nh19_km": 0.05,
       "chainage_km": 1108.6,
       "state": "Uttar Pradesh",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b532a6dd3b44caddba2",
@@ -3372,28 +4492,30 @@
       "cpo_id": "19086",
       "api_source": "statiq",
       "name": "ID(5v8pjf)Lord krishna hp",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Kanpur Agra Highway, Sherpur Rasoolpur, Etawah, Kanpur Division, Uttar Pradesh, India, 206124",
       "lat": 26.645322,
       "lng": 79.198512,
       "dist_to_nh19_km": 0.03,
       "chainage_km": 1149.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18791",
       "cpo_id": "18791",
       "api_source": "statiq",
       "name": "2008354 - VARUNA SERVICE STATION",
-      "cpo": "Statiq",
+      "cpo": "BPCL e-Drive",
       "address": "",
       "lat": 26.645945,
       "lng": 79.199089,
       "dist_to_nh19_km": 0.06,
       "chainage_km": 1149.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b592a6dd3b44cae1a68",
@@ -3421,21 +4543,23 @@
       "dist_to_nh19_km": 0.02,
       "chainage_km": 1157.7,
       "state": "Uttar Pradesh",
-      "type": "Highway Dhaba / Food Hub"
+      "type": "Highway Dhaba / Food Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16411",
       "cpo_id": "16411",
       "api_source": "statiq",
       "name": "REYAAN FUELS",
-      "cpo": "BPCL e-Drive",
+      "cpo": "Statiq",
       "address": "",
       "lat": 26.737299,
       "lng": 79.103493,
       "dist_to_nh19_km": 0.15,
       "chainage_km": 1163.3,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_TML_Maa_Satyavati_Motors_Pilkhar",
@@ -3478,21 +4602,38 @@
       "dist_to_nh19_km": 0.41,
       "chainage_km": 1170.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_14967",
+      "cpo_id": "14967",
+      "api_source": "statiq",
+      "name": "M/s. BASREHAR FILLING STATION",
+      "cpo": "Statiq",
+      "address": "",
+      "lat": 26.832716,
+      "lng": 79.077274,
+      "dist_to_nh19_km": 6.28,
+      "chainage_km": 1172.9,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_12872",
       "cpo_id": "12872",
       "api_source": "statiq",
       "name": "ID(gh7kh3)Prem Hp charging centre",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "HP petrol pump, Etawah - Bhind Bypass Road, Saraiya village, Etawah, Etawah, Kanpur Division, Uttar Pradesh, India, 206001",
       "lat": 26.791894,
       "lng": 78.9914,
       "dist_to_nh19_km": 1.86,
       "chainage_km": 1176.7,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16410",
@@ -3506,7 +4647,8 @@
       "dist_to_nh19_km": 1.45,
       "chainage_km": 1177.6,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b532a6dd3b44caddf90",
@@ -3542,14 +4684,15 @@
       "cpo_id": "12859",
       "api_source": "statiq",
       "name": "ID(gixmss) Shiva HP charging station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Kanpur Division, Uttar Pradesh, India, 206245",
       "lat": 26.865279,
       "lng": 78.920708,
       "dist_to_nh19_km": 0.06,
       "chainage_km": 1187.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b592a6dd3b44cae1325",
@@ -3591,7 +4734,8 @@
       "dist_to_nh19_km": 0.06,
       "chainage_km": 1201.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_7331",
@@ -3604,6 +4748,80 @@
       "lng": 78.752579,
       "dist_to_nh19_km": 4.3,
       "chainage_km": 1208.8,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b552a6dd3b44cadf111",
+      "cpo_id": "67e58b552a6dd3b44cadf111",
+      "api_source": "chargezone",
+      "name": "Shyam Kisan Sewa Kendra",
+      "cpo": "ChargeZone",
+      "address": "Village Chamroli Tehsil Shikohabad District Firozabad",
+      "lat": 27.083527,
+      "lng": 78.513455,
+      "dist_to_nh19_km": 6.38,
+      "chainage_km": 1237.1,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "STQ_16344",
+      "cpo_id": "16344",
+      "api_source": "statiq",
+      "name": "VIJAY FILLING STATION",
+      "cpo": "BPCL e-Drive",
+      "address": "",
+      "lat": 27.124305,
+      "lng": 78.469666,
+      "dist_to_nh19_km": 9.62,
+      "chainage_km": 1240.8,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_19297",
+      "cpo_id": "19297",
+      "api_source": "statiq",
+      "name": "ID(133grx)HP AUTO CARE CENTRE, FIROZABAD",
+      "cpo": "HPCL e-Charge",
+      "address": "Dabrai, Donkeli, Firozabad, Agra Division, Uttar Pradesh, India, 283205",
+      "lat": 27.126688,
+      "lng": 78.454184,
+      "dist_to_nh19_km": 9.71,
+      "chainage_km": 1241.0,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_16343",
+      "cpo_id": "16343",
+      "api_source": "statiq",
+      "name": "SHREE GANGA FILLING STATION",
+      "cpo": "BPCL e-Drive",
+      "address": "",
+      "lat": 26.98233,
+      "lng": 78.348023,
+      "dist_to_nh19_km": 5.94,
+      "chainage_km": 1250.1,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b552a6dd3b44cadf1ba",
+      "cpo_id": "67e58b552a6dd3b44cadf1ba",
+      "api_source": "chargezone",
+      "name": "M/S Bhagwan Filling Station",
+      "cpo": "ChargeZone",
+      "address": "NH-2 Agra Firozabad Road Etmadpur Agra",
+      "lat": 27.231339,
+      "lng": 78.167616,
+      "dist_to_nh19_km": 9.75,
+      "chainage_km": 1278.8,
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger"
     },
@@ -3619,7 +4837,23 @@
       "dist_to_nh19_km": 0.53,
       "chainage_km": 1283.8,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_11857",
+      "cpo_id": "11857",
+      "api_source": "statiq",
+      "name": "GLIDA Kuakhera, Agra eBus Charging Station",
+      "cpo": "GLIDA",
+      "address": "Village - Kuakhera, Kalal Kheriya,",
+      "lat": 27.149828,
+      "lng": 78.086901,
+      "dist_to_nh19_km": 0.7,
+      "chainage_km": 1283.8,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_6891",
@@ -3633,7 +4867,8 @@
       "dist_to_nh19_km": 0.1,
       "chainage_km": 1285.2,
       "state": "Uttar Pradesh",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Oberoi_Hotels_Trident_Agra",
@@ -3691,7 +4926,8 @@
       "dist_to_nh19_km": 1.01,
       "chainage_km": 1287.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b532a6dd3b44caddf7e",
@@ -3719,7 +4955,8 @@
       "dist_to_nh19_km": 0.27,
       "chainage_km": 1288.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Oberoi_Hotels_The_Oberoi_Amarvilas",
@@ -3752,6 +4989,64 @@
       "connector_count": 2
     },
     {
+      "station_id": "STQ_14982",
+      "cpo_id": "14982",
+      "api_source": "statiq",
+      "name": "TAJ  MAHAL METRO GATE PURANI MANDI",
+      "cpo": "Statiq",
+      "address": "Khairati Tola Masjid, Nai basti, Khairati Tol",
+      "lat": 27.1668,
+      "lng": 78.0357,
+      "dist_to_nh19_km": 0.52,
+      "chainage_km": 1288.9,
+      "state": "Uttar Pradesh",
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b592a6dd3b44cae1a59",
+      "cpo_id": "67e58b592a6dd3b44cae1a59",
+      "api_source": "chargezone",
+      "name": "MRK Fuels Centre Ksk",
+      "cpo": "ChargeZone",
+      "address": "SIROLI ON PATHOLI ROHTA RING ROAD TEHSIL AGRA",
+      "lat": 27.114486,
+      "lng": 77.949817,
+      "dist_to_nh19_km": 8.06,
+      "chainage_km": 1291.8,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza"
+    },
+    {
+      "station_id": "CZ_67e58b5a2a6dd3b44cae1d90",
+      "cpo_id": "67e58b5a2a6dd3b44cae1d90",
+      "api_source": "chargezone",
+      "name": "Maa Rehna Devi Filling Station",
+      "cpo": "ChargeZone",
+      "address": "Maa Rehna Devi Filling Station Khasra No 24432445 Village Jajaut Kheragarhon NH 3 District Agra (up)-2",
+      "lat": 27.130992,
+      "lng": 77.9314,
+      "dist_to_nh19_km": 8.54,
+      "chainage_km": 1291.8,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "STQ_7319",
+      "cpo_id": "7319",
+      "api_source": "statiq",
+      "name": "2008228-HUKAMCHAND FAKIRCHAND(KAKUA)",
+      "cpo": "BPCL e-Drive",
+      "address": "",
+      "lat": 27.082282,
+      "lng": 77.989216,
+      "dist_to_nh19_km": 9.28,
+      "chainage_km": 1291.8,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
       "station_id": "STQ_6564",
       "cpo_id": "6564",
       "api_source": "statiq",
@@ -3763,7 +5058,8 @@
       "dist_to_nh19_km": 0.02,
       "chainage_km": 1292.2,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_6565",
@@ -3777,7 +5073,8 @@
       "dist_to_nh19_km": 0.01,
       "chainage_km": 1292.7,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_TML_Ashok_Auto_Sales_Civil_Lines",
@@ -3834,7 +5131,51 @@
       "dist_to_nh19_km": 3.77,
       "chainage_km": 1298.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_7333",
+      "cpo_id": "7333",
+      "api_source": "statiq",
+      "name": "2008387-KUSUM AUTOS",
+      "cpo": "Statiq",
+      "address": "",
+      "lat": 27.248911,
+      "lng": 78.046269,
+      "dist_to_nh19_km": 5.92,
+      "chainage_km": 1298.2,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b572a6dd3b44cae00c1",
+      "cpo_id": "67e58b572a6dd3b44cae00c1",
+      "api_source": "chargezone",
+      "name": "Radha Krishna Fuels",
+      "cpo": "ChargeZone",
+      "address": "Ujrai Khandauli Nh-93 B Agra- Aligarh Road-282006",
+      "lat": 27.2906987,
+      "lng": 78.0329301,
+      "dist_to_nh19_km": 9.28,
+      "chainage_km": 1298.5,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza"
+    },
+    {
+      "station_id": "CZ_67e58b522a6dd3b44cadd53a",
+      "cpo_id": "67e58b522a6dd3b44cadd53a",
+      "api_source": "chargezone",
+      "name": "Radha Krishna Fuels U.P",
+      "cpo": "ChargeZone",
+      "address": "Dealer IOCL Village-Ujrai Khandauli NH-93 B Agra-Aligarh Road",
+      "lat": 27.290694,
+      "lng": 78.035505,
+      "dist_to_nh19_km": 9.36,
+      "chainage_km": 1298.5,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza"
     },
     {
       "station_id": "STQ_6573",
@@ -3848,7 +5189,8 @@
       "dist_to_nh19_km": 0.44,
       "chainage_km": 1298.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_64a3c87b9d93e0aef498ccd4",
@@ -3905,7 +5247,8 @@
       "dist_to_nh19_km": 0.02,
       "chainage_km": 1301.9,
       "state": "Uttar Pradesh",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_17408",
@@ -3919,7 +5262,8 @@
       "dist_to_nh19_km": 2.14,
       "chainage_km": 1302.8,
       "state": "Uttar Pradesh",
-      "type": "Commercial / CPO Hub"
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b532a6dd3b44caddf5d",
@@ -3961,7 +5305,8 @@
       "dist_to_nh19_km": 0.02,
       "chainage_km": 1306.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_6954bd688cf183eceb1ab379",
@@ -3989,7 +5334,23 @@
       "dist_to_nh19_km": 0.07,
       "chainage_km": 1306.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_7318",
+      "cpo_id": "7318",
+      "api_source": "statiq",
+      "name": "2008220-ANIL HIGHWAY FILLING STATION",
+      "cpo": "Statiq",
+      "address": "",
+      "lat": 27.156108,
+      "lng": 77.905532,
+      "dist_to_nh19_km": 7.31,
+      "chainage_km": 1307.1,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67b3239d5c5e334ec535b744",
@@ -4016,6 +5377,21 @@
       "lng": 77.916974,
       "dist_to_nh19_km": 0.03,
       "chainage_km": 1307.2,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b592a6dd3b44cae1bf7",
+      "cpo_id": "67e58b592a6dd3b44cae1bf7",
+      "api_source": "chargezone",
+      "name": "Mahadev Filling station agra",
+      "cpo": "ChargeZone",
+      "address": "Khasra No 169 Village Sahara on N Teh & Dist.",
+      "lat": 27.155075,
+      "lng": 77.896217,
+      "dist_to_nh19_km": 7.62,
+      "chainage_km": 1307.7,
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger"
     },
@@ -4052,28 +5428,30 @@
       "cpo_id": "19001",
       "api_source": "statiq",
       "name": "ID(2k4pgm) Shugun hp filling station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Rajdarbar Greens (Astha City), Artauni, Runkata, Agra, Agra Division, Uttar Pradesh, India, 282007",
       "lat": 27.232123,
       "lng": 77.886486,
       "dist_to_nh19_km": 0.06,
       "chainage_km": 1310.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_13341",
       "cpo_id": "13341",
       "api_source": "statiq",
       "name": "ID(64g5ha) HARIT FILLING CENTER",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "National Highway 19, Arsena, Agra, Agra Division, Uttar Pradesh, India, 283101",
       "lat": 27.241104,
       "lng": 77.8321,
       "dist_to_nh19_km": 0.02,
       "chainage_km": 1316.0,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_7324",
@@ -4087,7 +5465,8 @@
       "dist_to_nh19_km": 0.03,
       "chainage_km": 1317.6,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18059",
@@ -4101,21 +5480,23 @@
       "dist_to_nh19_km": 0.05,
       "chainage_km": 1323.0,
       "state": "Uttar Pradesh",
-      "type": "Highway Dhaba / Food Hub"
+      "type": "Highway Dhaba / Food Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_12844",
       "cpo_id": "12844",
       "api_source": "statiq",
       "name": "ID(kpomv4)M/s Digamber hp fuel station barari",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Agra Division, Uttar Pradesh, India, 281005",
       "lat": 27.368742,
       "lng": 77.705857,
       "dist_to_nh19_km": 0.03,
       "chainage_km": 1335.6,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_7321",
@@ -4129,7 +5510,8 @@
       "dist_to_nh19_km": 0.06,
       "chainage_km": 1337.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_10442",
@@ -4143,21 +5525,37 @@
       "dist_to_nh19_km": 0.07,
       "chainage_km": 1340.2,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b5b2a6dd3b44cae27bc",
+      "cpo_id": "67e58b5b2a6dd3b44cae27bc",
+      "api_source": "chargezone",
+      "name": "Shree Radhika Ji Filling Station",
+      "cpo": "ChargeZone",
+      "address": "Sonkh road, Usfaar village, Distt. Mathura, Uttar Pradesh-281004",
+      "lat": 27.443491,
+      "lng": 77.601529,
+      "dist_to_nh19_km": 6.44,
+      "chainage_km": 1349.0,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger"
     },
     {
       "station_id": "STQ_10439",
       "cpo_id": "10439",
       "api_source": "statiq",
       "name": "2008255-CHATURVEDI AUTOMOBILES",
-      "cpo": "Statiq",
+      "cpo": "BPCL e-Drive",
       "address": "",
       "lat": 27.468205,
       "lng": 77.660347,
       "dist_to_nh19_km": 0.03,
       "chainage_km": 1349.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_9894",
@@ -4171,7 +5569,98 @@
       "dist_to_nh19_km": 1.39,
       "chainage_km": 1353.4,
       "state": "Uttar Pradesh",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_15479",
+      "cpo_id": "15479",
+      "api_source": "statiq",
+      "name": "Ecoplug Dev Dhaba",
+      "cpo": "Statiq",
+      "address": "Laxmi Nagar Mathura, Village-Taiyapur, Teh",
+      "lat": 27.517309,
+      "lng": 77.716556,
+      "dist_to_nh19_km": 5.76,
+      "chainage_km": 1355.8,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_7328",
+      "cpo_id": "7328",
+      "api_source": "statiq",
+      "name": "2008351-BHAGWATI FUELS",
+      "cpo": "BPCL e-Drive",
+      "address": "",
+      "lat": 27.519588,
+      "lng": 77.725765,
+      "dist_to_nh19_km": 6.61,
+      "chainage_km": 1356.1,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_10453",
+      "cpo_id": "10453",
+      "api_source": "statiq",
+      "name": "Ecoplug Saraswat Shudhh Shakahari Family Bhojnalaya",
+      "cpo": "Statiq",
+      "address": "Mathura-Aligarh Road, Village- Shahpur Gos",
+      "lat": 27.524533,
+      "lng": 77.734569,
+      "dist_to_nh19_km": 7.41,
+      "chainage_km": 1356.1,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_10907",
+      "cpo_id": "10907",
+      "api_source": "statiq",
+      "name": "Ecoplug Laddu Gopal Dhaba",
+      "cpo": "Statiq",
+      "address": "Raya-Virndavan Road, Village-Panigaon Bang",
+      "lat": 27.56032,
+      "lng": 77.72764,
+      "dist_to_nh19_km": 7.55,
+      "chainage_km": 1356.1,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_11015",
+      "cpo_id": "11015",
+      "api_source": "statiq",
+      "name": "Statiq Raman Sweets & Restaurant Station",
+      "cpo": "Statiq",
+      "address": "",
+      "lat": 27.544329,
+      "lng": 77.751293,
+      "dist_to_nh19_km": 9.21,
+      "chainage_km": 1356.1,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "TP_Commercial_Yamuna_Expressway_LHS_107_KM",
+      "cpo_id": "Commercial_Yamuna_Expressway_LHS_107_KM",
+      "api_source": "tatapower",
+      "name": "Tata Power x Tata.ev Yamuna Expressway LHS 107 KM Charging Station",
+      "cpo": "Tata Power EZ Charge",
+      "address": "MATHURA, Uttar Pradesh",
+      "lat": 27.549502,
+      "lng": 77.755591,
+      "dist_to_nh19_km": 9.74,
+      "chainage_km": 1356.1,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "connector_count": 9
     },
     {
       "station_id": "STQ_7320",
@@ -4185,7 +5674,8 @@
       "dist_to_nh19_km": 0.0,
       "chainage_km": 1356.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Hotels_MD_Farms_And_Resorts",
@@ -4243,21 +5733,37 @@
       "dist_to_nh19_km": 0.12,
       "chainage_km": 1365.3,
       "state": "Uttar Pradesh",
-      "type": "Highway Dhaba / Food Hub"
+      "type": "Highway Dhaba / Food Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_13392",
       "cpo_id": "13392",
       "api_source": "statiq",
       "name": "ID(kqsiex)Maa Gayatri Devi Fuel Centre ⛽️",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Bharthia, Mathura, Agra Division, Uttar Pradesh, India, 281406",
       "lat": 27.590927,
       "lng": 77.600433,
       "dist_to_nh19_km": 0.05,
       "chainage_km": 1365.4,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b562a6dd3b44cadf9b9",
+      "cpo_id": "67e58b562a6dd3b44cadf9b9",
+      "api_source": "chargezone",
+      "name": "Pandit Deendayal ksk",
+      "cpo": "ChargeZone",
+      "address": "BARHAN KALAN TEHSIL - GOVERDHAN Dist Mathura",
+      "lat": 27.6024,
+      "lng": 77.4699,
+      "dist_to_nh19_km": 9.4,
+      "chainage_km": 1375.7,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger"
     },
     {
       "station_id": "TP_Hotels_Gulshan_Dhaba_Kosi_Kalan",
@@ -4279,14 +5785,15 @@
       "cpo_id": "10440",
       "api_source": "statiq",
       "name": "2022791-SATGURU FILLING STATION",
-      "cpo": "Statiq",
+      "cpo": "BPCL e-Drive",
       "address": "",
       "lat": 27.700066,
       "lng": 77.513951,
       "dist_to_nh19_km": 0.03,
       "chainage_km": 1380.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_6572",
@@ -4299,6 +5806,50 @@
       "lng": 77.498459,
       "dist_to_nh19_km": 0.02,
       "chainage_km": 1384.3,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b562a6dd3b44cadf7f2",
+      "cpo_id": "67e58b562a6dd3b44cadf7f2",
+      "api_source": "chargezone",
+      "name": "Maa Narmada Ganga Filling Station",
+      "cpo": "ChargeZone",
+      "address": "KOSI NANDGAON ROAD MDR-44 VILLAGE BARHANA",
+      "lat": 27.7649,
+      "lng": 77.4389,
+      "dist_to_nh19_km": 2.33,
+      "chainage_km": 1391.7,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "STQ_11284",
+      "cpo_id": "11284",
+      "api_source": "statiq",
+      "name": "Ecoplug Shree Govind Garden Restaurant & Guest House",
+      "cpo": "Statiq",
+      "address": "Nandgaon Road, Opposite Vijay Ratan Inter",
+      "lat": 27.740897,
+      "lng": 77.412876,
+      "dist_to_nh19_km": 5.61,
+      "chainage_km": 1393.5,
+      "state": "Uttar Pradesh",
+      "type": "Highway Dhaba / Food Hub",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b5b2a6dd3b44cae27c5",
+      "cpo_id": "67e58b5b2a6dd3b44cae27c5",
+      "api_source": "chargezone",
+      "name": "Jai Mata Di Kisan Seva Kendra",
+      "cpo": "ChargeZone",
+      "address": "KHASRA NO.-610, VILLAGE BUKHRARI, ON KOSI TO SHAHPUR ROAD, CHHATTA, Mathura, Uttar Pradesh, 281403",
+      "lat": 27.849489,
+      "lng": 77.471308,
+      "dist_to_nh19_km": 5.46,
+      "chainage_km": 1398.1,
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger"
     },
@@ -4314,7 +5865,8 @@
       "dist_to_nh19_km": 0.11,
       "chainage_km": 1398.9,
       "state": "Uttar Pradesh",
-      "type": "Highway Dhaba / Food Hub"
+      "type": "Highway Dhaba / Food Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_17713",
@@ -4328,7 +5880,8 @@
       "dist_to_nh19_km": 0.14,
       "chainage_km": 1399.1,
       "state": "Uttar Pradesh",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e2409283c7ee1d22a6abeb",
@@ -4356,21 +5909,23 @@
       "dist_to_nh19_km": 0.04,
       "chainage_km": 1399.4,
       "state": "Uttar Pradesh",
-      "type": "Highway Dhaba / Food Hub"
+      "type": "Highway Dhaba / Food Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_8071",
       "cpo_id": "8071",
       "api_source": "statiq",
       "name": "Earthtron EV Haldiram Kosi",
-      "cpo": "Statiq",
+      "cpo": "EarthtronEV",
       "address": "Earthtron EV Charging Station,Haldirams and  Burger king, Main Mathura Road, Kosi UP",
       "lat": 27.8368,
       "lng": 77.417945,
       "dist_to_nh19_km": 0.22,
       "chainage_km": 1399.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_1613",
@@ -4384,7 +5939,8 @@
       "dist_to_nh19_km": 0.01,
       "chainage_km": 1400.8,
       "state": "Uttar Pradesh",
-      "type": "Highway Dhaba / Food Hub"
+      "type": "Highway Dhaba / Food Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_4964",
@@ -4398,7 +5954,8 @@
       "dist_to_nh19_km": 0.03,
       "chainage_km": 1401.0,
       "state": "Uttar Pradesh",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_4885",
@@ -4412,7 +5969,8 @@
       "dist_to_nh19_km": 0.04,
       "chainage_km": 1403.0,
       "state": "Uttar Pradesh",
-      "type": "Highway Dhaba / Food Hub"
+      "type": "Highway Dhaba / Food Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_10319",
@@ -4426,35 +5984,38 @@
       "dist_to_nh19_km": 0.06,
       "chainage_km": 1403.0,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_12774",
       "cpo_id": "12774",
       "api_source": "statiq",
       "name": "ID(64ygwv) Shri Chandan Filling Station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Ward No. 3, Ward.3, Friends Colony, Hodal, Palwal, Faridabad Division, Haryana, India, 121106, hp petrol pump",
       "lat": 27.8932,
       "lng": 77.378,
       "dist_to_nh19_km": 0.13,
       "chainage_km": 1407.0,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_12723",
       "cpo_id": "12723",
       "api_source": "statiq",
       "name": "ID(6dwb3j) Dev Fuels",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Palwal, Faridabad Division, Haryana, India, 121106",
       "lat": 27.922047,
       "lng": 77.356859,
       "dist_to_nh19_km": 0.01,
       "chainage_km": 1410.8,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15952",
@@ -4468,7 +6029,8 @@
       "dist_to_nh19_km": 0.04,
       "chainage_km": 1415.7,
       "state": "Uttar Pradesh",
-      "type": "Highway Dhaba / Food Hub"
+      "type": "Highway Dhaba / Food Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15344",
@@ -4482,21 +6044,23 @@
       "dist_to_nh19_km": 0.22,
       "chainage_km": 1416.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_19457",
       "cpo_id": "19457",
       "api_source": "statiq",
       "name": "ID(x7oedx)HP Akash filling station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Mitrol, Palwal, Faridabad Division, Haryana, India, 121105",
       "lat": 28.030107,
       "lng": 77.338514,
       "dist_to_nh19_km": 0.05,
       "chainage_km": 1423.6,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b582a6dd3b44cae0fc9",
@@ -4513,32 +6077,34 @@
       "type": "Fuel Outlet / Mobility Plaza"
     },
     {
-      "station_id": "STQ_16433",
-      "cpo_id": "16433",
+      "station_id": "STQ_19828",
+      "cpo_id": "19828",
       "api_source": "statiq",
-      "name": "Ambar Dhaba",
+      "name": "Statiq Ambar Dhaba Station",
       "cpo": "Statiq",
-      "address": "Main NH-2 Delhi-Agra Highway, Village, Bamani Khera, Tehsil-Palwal, District- Palwar, Haryana - 121105",
-      "lat": 28.05201,
-      "lng": 77.34422,
-      "dist_to_nh19_km": 0.02,
-      "chainage_km": 1426.1,
+      "address": "",
+      "lat": 28.051553,
+      "lng": 77.343761,
+      "dist_to_nh19_km": 0.04,
+      "chainage_km": 1426.0,
       "state": "Uttar Pradesh",
-      "type": "Highway Dhaba / Food Hub"
+      "type": "Highway Dhaba / Food Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_19201",
       "cpo_id": "19201",
       "api_source": "statiq",
       "name": "ID(wrkhv7)Hp tirupati fuels",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "NCR, Khera Sarai, Region, Palwal, Faridabad Division, Haryana, India, 121105",
       "lat": 28.056239,
       "lng": 77.345181,
       "dist_to_nh19_km": 0.07,
       "chainage_km": 1426.5,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_4847",
@@ -4552,7 +6118,8 @@
       "dist_to_nh19_km": 0.09,
       "chainage_km": 1428.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18039",
@@ -4566,21 +6133,37 @@
       "dist_to_nh19_km": 0.03,
       "chainage_km": 1429.6,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "CZ_67e58b552a6dd3b44cadee6d",
+      "cpo_id": "67e58b552a6dd3b44cadee6d",
+      "api_source": "chargezone",
+      "name": "M/s Dev Heera Power Fuels",
+      "cpo": "ChargeZone",
+      "address": "Palwal Chowk, Palwal Chowk, Palwal - 121102",
+      "lat": 28.153653,
+      "lng": 77.323068,
+      "dist_to_nh19_km": 0.38,
+      "chainage_km": 1438.8,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza"
     },
     {
       "station_id": "STQ_12967",
       "cpo_id": "12967",
       "api_source": "statiq",
       "name": "ID(9tpbyb) HP SARLANAND",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Patli Kalan, Palwal, Faridabad Division, Haryana, India, 121102, HPCL PETROL PUMP - Village Agwanpur",
       "lat": 28.189298,
       "lng": 77.316393,
       "dist_to_nh19_km": 0.33,
       "chainage_km": 1442.6,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_7552",
@@ -4594,35 +6177,53 @@
       "dist_to_nh19_km": 0.1,
       "chainage_km": 1446.8,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_19180",
+      "cpo_id": "19180",
+      "api_source": "statiq",
+      "name": "ID(to8vng)Sanjay filling station",
+      "cpo": "HPCL e-Charge",
+      "address": "Fatehpur Billoch, Ballabgarh, Digh, Faridabad, Faridabad Division, Haryana, India, 121004",
+      "lat": 28.258001,
+      "lng": 77.363642,
+      "dist_to_nh19_km": 7.27,
+      "chainage_km": 1450.1,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18212",
       "cpo_id": "18212",
       "api_source": "statiq",
       "name": "ID(xmicj1)Hp akash arjun filling station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Faridabad, Faridabad, Faridabad Division, Haryana, India, 121004",
       "lat": 28.266147,
       "lng": 77.286459,
       "dist_to_nh19_km": 0.07,
       "chainage_km": 1451.8,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_19417",
       "cpo_id": "19417",
       "api_source": "statiq",
       "name": "ID(go5jvb)Shree Giriraj ji Filling station - village Kabulpur Bangar",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Ladhiapur, Faridabad, Faridabad Division, Haryana, India, 121004",
       "lat": 28.2959,
       "lng": 77.243854,
       "dist_to_nh19_km": 4.86,
       "chainage_km": 1453.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15354",
@@ -4636,7 +6237,8 @@
       "dist_to_nh19_km": 0.13,
       "chainage_km": 1456.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b542a6dd3b44cade6ee",
@@ -4679,7 +6281,8 @@
       "dist_to_nh19_km": 3.35,
       "chainage_km": 1460.0,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_17016",
@@ -4693,7 +6296,8 @@
       "dist_to_nh19_km": 1.34,
       "chainage_km": 1460.9,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15355",
@@ -4707,7 +6311,8 @@
       "dist_to_nh19_km": 1.94,
       "chainage_km": 1461.6,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b532a6dd3b44caddc31",
@@ -4728,14 +6333,15 @@
       "cpo_id": "18191",
       "api_source": "statiq",
       "name": "ID(uvtva8)Khemka hp",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Nangla Gujran, Faridabad, Faridabad, Faridabad Division, Haryana, India, 121005",
       "lat": 28.356975,
       "lng": 77.271189,
       "dist_to_nh19_km": 4.34,
       "chainage_km": 1462.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_TML_Auto_Vikas_Sec_5",
@@ -4773,12 +6379,13 @@
       "name": "Sanjay Verma",
       "cpo": "Statiq",
       "address": "174, Sant Surdas Marg, Block A, Sector 7",
-      "lat": 28.368762,
-      "lng": 77.326015,
-      "dist_to_nh19_km": 1.11,
+      "lat": 28.368852,
+      "lng": 77.325655,
+      "dist_to_nh19_km": 1.07,
       "chainage_km": 1463.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16887",
@@ -4792,21 +6399,23 @@
       "dist_to_nh19_km": 4.21,
       "chainage_km": 1464.0,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18184",
       "cpo_id": "18184",
       "api_source": "statiq",
       "name": "ID(xjnun6)Raj Auto Service",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Rajiv Gandhi Colony, New Industrial Township, Faridabad, Faridabad, Faridabad Division, Haryana, India, 121001",
       "lat": 28.377654,
       "lng": 77.301254,
       "dist_to_nh19_km": 1.22,
       "chainage_km": 1464.8,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Mall_Pacific_Mall_Bata_Chowk_Faridabad",
@@ -4895,7 +6504,8 @@
       "dist_to_nh19_km": 0.78,
       "chainage_km": 1466.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e51e059b0a1be6c382755d",
@@ -4930,28 +6540,30 @@
       "cpo_id": "7709",
       "api_source": "statiq",
       "name": "Earthtron EV Faridabad",
-      "cpo": "Statiq",
+      "cpo": "EarthtronEV",
       "address": "Opposite Huda Market, Faridabad H R",
       "lat": 28.395734,
       "lng": 77.322733,
       "dist_to_nh19_km": 1.03,
       "chainage_km": 1466.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_12207",
       "cpo_id": "12207",
       "api_source": "statiq",
       "name": "V.B. FUELS AT BADKHAL FARIDABAD",
-      "cpo": "Statiq",
+      "cpo": "BPCL e-Drive",
       "address": "",
       "lat": 28.40335,
       "lng": 77.271964,
       "dist_to_nh19_km": 3.61,
       "chainage_km": 1468.6,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_17564",
@@ -4965,7 +6577,8 @@
       "dist_to_nh19_km": 4.86,
       "chainage_km": 1469.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Hospitals_Marengo_Asia_Hospitals_Faridabad",
@@ -5009,7 +6622,8 @@
       "dist_to_nh19_km": 0.14,
       "chainage_km": 1470.0,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_13700",
@@ -5023,7 +6637,8 @@
       "dist_to_nh19_km": 2.05,
       "chainage_km": 1470.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_66f7cb7d566a1b9d39235326",
@@ -5051,7 +6666,8 @@
       "dist_to_nh19_km": 0.13,
       "chainage_km": 1471.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14282",
@@ -5065,7 +6681,8 @@
       "dist_to_nh19_km": 0.17,
       "chainage_km": 1471.6,
       "state": "Uttar Pradesh",
-      "type": "Commercial / CPO Hub"
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_7149",
@@ -5079,7 +6696,8 @@
       "dist_to_nh19_km": 0.04,
       "chainage_km": 1472.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_4897",
@@ -5093,7 +6711,8 @@
       "dist_to_nh19_km": 0.06,
       "chainage_km": 1472.8,
       "state": "Uttar Pradesh",
-      "type": "Commercial / CPO Hub"
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18702",
@@ -5107,7 +6726,8 @@
       "dist_to_nh19_km": 0.19,
       "chainage_km": 1472.9,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_2021",
@@ -5121,7 +6741,8 @@
       "dist_to_nh19_km": 0.07,
       "chainage_km": 1474.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_2875",
@@ -5135,7 +6756,8 @@
       "dist_to_nh19_km": 0.09,
       "chainage_km": 1474.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18858",
@@ -5149,7 +6771,8 @@
       "dist_to_nh19_km": 0.31,
       "chainage_km": 1475.8,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Vatika_Workplace_Vatika_Mindscape_Mathura_Road",
@@ -5200,14 +6823,15 @@
       "cpo_id": "7715",
       "api_source": "statiq",
       "name": "Earthtron EV Corporate park Faridabad",
-      "cpo": "Statiq",
+      "cpo": "EarthtronEV",
       "address": "FBD One Corporate Park, Main Mathura Road 12/2 Faridabad.",
       "lat": 28.488482,
       "lng": 77.305047,
       "dist_to_nh19_km": 0.08,
       "chainage_km": 1477.6,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_IHCL_Taj_Vivanta_By_Taj_Surajkund_Public",
@@ -5243,14 +6867,15 @@
       "cpo_id": "18333",
       "api_source": "statiq",
       "name": "ID(m13t4y)Shanti Service Station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "NH-19, Mohan Cooperative Industrial Estate Extension, Block E, Mohan Cooperative Industrial Estate, Badarpur, New Delhi, South East Delhi, Delhi Division, Delhi, India, 110076",
       "lat": 28.521137,
       "lng": 77.294757,
       "dist_to_nh19_km": 0.07,
       "chainage_km": 1481.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14038",
@@ -5264,7 +6889,8 @@
       "dist_to_nh19_km": 0.08,
       "chainage_km": 1481.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Commercial_Lucerna_Tower_TCS",
@@ -5323,7 +6949,8 @@
       "dist_to_nh19_km": 4.07,
       "chainage_km": 1482.0,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_6822",
@@ -5337,7 +6964,8 @@
       "dist_to_nh19_km": 4.15,
       "chainage_km": 1482.0,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_TML_Sab_Motors_Mathura_Road",
@@ -5355,6 +6983,21 @@
       "connector_count": 1
     },
     {
+      "station_id": "STQ_16302",
+      "cpo_id": "16302",
+      "api_source": "statiq",
+      "name": "Okhla Industrial Area, Phases-1, Part-2",
+      "cpo": "Statiq",
+      "address": "Okhla Industrial Estate Phase 1 New Delhi, 110020 Delhi India",
+      "lat": 28.5259,
+      "lng": 77.27933,
+      "dist_to_nh19_km": 0.95,
+      "chainage_km": 1482.6,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
       "station_id": "STQ_18724",
       "cpo_id": "18724",
       "api_source": "statiq",
@@ -5366,7 +7009,23 @@
       "dist_to_nh19_km": 4.81,
       "chainage_km": 1482.9,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_18574",
+      "cpo_id": "18574",
+      "api_source": "statiq",
+      "name": "Okhla Industrial Estate, CC, Phase-l",
+      "cpo": "Statiq",
+      "address": "सी-66, Road Number 13, Phase 1 Industrial Area, Okhla, New Delhi 110020, Delhi Okhla New Delhi, India",
+      "lat": 28.528919,
+      "lng": 77.273549,
+      "dist_to_nh19_km": 1.33,
+      "chainage_km": 1483.1,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_17484",
@@ -5380,21 +7039,23 @@
       "dist_to_nh19_km": 1.23,
       "chainage_km": 1483.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_12578",
       "cpo_id": "12578",
       "api_source": "statiq",
       "name": "ID(h4yp5f) Ajay Ahuja Filling Station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Pocket A, Okhla Phase I, Okhla Industrial Estate, New Delhi, South Delhi, South East Delhi, Delhi, India, 110020",
       "lat": 28.529388,
       "lng": 77.272571,
       "dist_to_nh19_km": 1.4,
       "chainage_km": 1483.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Workplace_BPTP_Capital_City_Tower_3_Parking_3",
@@ -5437,7 +7098,8 @@
       "dist_to_nh19_km": 1.22,
       "chainage_km": 1483.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_IOCL_IOCL_Auto_Yard",
@@ -5481,7 +7143,8 @@
       "dist_to_nh19_km": 0.51,
       "chainage_km": 1483.9,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_6a8dcccc3cf300caf82f261b",
@@ -5509,21 +7172,23 @@
       "dist_to_nh19_km": 1.28,
       "chainage_km": 1484.0,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_12664",
       "cpo_id": "12664",
       "api_source": "statiq",
       "name": "ID(hqrfqh) Usha speedway - CHARGER -2",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Jasola Vihar, New Delhi, South East Delhi, Delhi Division, Delhi, India, 110020",
       "lat": 28.541518,
       "lng": 77.280721,
       "dist_to_nh19_km": 0.03,
       "chainage_km": 1484.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Residential_Gangotri_Appartment_Alaknanada",
@@ -5552,21 +7217,38 @@
       "dist_to_nh19_km": 1.34,
       "chainage_km": 1484.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18021",
       "cpo_id": "18021",
       "api_source": "statiq",
       "name": "EarthtronEV MLCP Noida Sec-18 (Public Charging Station)",
-      "cpo": "Statiq",
+      "cpo": "EarthtronEV",
       "address": "Upper Basement, Multilevel Car Parking, Road No. 18, Pocket L, Sector 18, Noida, Uttar Pradesh 201301",
       "lat": 28.569598,
       "lng": 77.321138,
       "dist_to_nh19_km": 4.94,
       "chainage_km": 1484.8,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_8110",
+      "cpo_id": "8110",
+      "api_source": "statiq",
+      "name": "Statiq MLCP Noida Sec-18 Charging Hub Station",
+      "cpo": "Statiq",
+      "address": "",
+      "lat": 28.569824,
+      "lng": 77.321148,
+      "dist_to_nh19_km": 4.95,
+      "chainage_km": 1484.8,
+      "state": "Uttar Pradesh",
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_1757",
@@ -5580,7 +7262,8 @@
       "dist_to_nh19_km": 4.65,
       "chainage_km": 1485.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_1527",
@@ -5594,7 +7277,8 @@
       "dist_to_nh19_km": 4.55,
       "chainage_km": 1485.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_11739",
@@ -5608,7 +7292,8 @@
       "dist_to_nh19_km": 0.88,
       "chainage_km": 1485.9,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "JIO_1959",
@@ -5637,7 +7322,8 @@
       "dist_to_nh19_km": 3.62,
       "chainage_km": 1486.0,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_11704",
@@ -5651,7 +7337,8 @@
       "dist_to_nh19_km": 0.52,
       "chainage_km": 1486.1,
       "state": "Uttar Pradesh",
-      "type": "Commercial / CPO Hub"
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_10595",
@@ -5665,7 +7352,8 @@
       "dist_to_nh19_km": 0.55,
       "chainage_km": 1486.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_11726",
@@ -5679,7 +7367,8 @@
       "dist_to_nh19_km": 0.65,
       "chainage_km": 1486.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_17439",
@@ -5693,7 +7382,8 @@
       "dist_to_nh19_km": 1.35,
       "chainage_km": 1486.1,
       "state": "Uttar Pradesh",
-      "type": "Commercial / CPO Hub"
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_1891",
@@ -5707,7 +7397,8 @@
       "dist_to_nh19_km": 1.65,
       "chainage_km": 1486.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_11710",
@@ -5721,7 +7412,8 @@
       "dist_to_nh19_km": 2.03,
       "chainage_km": 1486.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_11718",
@@ -5735,7 +7427,8 @@
       "dist_to_nh19_km": 4.78,
       "chainage_km": 1486.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "JIO_2645",
@@ -5794,7 +7487,8 @@
       "dist_to_nh19_km": 1.71,
       "chainage_km": 1486.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_11730",
@@ -5808,7 +7502,8 @@
       "dist_to_nh19_km": 2.7,
       "chainage_km": 1486.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "JIO_823",
@@ -5852,7 +7547,8 @@
       "dist_to_nh19_km": 0.24,
       "chainage_km": 1486.5,
       "state": "Uttar Pradesh",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_11735",
@@ -5866,7 +7562,8 @@
       "dist_to_nh19_km": 3.83,
       "chainage_km": 1486.6,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_9714",
@@ -5880,7 +7577,8 @@
       "dist_to_nh19_km": 4.11,
       "chainage_km": 1486.6,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Tata_Communication_Workplace_TCL_Next_Gen_Tower",
@@ -5909,7 +7607,23 @@
       "dist_to_nh19_km": 0.51,
       "chainage_km": 1486.8,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_11747",
+      "cpo_id": "11747",
+      "api_source": "statiq",
+      "name": "NH8 7 Panchsheel Park Metro Station Gate No1",
+      "cpo": "Statiq",
+      "address": "Gamal Abdel Nasser Marg, Block B, Soami Nagar",
+      "lat": 28.5424,
+      "lng": 77.222,
+      "dist_to_nh19_km": 4.79,
+      "chainage_km": 1487.4,
+      "state": "Uttar Pradesh",
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15858",
@@ -5923,7 +7637,8 @@
       "dist_to_nh19_km": 3.26,
       "chainage_km": 1487.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_IOCL_Intimate_Filling_Soami_Nagar_Charging_Station",
@@ -5967,7 +7682,8 @@
       "dist_to_nh19_km": 3.44,
       "chainage_km": 1487.9,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14458",
@@ -5981,7 +7697,8 @@
       "dist_to_nh19_km": 3.05,
       "chainage_km": 1488.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15539",
@@ -5995,7 +7712,8 @@
       "dist_to_nh19_km": 4.31,
       "chainage_km": 1488.1,
       "state": "Uttar Pradesh",
-      "type": "Commercial / CPO Hub"
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e2409283c7ee1d22a6aba1",
@@ -6023,21 +7741,23 @@
       "dist_to_nh19_km": 0.06,
       "chainage_km": 1488.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_7712",
       "cpo_id": "7712",
       "api_source": "statiq",
       "name": "EarthtronEV Mayur Vihar",
-      "cpo": "Statiq",
+      "cpo": "EarthtronEV",
       "address": "Mayur Place,Mayur Vihar,New Delhi-110091 .",
       "lat": 28.593861,
       "lng": 77.296674,
       "dist_to_nh19_km": 4.44,
       "chainage_km": 1488.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_10516",
@@ -6051,7 +7771,8 @@
       "dist_to_nh19_km": 0.05,
       "chainage_km": 1488.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15956",
@@ -6065,7 +7786,8 @@
       "dist_to_nh19_km": 4.46,
       "chainage_km": 1488.6,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_4945",
@@ -6079,21 +7801,23 @@
       "dist_to_nh19_km": 2.21,
       "chainage_km": 1488.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
-      "station_id": "STQ_7052",
-      "cpo_id": "7052",
+      "station_id": "STQ_19812",
+      "cpo_id": "19812",
       "api_source": "statiq",
-      "name": "2000734-PREM SERVICE STATION",
+      "name": "Ravi",
       "cpo": "Statiq",
-      "address": "",
-      "lat": 28.562963,
-      "lng": 77.232151,
-      "dist_to_nh19_km": 2.7,
+      "address": "National Park, Andrews Ganj",
+      "lat": 28.563152,
+      "lng": 77.232803,
+      "dist_to_nh19_km": 2.64,
       "chainage_km": 1488.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Westside_Lajpat_Nagar",
@@ -6111,18 +7835,49 @@
       "connector_count": 2
     },
     {
+      "station_id": "STQ_11769",
+      "cpo_id": "11769",
+      "api_source": "statiq",
+      "name": "SIRI FORT",
+      "cpo": "Statiq",
+      "address": "Siri Institutional Area, Siri Fort Institutio",
+      "lat": 28.5541,
+      "lng": 77.2129,
+      "dist_to_nh19_km": 4.81,
+      "chainage_km": 1488.9,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_11737",
+      "cpo_id": "11737",
+      "api_source": "statiq",
+      "name": "Lajpat Nagar",
+      "cpo": "Statiq",
+      "address": "A / 66, FF, Lajpat Nagar part 2, New Delhi, D",
+      "lat": 28.5697,
+      "lng": 77.2385,
+      "dist_to_nh19_km": 1.77,
+      "chainage_km": 1489.0,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
       "station_id": "STQ_18231",
       "cpo_id": "18231",
       "api_source": "statiq",
       "name": "ID(nqzfr9) Panchshila service station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "August Kranti Marg, South Extension II, Anandlok, Police Colony, New Delhi, South East Delhi, Delhi Division, Delhi, India, 110049",
       "lat": 28.561446,
       "lng": 77.222571,
       "dist_to_nh19_km": 3.58,
       "chainage_km": 1489.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16889",
@@ -6136,7 +7891,8 @@
       "dist_to_nh19_km": 1.38,
       "chainage_km": 1489.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_4944",
@@ -6150,7 +7906,8 @@
       "dist_to_nh19_km": 3.12,
       "chainage_km": 1489.4,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_9861",
@@ -6164,7 +7921,8 @@
       "dist_to_nh19_km": 0.02,
       "chainage_km": 1489.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e51e059b0a1be6c3827633",
@@ -6179,6 +7937,21 @@
       "chainage_km": 1489.9,
       "state": "Uttar Pradesh",
       "type": "Individual Planted / Roadside Charger"
+    },
+    {
+      "station_id": "STQ_11741",
+      "cpo_id": "11741",
+      "api_source": "statiq",
+      "name": "South extension",
+      "cpo": "Statiq",
+      "address": "Block H, South Extension I, New Delhi, Delhi",
+      "lat": 28.5689,
+      "lng": 77.2217,
+      "dist_to_nh19_km": 3.23,
+      "chainage_km": 1490.0,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Residential_B_I_LUXURY_RESIDENCES_trident",
@@ -6207,7 +7980,8 @@
       "dist_to_nh19_km": 1.85,
       "chainage_km": 1490.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_8769",
@@ -6221,21 +7995,23 @@
       "dist_to_nh19_km": 4.04,
       "chainage_km": 1490.2,
       "state": "Uttar Pradesh",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_12799",
       "cpo_id": "12799",
       "api_source": "statiq",
       "name": "ID(5wj5cb)Hemkunt service station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Lodhi Road, CGO Complex, Pragati Vihar, New Delhi, South East Delhi, Delhi Division, Delhi, India, 110003",
       "lat": 28.585922,
       "lng": 77.24019,
       "dist_to_nh19_km": 0.7,
       "chainage_km": 1490.3,
       "state": "Uttar Pradesh",
-      "type": "Commercial / CPO Hub"
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_8782",
@@ -6249,7 +8025,8 @@
       "dist_to_nh19_km": 0.74,
       "chainage_km": 1490.3,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16449",
@@ -6263,7 +8040,23 @@
       "dist_to_nh19_km": 0.6,
       "chainage_km": 1490.4,
       "state": "Uttar Pradesh",
-      "type": "Commercial / CPO Hub"
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "TP_IOCL_COCO_Jungpura_Nizamuddin_West_New_Delhi",
+      "cpo_id": "IOCL_COCO_Jungpura_Nizamuddin_West_New_Delhi",
+      "api_source": "tatapower",
+      "name": "IOCL COCO Jungpura Nizamuddin West New Delhi Charging Station",
+      "cpo": "Tata Power EZ Charge",
+      "address": "SOUTH DELHI, Delhi",
+      "lat": 28.587135,
+      "lng": 77.241353,
+      "dist_to_nh19_km": 0.54,
+      "chainage_km": 1490.4,
+      "state": "Uttar Pradesh",
+      "type": "Fuel Outlet / Mobility Plaza",
+      "connector_count": 1
     },
     {
       "station_id": "STQ_17962",
@@ -6277,7 +8070,8 @@
       "dist_to_nh19_km": 4.55,
       "chainage_km": 1490.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_11774",
@@ -6291,7 +8085,8 @@
       "dist_to_nh19_km": 0.0,
       "chainage_km": 1490.9,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_10827",
@@ -6305,21 +8100,23 @@
       "dist_to_nh19_km": 2.6,
       "chainage_km": 1490.9,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_17703",
       "cpo_id": "17703",
       "api_source": "statiq",
       "name": "2000700 CAR CARE CENTRE",
-      "cpo": "Statiq",
+      "cpo": "BPCL e-Drive",
       "address": "",
       "lat": 28.592156,
       "lng": 77.237417,
       "dist_to_nh19_km": 0.57,
       "chainage_km": 1491.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14465",
@@ -6333,7 +8130,8 @@
       "dist_to_nh19_km": 2.34,
       "chainage_km": 1491.2,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_2862",
@@ -6347,7 +8145,8 @@
       "dist_to_nh19_km": 1.76,
       "chainage_km": 1491.3,
       "state": "Uttar Pradesh",
-      "type": "Commercial / CPO Hub"
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_10828",
@@ -6361,7 +8160,8 @@
       "dist_to_nh19_km": 2.42,
       "chainage_km": 1491.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Oberoi_Hotels_The_Oberoi_New_Delhi",
@@ -6390,7 +8190,8 @@
       "dist_to_nh19_km": 2.1,
       "chainage_km": 1491.8,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_IOCL_Nineteenth_Hole_Service_Station_Charging_Station",
@@ -6419,7 +8220,8 @@
       "dist_to_nh19_km": 0.34,
       "chainage_km": 1492.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_9513",
@@ -6433,7 +8235,8 @@
       "dist_to_nh19_km": 0.99,
       "chainage_km": 1492.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_IHCL_Ambassador_New_Delhi_IHCL_Seleqtions",
@@ -6462,7 +8265,8 @@
       "dist_to_nh19_km": 1.12,
       "chainage_km": 1492.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_9852",
@@ -6476,7 +8280,8 @@
       "dist_to_nh19_km": 0.89,
       "chainage_km": 1493.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_13586",
@@ -6490,7 +8295,8 @@
       "dist_to_nh19_km": 1.53,
       "chainage_km": 1493.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_8111",
@@ -6504,7 +8310,8 @@
       "dist_to_nh19_km": 1.94,
       "chainage_km": 1493.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_8735",
@@ -6518,7 +8325,8 @@
       "dist_to_nh19_km": 4.03,
       "chainage_km": 1493.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15534",
@@ -6532,7 +8340,8 @@
       "dist_to_nh19_km": 4.67,
       "chainage_km": 1493.1,
       "state": "Uttar Pradesh",
-      "type": "Commercial / CPO Hub"
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_WorkPlace_DMI_Finance",
@@ -6565,6 +8374,21 @@
       "connector_count": 1
     },
     {
+      "station_id": "STQ_11744",
+      "cpo_id": "11744",
+      "api_source": "statiq",
+      "name": "Jam Nagar House Near Entry Gate From Akbar Road Parking",
+      "cpo": "Statiq",
+      "address": "Jam Nagar House, Shahjahan Road, South Block,",
+      "lat": 28.611,
+      "lng": 77.2275,
+      "dist_to_nh19_km": 0.01,
+      "chainage_km": 1493.7,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
       "station_id": "STQ_9643",
       "cpo_id": "9643",
       "api_source": "statiq",
@@ -6576,7 +8400,23 @@
       "dist_to_nh19_km": 1.87,
       "chainage_km": 1493.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_11709",
+      "cpo_id": "11709",
+      "api_source": "statiq",
+      "name": "Behind Mohan Dev Building Parking Area",
+      "cpo": "Statiq",
+      "address": "Atul Grove Road, Janpath, Connaught Place, Ne",
+      "lat": 28.6273,
+      "lng": 77.2212,
+      "dist_to_nh19_km": 1.9,
+      "chainage_km": 1493.7,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_9556",
@@ -6590,7 +8430,8 @@
       "dist_to_nh19_km": 2.2,
       "chainage_km": 1493.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14466",
@@ -6604,7 +8445,8 @@
       "dist_to_nh19_km": 2.25,
       "chainage_km": 1493.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14499",
@@ -6618,7 +8460,8 @@
       "dist_to_nh19_km": 2.33,
       "chainage_km": 1493.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_9642",
@@ -6632,21 +8475,23 @@
       "dist_to_nh19_km": 2.54,
       "chainage_km": 1493.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_13536",
       "cpo_id": "13536",
       "api_source": "statiq",
       "name": "KRISHNA FS",
-      "cpo": "Statiq",
+      "cpo": "BPCL e-Drive",
       "address": "",
       "lat": 28.64145,
       "lng": 77.22588,
       "dist_to_nh19_km": 3.37,
       "chainage_km": 1493.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18752",
@@ -6660,7 +8505,8 @@
       "dist_to_nh19_km": 3.39,
       "chainage_km": 1493.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_IHCL_Taj_Taj_Mahal_Man_Singh_Rd",
@@ -6689,7 +8535,8 @@
       "dist_to_nh19_km": 1.43,
       "chainage_km": 1494.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_8772",
@@ -6703,7 +8550,8 @@
       "dist_to_nh19_km": 1.29,
       "chainage_km": 1494.6,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16081",
@@ -6717,7 +8565,8 @@
       "dist_to_nh19_km": 2.44,
       "chainage_km": 1494.6,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_649bb958e01d27017e10114b",
@@ -6760,7 +8609,8 @@
       "dist_to_nh19_km": 0.98,
       "chainage_km": 1494.8,
       "state": "Uttar Pradesh",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_8767",
@@ -6774,7 +8624,8 @@
       "dist_to_nh19_km": 0.95,
       "chainage_km": 1495.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16668",
@@ -6788,21 +8639,23 @@
       "dist_to_nh19_km": 1.24,
       "chainage_km": 1495.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_12716",
       "cpo_id": "12716",
       "api_source": "statiq",
       "name": "ID(ahz5de) Bedi motors charger - no -2",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Safdarjang's Tomb, Delhi Race Club, New Delhi, New Delhi, Delhi Division, Delhi, India, 110021",
       "lat": 28.596357,
       "lng": 77.204691,
       "dist_to_nh19_km": 1.5,
       "chainage_km": 1495.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_7045",
@@ -6816,7 +8669,8 @@
       "dist_to_nh19_km": 1.52,
       "chainage_km": 1495.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14347",
@@ -6830,7 +8684,8 @@
       "dist_to_nh19_km": 3.47,
       "chainage_km": 1495.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_9558",
@@ -6844,7 +8699,8 @@
       "dist_to_nh19_km": 3.75,
       "chainage_km": 1495.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_9639",
@@ -6858,7 +8714,8 @@
       "dist_to_nh19_km": 4.02,
       "chainage_km": 1495.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15650",
@@ -6872,7 +8729,8 @@
       "dist_to_nh19_km": 4.14,
       "chainage_km": 1495.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_6380b1f053e058acf54bd4e3",
@@ -6900,21 +8758,23 @@
       "dist_to_nh19_km": 0.91,
       "chainage_km": 1496.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_12526",
       "cpo_id": "12526",
       "api_source": "statiq",
       "name": "ID(hj3uad) Auto care centre niti marg",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "New Delhi, New Delhi, Delhi Division, Delhi, India, 110021",
       "lat": 28.599595,
       "lng": 77.195986,
       "dist_to_nh19_km": 1.43,
       "chainage_km": 1496.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_7850",
@@ -6928,7 +8788,8 @@
       "dist_to_nh19_km": 1.77,
       "chainage_km": 1496.3,
       "state": "Uttar Pradesh",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15651",
@@ -6942,7 +8803,8 @@
       "dist_to_nh19_km": 1.81,
       "chainage_km": 1496.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_9587",
@@ -6956,21 +8818,23 @@
       "dist_to_nh19_km": 1.89,
       "chainage_km": 1496.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_12693",
       "cpo_id": "12693",
       "api_source": "statiq",
       "name": "ID(hpky3t) ANGRA HP CENTRE",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Nehru park, Vinay Marg, Chanakyapuri, New Delhi, New Delhi, Delhi Division, Delhi, India, 110021",
       "lat": 28.590827,
       "lng": 77.19602,
       "dist_to_nh19_km": 2.33,
       "chainage_km": 1496.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_8971",
@@ -6984,7 +8848,8 @@
       "dist_to_nh19_km": 2.84,
       "chainage_km": 1496.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_17333",
@@ -6998,7 +8863,8 @@
       "dist_to_nh19_km": 3.0,
       "chainage_km": 1496.3,
       "state": "Uttar Pradesh",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18006",
@@ -7012,7 +8878,8 @@
       "dist_to_nh19_km": 3.15,
       "chainage_km": 1496.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_8770",
@@ -7026,7 +8893,8 @@
       "dist_to_nh19_km": 3.76,
       "chainage_km": 1496.3,
       "state": "Uttar Pradesh",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16087",
@@ -7040,7 +8908,8 @@
       "dist_to_nh19_km": 3.76,
       "chainage_km": 1496.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_8966",
@@ -7054,7 +8923,8 @@
       "dist_to_nh19_km": 3.84,
       "chainage_km": 1496.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_9245",
@@ -7068,7 +8938,8 @@
       "dist_to_nh19_km": 4.02,
       "chainage_km": 1496.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_11740",
@@ -7082,7 +8953,8 @@
       "dist_to_nh19_km": 4.08,
       "chainage_km": 1496.3,
       "state": "Uttar Pradesh",
-      "type": "Commercial / CPO Hub"
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15531",
@@ -7096,7 +8968,8 @@
       "dist_to_nh19_km": 4.15,
       "chainage_km": 1496.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_10343",
@@ -7110,7 +8983,8 @@
       "dist_to_nh19_km": 4.23,
       "chainage_km": 1496.3,
       "state": "Uttar Pradesh",
-      "type": "Commercial / CPO Hub"
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15520",
@@ -7124,7 +8998,8 @@
       "dist_to_nh19_km": 4.32,
       "chainage_km": 1496.3,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_IOCL_COCO_Niti_Marg_Chanakyapuri",
@@ -7213,7 +9088,8 @@
       "dist_to_nh19_km": 1.2,
       "chainage_km": 1496.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_8968",
@@ -7227,7 +9103,8 @@
       "dist_to_nh19_km": 1.53,
       "chainage_km": 1496.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_11772",
@@ -7241,7 +9118,8 @@
       "dist_to_nh19_km": 3.47,
       "chainage_km": 1496.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18632",
@@ -7255,21 +9133,38 @@
       "dist_to_nh19_km": 3.5,
       "chainage_km": 1496.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18022",
       "cpo_id": "18022",
       "api_source": "statiq",
       "name": "EarthtronEV Rajendra Place (AC)",
-      "cpo": "Statiq",
+      "cpo": "EarthtronEV",
       "address": "MCD Parking Behind Jaypee Siddharth Hotel,Rajendra Place, New Delhi, Delhi 110008",
       "lat": 28.642959,
       "lng": 77.175972,
       "dist_to_nh19_km": 4.14,
       "chainage_km": 1496.7,
       "state": "Uttar Pradesh",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
+    },
+    {
+      "station_id": "STQ_17457",
+      "cpo_id": "17457",
+      "api_source": "statiq",
+      "name": "Rajendra Place Charging Station",
+      "cpo": "Statiq",
+      "address": "3, Rajendra Place, New Delhi, Delhi 110008",
+      "lat": 28.642749,
+      "lng": 77.175469,
+      "dist_to_nh19_km": 4.16,
+      "chainage_km": 1496.7,
+      "state": "Uttar Pradesh",
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18920",
@@ -7283,7 +9178,8 @@
       "dist_to_nh19_km": 4.2,
       "chainage_km": 1496.7,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_10310",
@@ -7297,21 +9193,23 @@
       "dist_to_nh19_km": 3.46,
       "chainage_km": 1497.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_18283",
       "cpo_id": "18283",
       "api_source": "statiq",
       "name": "ID(ztmfpt)Pusa road service station",
-      "cpo": "Statiq",
+      "cpo": "HPCL e-Charge",
       "address": "Pusa Road, Old Rajinder Nagar, New Delhi, Central Delhi, Delhi Division, Delhi, India",
       "lat": 28.644483,
       "lng": 77.194626,
       "dist_to_nh19_km": 3.49,
       "chainage_km": 1497.1,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_15543",
@@ -7325,7 +9223,8 @@
       "dist_to_nh19_km": 3.79,
       "chainage_km": 1497.1,
       "state": "Uttar Pradesh",
-      "type": "Commercial / CPO Hub"
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Govt_NDMC_Shastri_Park_Karol_Bagh",
@@ -7369,7 +9268,8 @@
       "dist_to_nh19_km": 2.18,
       "chainage_km": 1497.3,
       "state": "Uttar Pradesh",
-      "type": "Fuel Outlet / Mobility Plaza"
+      "type": "Fuel Outlet / Mobility Plaza",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Tata_Communication_Workplace_VSB_Bangla_Sahib_Road",
@@ -7398,7 +9298,8 @@
       "dist_to_nh19_km": 2.73,
       "chainage_km": 1497.4,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "CZ_67e58b542a6dd3b44cade92a",
@@ -7440,7 +9341,8 @@
       "dist_to_nh19_km": 0.61,
       "chainage_km": 1497.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_8771",
@@ -7454,7 +9356,8 @@
       "dist_to_nh19_km": 0.62,
       "chainage_km": 1497.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_10721",
@@ -7468,7 +9371,8 @@
       "dist_to_nh19_km": 1.13,
       "chainage_km": 1497.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16084",
@@ -7482,7 +9386,8 @@
       "dist_to_nh19_km": 1.26,
       "chainage_km": 1497.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16658",
@@ -7496,7 +9401,8 @@
       "dist_to_nh19_km": 1.44,
       "chainage_km": 1497.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14467",
@@ -7510,7 +9416,8 @@
       "dist_to_nh19_km": 1.87,
       "chainage_km": 1497.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_11693",
@@ -7524,7 +9431,8 @@
       "dist_to_nh19_km": 1.9,
       "chainage_km": 1497.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_11779",
@@ -7538,7 +9446,8 @@
       "dist_to_nh19_km": 2.16,
       "chainage_km": 1497.5,
       "state": "Uttar Pradesh",
-      "type": "Transit Hotel / Stay"
+      "type": "Transit Hotel / Stay",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_11705",
@@ -7552,7 +9461,8 @@
       "dist_to_nh19_km": 2.27,
       "chainage_km": 1497.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14455",
@@ -7566,7 +9476,8 @@
       "dist_to_nh19_km": 2.41,
       "chainage_km": 1497.5,
       "state": "Uttar Pradesh",
-      "type": "Commercial / CPO Hub"
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_14641",
@@ -7580,7 +9491,8 @@
       "dist_to_nh19_km": 2.44,
       "chainage_km": 1497.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_16083",
@@ -7594,7 +9506,8 @@
       "dist_to_nh19_km": 2.53,
       "chainage_km": 1497.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_9514",
@@ -7608,7 +9521,8 @@
       "dist_to_nh19_km": 2.57,
       "chainage_km": 1497.5,
       "state": "Uttar Pradesh",
-      "type": "Commercial / CPO Hub"
+      "type": "Commercial / CPO Hub",
+      "pinned_city_hub": false
     },
     {
       "station_id": "STQ_9645",
@@ -7622,7 +9536,8 @@
       "dist_to_nh19_km": 2.57,
       "chainage_km": 1497.5,
       "state": "Uttar Pradesh",
-      "type": "Individual Planted / Roadside Charger"
+      "type": "Individual Planted / Roadside Charger",
+      "pinned_city_hub": false
     },
     {
       "station_id": "TP_Banks_SBI_SBI_Sansad_Marg",

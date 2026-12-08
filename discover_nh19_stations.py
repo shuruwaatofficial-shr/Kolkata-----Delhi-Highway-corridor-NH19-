@@ -24,6 +24,13 @@ CORRIDOR_FILE = os.path.join(BASE_DIR, "data", "corridor.json")
 STATIONS_OUT = os.path.join(BASE_DIR, "data", "nh19_real_stations.json")
 
 CORRIDOR_RADIUS_KM = 5.0
+HIGHWAY_CORRIDOR_RADIUS_KM = 10.0
+PINNED_CITY_STATIQ_IDS = {16260, 18616}
+
+def within_corridor_bounds(dist_km, chainage_km):
+    if 25.0 <= chainage_km <= 1455.0:
+        return dist_km <= HIGHWAY_CORRIDOR_RADIUS_KM
+    return dist_km <= CORRIDOR_RADIUS_KM
 
 SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
@@ -93,15 +100,17 @@ def infer_brand_from_statiq(name, pin_url):
     pin = (pin_url or "").lower()
     nm = (name or "").lower()
     for k, brand in [
+        ("charget", "ChargET"), ("ever_fuels", "ChargET"), ("electric+fuel", "ChargET"),
         ("adani", "Adani TotalEnergies"),
         ("jiobp", "Jio-bp pulse"), ("jio-bp", "Jio-bp pulse"),
         ("chargezone", "ChargeZone"), ("tcz", "ChargeZone"),
         ("glida", "GLIDA"), ("fortum", "GLIDA"),
         ("bpcl", "BPCL e-Drive"), ("bharat petroleum", "BPCL e-Drive"),
-        ("hpcl", "HPCL e-Charge"),
+        ("hpcl", "HPCL e-Charge"), ("hpl ", "HPCL e-Charge"), ("hp service", "HPCL e-Charge"), ("gmr", "HPCL e-Charge"), ("id(", "HPCL e-Charge"),
         ("iocl", "IOCL EV"), ("indianoil", "IOCL EV"),
         ("shell", "Shell Recharge"),
         ("goego", "goEgo Network"),
+        ("earthtron", "EarthtronEV"),
         ("zeon", "Zeon Charging"),
         ("bolt", "Bolt.Earth"),
         ("tata", "Tata Power EZ Charge")
@@ -111,10 +120,14 @@ def infer_brand_from_statiq(name, pin_url):
     return "Statiq"
 
 def discover_statiq(waypoints):
-    print("[1/4] Scanning Statiq + Roamed Partners along NH 19...")
+    print("[1/4] Scanning Statiq + Roamed Partners (BPCL, HPCL, GLIDA, ChargET, goEgo) along NH 19 + Salt Lake Sector V...")
     raw_map = {}
-    step = max(1, len(waypoints) // 35)
-    for wp in waypoints[::step] + [waypoints[-1]]:
+    step = max(1, len(waypoints) // 42)
+    scan_pts = [{"lat": w["lat"], "lng": w["lng"], "name": w.get("name", "WP")} for w in (waypoints[::step] + [waypoints[-1]])]
+    # Add Kolkata Salt Lake Sector V tile so ChargET Hub (16260, 18616) is always captured
+    scan_pts.append({"lat": 22.571616, "lng": 88.43554, "name": "Salt Lake Sector V"})
+
+    for wp in scan_pts:
         dlat, dlng = 0.45, 0.45
         lat, lng = wp["lat"], wp["lng"]
         vertices = [
@@ -147,11 +160,16 @@ def discover_statiq(waypoints):
             lng = float(s.get("longitude") or 0)
         except Exception:
             continue
+        is_pinned = int(sid) in PINNED_CITY_STATIQ_IDS
         dist_km, chainage_km = project_onto_route(lat, lng, waypoints)
-        if dist_km <= CORRIDOR_RADIUS_KM:
+        if is_pinned or within_corridor_bounds(dist_km, chainage_km):
             name = (s.get("station_name") or f"Statiq Hub {sid}").strip()
             addr = (s.get("address") or "").strip()
             brand = infer_brand_from_statiq(name, s.get("map_pin_url", ""))
+            if int(sid) == 16260:
+                name = "ChargET Hub — Salt Lake Sector V (EverFuels Wing)"
+            elif int(sid) == 18616:
+                name = "ChargET Hub — Salt Lake Sector V (ElectricFuel Wing)"
             found.append({
                 "station_id": f"STQ_{sid}",
                 "cpo_id": str(sid),
@@ -162,11 +180,12 @@ def discover_statiq(waypoints):
                 "lat": lat,
                 "lng": lng,
                 "dist_to_nh19_km": dist_km,
-                "chainage_km": chainage_km,
-                "state": infer_state(chainage_km),
-                "type": infer_venue_type(name, addr)
+                "chainage_km": 0.0 if is_pinned else chainage_km,
+                "state": "West Bengal" if is_pinned else infer_state(chainage_km),
+                "type": "Commercial / CPO Hub" if is_pinned else infer_venue_type(name, addr),
+                "pinned_city_hub": is_pinned
             })
-    print(f"  -> Statiq & roamed within {CORRIDOR_RADIUS_KM} km: {len(found)}")
+    print(f"  -> Statiq & roamed (5km city / 10km highway + Sector V): {len(found)}")
     return found
 
 def discover_tatapower(waypoints):
@@ -191,7 +210,7 @@ def discover_tatapower(waypoints):
             except Exception:
                 continue
             dist_km, chainage_km = project_onto_route(lat, lng, waypoints)
-            if dist_km <= CORRIDOR_RADIUS_KM:
+            if within_corridor_bounds(dist_km, chainage_km):
                 code = str(s.get("station_code") or s.get("id"))
                 name = (s.get("station_name") or f"Tata Power {code}").strip()
                 city = (s.get("city") or "").strip()
@@ -229,11 +248,14 @@ def discover_chargezone(waypoints):
         raw = {}
         queries = [
             "WB", "JH", "BR", "UP", "DL", "HR",
-            "Kolkata", "Howrah", "Dankuni", "Burdwan", "Bardhaman", "Panagarh", "Durgapur", "Asansol",
-            "Dhanbad", "Barhi", "Dobhi", "Aurangabad", "Sasaram", "Mohania", "Varanasi",
-            "Prayagraj", "Allahabad", "Fatehpur", "Kanpur", "Auraiya", "Etawah",
-            "Agra", "Mathura", "Jewar", "Greater Noida", "Noida", "Faridabad", "Delhi",
-            "Highway", "NH19", "NH2", "Yamuna"
+            "Kolkata", "Salt Lake", "Bidhannagar", "Howrah", "Dankuni", "Burdwan", "Bardhaman",
+            "Panagarh", "Durgapur", "Raniganj", "Asansol", "Gobindpur", "Topchanchi", "Dhanbad",
+            "Bagodar", "Barhi", "Chauparan", "Dobhi", "Sherghati", "Madanpur", "Aurangabad",
+            "Dehri", "Sasaram", "Kudra", "Mohania", "Chandauli", "Mughalsarai", "Varanasi",
+            "Handia", "Prayagraj", "Allahabad", "Kaushambi", "Khaga", "Fatehpur", "Bindki",
+            "Kanpur", "Bhognipur", "Auraiya", "Etawah", "Shikohabad", "Firozabad", "Tundla",
+            "Agra", "Sikandra", "Mathura", "Kosi", "Palwal", "Ballabgarh", "Jewar",
+            "Greater Noida", "Noida", "Faridabad", "Delhi", "Highway", "NH19", "NH2", "Yamuna"
         ]
         for q in queries:
             for page in range(1, 5):
@@ -262,7 +284,7 @@ def discover_chargezone(waypoints):
             if not lat or not lng:
                 continue
             dist_km, chainage_km = project_onto_route(lat, lng, waypoints)
-            if dist_km <= CORRIDOR_RADIUS_KM:
+            if within_corridor_bounds(dist_km, chainage_km):
                 name = (s.get("name") or f"ChargeZone {sid}").strip()
                 addr = (s.get("address") or "").strip()
                 found.append({
@@ -309,7 +331,7 @@ def discover_cached_jiobp(waypoints):
                 lat = float(s.get("latitude") or s.get("lat") or 0)
                 lng = float(s.get("longitude") or s.get("lng") or 0)
                 dist_km, chainage_km = project_onto_route(lat, lng, waypoints)
-                if dist_km <= CORRIDOR_RADIUS_KM:
+                if within_corridor_bounds(dist_km, chainage_km):
                     name = s.get("name", "Jio-bp pulse Hub")
                     addr = s.get("address", "")
                     found.append({
@@ -340,6 +362,8 @@ def deduplicate(all_stations):
     for st in sorted_list:
         is_dup = False
         for k in kept:
+            if st.get("pinned_city_hub") or k.get("pinned_city_hub"):
+                continue
             if haversine_m(st["lat"], st["lng"], k["lat"], k["lng"]) < 80.0 and st["cpo"] == k["cpo"]:
                 is_dup = True
                 break

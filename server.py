@@ -56,6 +56,7 @@ def load_initial_files():
         corridor_base = json.load(f)
     with open(STATIONS_FILE, "r", encoding="utf-8") as f:
         stations_master = json.load(f).get("stations", [])
+    nh19_poller.seed_last_known_caches()
     if os.path.exists(TELEMETRY_FILE):
         try:
             with open(TELEMETRY_FILE, "r", encoding="utf-8") as f:
@@ -65,29 +66,64 @@ def load_initial_files():
     else:
         telem = {"stations": [dict(s) for s in stations_master], "active_sessions": [], "recent_completed_sessions": [], "metrics": {}}
 
+    # Ensure newly added / baseline stations get pre-warmed connectors immediately at boot
+    by_sid = {s.get("station_id"): s for s in telem.get("stations", []) if s.get("connectors")}
+    merged_stns = []
+    for st in stations_master:
+        sid = st["station_id"]
+        if sid in by_sid:
+            merged_stns.append(by_sid[sid])
+        else:
+            st_copy = dict(st)
+            conns, tar = nh19_poller.LAST_KNOWN_CONNS.get(sid, ([], 22.0))
+            if conns:
+                st_copy["connectors"] = conns
+                st_copy["tariff_inr"] = tar
+                st_copy["tariff_display"] = f"₹{tar:.2f}/kWh"
+                st_copy["total_sockets"] = len(conns)
+                st_copy["available_sockets"] = sum(1 for c in conns if c.get("status") == "AVAILABLE")
+                st_copy["charging_sockets"] = sum(1 for c in conns if c.get("status") == "CHARGING")
+                st_copy["faulted_sockets"] = sum(1 for c in conns if c.get("status") == "FAULTED")
+                st_copy["power_kw"] = max((c.get("power_kw", 0) for c in conns), default=0.0)
+                st_copy["has_dc_fast"] = any((not c.get("is_ac")) and c.get("power_kw", 0) >= 24.0 for c in conns)
+            merged_stns.append(st_copy)
+    telem["stations"] = merged_stns
+
     latest_telemetry, latest_scored_bins, latest_calibration = enrich_payload(telem)
+
+tata_cache_shared = {}
+tata_lock = threading.Lock()
+
+def tatapower_bg_loop():
+    global tata_cache_shared
+    while True:
+        try:
+            fresh_tp = nh19_poller.fetch_tatapower_batch()
+            if fresh_tp:
+                with tata_lock:
+                    tata_cache_shared = fresh_tp
+        except Exception:
+            pass
+        time.sleep(90)
 
 def charger_polling_loop():
     global latest_telemetry, latest_scored_bins, latest_calibration, last_toll_sync_epoch
     nh19_poller.init_db()
-    cycle = 0
-    tata_cache = {}
-
-    nh19_poller.check_nhai_tis_daily()
-    last_toll_sync_epoch = time.time()
+    nh19_poller.seed_last_known_caches()
+    threading.Thread(target=tatapower_bg_loop, daemon=True).start()
+    last_toll_sync_epoch = time.time() - TOLL_SYNC_INTERVAL_SECONDS
 
     while True:
         try:
             now = time.time()
             if now - last_toll_sync_epoch >= TOLL_SYNC_INTERVAL_SECONDS:
-                logging.info("Running scheduled 24-hour NHAI TIS toll plaza check...")
-                nh19_poller.check_nhai_tis_daily()
+                threading.Thread(target=nh19_poller.check_nhai_tis_daily, daemon=True).start()
                 last_toll_sync_epoch = now
 
-            if cycle % 2 == 0 or not tata_cache:
-                tata_cache = nh19_poller.fetch_tatapower_batch()
+            with tata_lock:
+                tp_snap = dict(tata_cache_shared)
 
-            res = nh19_poller.poll_once(stations_master, tata_cache=tata_cache, poll_chargezone=(cycle % 4 == 0))
+            res = nh19_poller.poll_once(stations_master, tata_cache=tp_snap, poll_chargezone=True)
             enriched_res, bins, calib = enrich_payload(res)
             with state_lock:
                 latest_telemetry = enriched_res
@@ -100,7 +136,6 @@ def charger_polling_loop():
                 f"Stations: {m['total_stations']} | Guns: {m['total_guns']} | "
                 f"Charging: {m['active_charging']} | Available: {m['available_guns']} | Faulted: {m['faulted_guns']}"
             )
-            cycle += 1
         except Exception as e:
             logging.error(f"Telemetry loop error: {e}")
 
