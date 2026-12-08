@@ -45,6 +45,7 @@ SSL_CTX.verify_mode = ssl.CERT_NONE
 CZ_API_KEY = "pk_live_3f9aB2cD4eF5gH6iJ7kL8mN9oP0qR1sT"
 CZ_BASELINE_FILE = os.path.join(BASE_DIR, "data", "cz_baseline_cache.json")
 JIO_BASELINE_FILE = os.path.join(BASE_DIR, "data", "jiobp_baseline_cache.json")
+TP_BASELINE_FILE = os.path.join(BASE_DIR, "data", "tp_baseline_cache.json")
 JIO_TOKEN_FILE = os.path.join(BASE_DIR, "data", "jiobp_token.json")
 JIO_MODELS_FILE = os.path.join(BASE_DIR, "data", "jiobp_models_cache.json")
 
@@ -247,7 +248,7 @@ def fetch_jiobp_station(loc_id, token):
 
 def seed_last_known_caches():
     """Pre-warms ChargeZone & Statiq hardware layouts on cold boot so stations never flash empty."""
-    for base_path, def_tar in [(CZ_BASELINE_FILE, 22.0), (JIO_BASELINE_FILE, 22.5)]:
+    for base_path, def_tar in [(CZ_BASELINE_FILE, 22.0), (JIO_BASELINE_FILE, 22.5), (TP_BASELINE_FILE, 22.0)]:
         if os.path.exists(base_path):
             try:
                 with open(base_path, "r", encoding="utf-8") as f:
@@ -714,7 +715,13 @@ def fetch_chargezone_station(cpo_id, token):
 
 def fetch_tatapower_batch():
     url = f"https://ezcharge.tatapower.com/HobsIntegration/syncRequestHandler?transid={uuid.uuid4()}&service=GET_CHARGING_STATIONS_ALL"
-    headers = {"Content-Type": "application/json", "Authorization": "Basic NDUzNDY5VFBMOnNhZG1wd2Q=", "User-Agent": "Mozilla/5.0"}
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Encoding": "gzip",
+        "Authorization": "Basic NDUzNDY5VFBMOnNhZG1wd2Q=",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+    }
     payload = {
         "userid": "", "latitude": "", "longitude": "",
         "profileid": "PUBLIC", "profileType": "PUBLIC",
@@ -723,8 +730,11 @@ def fetch_tatapower_batch():
     res_map = {}
     try:
         req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers)
-        with urllib.request.urlopen(req, timeout=30, context=SSL_CTX) as res:
-            for s in json.loads(res.read().decode("utf-8")).get("chargingStations", []):
+        with urllib.request.urlopen(req, timeout=35, context=SSL_CTX) as res:
+            raw = res.read()
+            if res.headers.get("Content-Encoding") == "gzip":
+                raw = gzip.decompress(raw)
+            for s in json.loads(raw.decode("utf-8")).get("chargingStations", []):
                 code = str(s.get("station_code") or s.get("id") or "")
                 if code:
                     res_map[code] = s
