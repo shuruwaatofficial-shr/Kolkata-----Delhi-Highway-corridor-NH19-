@@ -399,7 +399,7 @@
       <button class="chip-btn" id="chip-dc-only" onclick="toggleDcOnly()">DC Fast Only</button>
       <button class="chip-btn active" id="chip-gaps" onclick="toggleLayer('gaps')">DC Voids</button>
       <button class="chip-btn" id="chip-score-map" onclick="toggleScoreLayer()">Score Heat</button>
-      <button class="chip-btn active-amber" id="chip-recs" onclick="toggleLayer('recs')">Targets (4)</button>
+      <button class="chip-btn active-amber" id="chip-recs" onclick="toggleLayer('recs')"><span id="chip-recs-label">Targets (...)</span></button>
 
       <div class="tb-sep"></div>
 
@@ -589,10 +589,10 @@
         </div>
       </div>
 
-      <div style="font-size:10.5px;font-weight:600;color:var(--accent-amber);margin-bottom:6px;">VERIFIED TOP 4 DEPLOYMENT TARGETS</div>
+      <div style="font-size:10.5px;font-weight:600;color:var(--accent-amber);margin-bottom:6px;" id="recs-heading">LIVE 30KM-GATED DEPLOYMENT TARGETS</div>
       <div id="recs-list" style="margin-bottom:12px;"></div>
 
-      <div style="font-size:10.5px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">TOP SCORED 10-KM CORRIDOR SEGMENTS</div>
+      <div style="font-size:10.5px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">TOP QUALIFIED 5-KM SEGMENTS (&gt;=30 KM WORKING DC VOID)</div>
       <div id="scored-top-list"></div>
     </div>
 
@@ -729,6 +729,10 @@
           corridorData = newData;
           updateHeaderLabels();
           renderChargerMarkers();
+          renderGapZones();
+          renderRecommendationMarkers();
+          recomputeScoresLive();
+          renderBottomMilestoneRibbon();
           recomputeStudioAnalytics();
           renderChargersList(document.getElementById('charger-search').value || '', document.getElementById('station-type-filter').value || 'ALL');
         }
@@ -747,8 +751,13 @@
 
     function updateHeaderLabels() {
       const cnt = (corridorData.charging_stations || []).length;
+      const recsCnt = (corridorData.recommended_sites || []).length;
       document.getElementById('chip-stations-label').innerText = `Stations (${cnt})`;
       document.getElementById('tab-stations-label').innerText = `Stations (${cnt})`;
+      const recLbl = document.getElementById('chip-recs-label');
+      if (recLbl) recLbl.innerText = `Targets (${recsCnt})`;
+      const recHd = document.getElementById('recs-heading');
+      if (recHd) recHd.innerText = recsCnt ? `LIVE TOP ${recsCnt} DEPLOYMENT TARGETS (>=30 KM VOID)` : 'LIVE DEPLOYMENT TARGETS (>=30 KM GATE)';
       document.getElementById('legend-stations-count').innerText = cnt;
       const rs = document.getElementById('route-charger-search');
       if (rs) rs.placeholder = `Search ${cnt} chargers, CPO, city, KM...`;
@@ -791,19 +800,14 @@
       if (layers.gapZones) map.removeLayer(layers.gapZones);
       layers.gapZones = L.layerGroup();
       if (layerVisibility.gaps) layers.gapZones.addTo(map);
-      const windows = [
-        { rank: 1, minKm: 1066.2, maxKm: 1176.7, color: '#e05252', badge: '110.5 KM DC VOID' },
-        { rank: 2, minKm: 470.9, maxKm: 573.4, color: '#e05252', badge: '102.5 KM DC VOID' },
-        { rank: 3, minKm: 342.5, maxKm: 435.0, color: '#e5a93b', badge: '92.5 KM DC VOID' },
-        { rank: 4, minKm: 1201.7, maxKm: 1283.8, color: '#e5a93b', badge: '82.1 KM PURE VOID' }
-      ];
-      windows.forEach(w => {
-        const rec = (corridorData.recommended_sites || []).find(r => r.rank === w.rank);
-        if (!rec) return;
-        const coords = corridorData.route_waypoints.filter(wp => wp.km >= w.minKm && wp.km <= w.maxKm).map(wp => [wp.lat, wp.lng]);
+      (corridorData.recommended_sites || []).forEach(rec => {
+        const minKm = rec.gap_start_km != null ? rec.gap_start_km : Math.max(18, rec.chainage_km - (rec.nearest_working_50kw_km || 30));
+        const maxKm = rec.gap_end_km != null ? rec.gap_end_km : Math.min(1458, rec.chainage_km + (rec.nearest_working_50kw_km || 30));
+        const col = rec.gap_distance_km >= 75 ? '#e05252' : '#e5a93b';
+        const coords = corridorData.route_waypoints.filter(wp => wp.km >= minKm && wp.km <= maxKm).map(wp => [wp.lat, wp.lng]);
         if (coords.length > 1) {
-          L.polyline(coords, { color: w.color, weight: 4.5, opacity: 0.88, dashArray: '8,8' }).addTo(layers.gapZones)
-            .bindPopup(`<div style="font-size:10px;font-weight:600;color:${w.color};margin-bottom:3px;">${w.badge}</div><div style="font-size:12.5px;font-weight:600;margin-bottom:4px;">${rec.title}</div><div style="font-size:11px;color:var(--text-secondary);">${rec.adjacent_chargers}</div>`);
+          L.polyline(coords, { color: col, weight: 4.5, opacity: 0.88, dashArray: '8,8' }).addTo(layers.gapZones)
+            .bindPopup(`<div style="font-size:10px;font-weight:600;color:${col};margin-bottom:3px;">${rec.gap_distance_km} KM WORKING DC VOID</div><div style="font-size:12.5px;font-weight:600;margin-bottom:4px;">${rec.title}</div><div style="font-size:11px;color:var(--text-secondary);">${rec.adjacent_chargers}</div>`);
         }
       });
     }
@@ -826,7 +830,7 @@
       const wSum = Math.max(1, wt + wv + wf + wr + wj + wa);
       bins.forEach(b => {
         const s = b.subscores;
-        b.live_score = Math.round(((wt * s.traffic + wv * s.dc_void + wf * s.fault_deficit + wr * s.depletion_ring + wj * s.junction + wa * s.dwell_anchor) / wSum) * 10) / 10;
+        b.live_score = Math.round(((wt * s.traffic + wv * s.dc_void + wf * s.fault_deficit + wr * s.depletion_ring + wj * s.junction + wa * s.dwell_anchor) / wSum) * 100) / 100;
       });
       return bins;
     }
@@ -836,10 +840,12 @@
       layers.scoreBins = L.layerGroup();
       if (layerVisibility.scoreBins) layers.scoreBins.addTo(map);
       computeDynamicBinScores().forEach(b => {
-        const col = getScoreColor(b.live_score);
-        const m = L.circleMarker([b.lat, b.lng], { radius: b.live_score >= 70 ? 8 : 5, color: '#050608', weight: 1, fillColor: col, fillOpacity: 0.85 }).addTo(layers.scoreBins);
+        const qual = b.qualified !== false && (b.nearest_working_50kw_km || 0) >= 30.0;
+        const col = qual ? getScoreColor(b.live_score) : '#475569';
+        const m = L.circleMarker([b.lat, b.lng], { radius: qual && b.live_score >= 70 ? 7 : 4, color: '#050608', weight: 1, fillColor: col, fillOpacity: qual ? 0.85 : 0.35 }).addTo(layers.scoreBins);
         const s = b.subscores;
-        m.bindPopup(`<div style="font-size:10px;font-weight:600;color:${col};">SCORE ${b.live_score} / 100</div><div style="font-size:12.5px;font-weight:600;margin:2px 0 4px;">NH 19 KM ${b.km}</div><table class="spec-tbl"><tr><td>Daily Traffic</td><td>${b.daily_cars.toLocaleString()} / d</td></tr><tr><td>Working &gt;=50kW Void</td><td>${b.nearest_working_50kw_km} km</td></tr><tr><td>Nearby Fault Rate</td><td>${b.nearby_fault_pct}%</td></tr><tr><td>Traffic / Void / Ring</td><td>${s.traffic} / ${s.dc_void} / ${s.depletion_ring}</td></tr></table>`);
+        const gateNote = qual ? `<span style="color:var(--accent-emerald);">QUALIFIED (>=30km void)</span>` : `<span style="color:var(--text-tertiary);">EXCLUDED (working >=50kW hub at ${b.nearest_working_50kw_km} km)</span>`;
+        m.bindPopup(`<div style="font-size:10px;font-weight:600;color:${col};">SCORE ${b.live_score} / 100</div><div style="font-size:12.5px;font-weight:600;margin:2px 0 4px;">NH 19 KM ${b.km}</div><div style="font-size:10px;margin-bottom:4px;">${gateNote}</div><table class="spec-tbl"><tr><td>Daily Traffic</td><td>${b.daily_cars.toLocaleString()} / d</td></tr><tr><td>Working &gt;=50kW Void</td><td>${b.nearest_working_50kw_km} km</td></tr><tr><td>Nearby Fault Rate</td><td>${b.nearby_fault_pct}%</td></tr><tr><td>Traffic / Void / Ring</td><td>${s.traffic} / ${s.dc_void} / ${s.depletion_ring}</td></tr></table>`);
       });
     }
 
@@ -865,19 +871,25 @@
       ids.forEach(([, l], idx) => document.getElementById(l).innerText = `${Math.round((vals[idx] / sum) * 100)}%`);
       renderScoreBinsLayer();
       const allBins = corridorData.scored_corridor_bins || [];
-      const sorted = [...allBins].sort((a, b) => b.live_score - a.live_score).slice(0, 6);
-      document.getElementById('scored-top-list').innerHTML = sorted.map((b, i) => `
-        <div class="list-row" onclick="map.flyTo([${b.lat},${b.lng}],12)" style="border-left:2px solid ${getScoreColor(b.live_score)};">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div>
-              <div style="font-size:11.5px;font-weight:600;">#${i+1} • NH 19 KM ${b.km}</div>
-              <div style="font-size:10px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;">${b.daily_cars.toLocaleString()} cars/d • ${b.nearest_working_50kw_km}km void • ${b.nearby_fault_pct}% flt</div>
+      const qualifiedBins = allBins.filter(b => b.qualified !== false && (b.nearest_working_50kw_km || 0) >= 30.0);
+      const sorted = [...qualifiedBins].sort((a, b) => b.live_score - a.live_score).slice(0, 6);
+      const el = document.getElementById('scored-top-list');
+      if (!sorted.length) {
+        el.innerHTML = `<div style="border:1px solid rgba(52,211,153,0.3);background:rgba(52,211,153,0.06);border-radius:5px;padding:10px;color:var(--accent-emerald);font-size:11.5px;font-weight:600;">Not good stretch to install chargers currently!!<div style="font-size:10px;color:var(--text-secondary);font-weight:400;margin-top:3px;">All highway segments have a working &gt;=50 kW DC charger within 30 km.</div></div>`;
+      } else {
+        el.innerHTML = sorted.map((b, i) => `
+          <div class="list-row" onclick="map.flyTo([${b.lat},${b.lng}],12)" style="border-left:2px solid ${getScoreColor(b.live_score)};">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:11.5px;font-weight:600;">#${i+1} • NH 19 KM ${b.km}</div>
+                <div style="font-size:10px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;">${b.daily_cars.toLocaleString()} cars/d • ${b.nearest_working_50kw_km}km void • ${b.nearby_fault_pct}% flt</div>
+              </div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:${getScoreColor(b.live_score)};">${b.live_score}</div>
             </div>
-            <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:${getScoreColor(b.live_score)};">${b.live_score}</div>
-          </div>
-          ${explainSegmentRank(b, i, allBins.length)}
-        </div>`).join('');
-      if (corridorData.recommended_sites) renderRecommendationsList();
+            ${explainSegmentRank(b, i, qualifiedBins.length)}
+          </div>`).join('');
+      }
+      renderRecommendationsList();
     }
 
     function resetScoringWeights() {
@@ -1460,8 +1472,34 @@
       const spanPts = [kmStart, ...midKms, kmEnd];
       let maxDcGap = 0;
       for (let i = 0; i < spanPts.length - 1; i++) maxDcGap = Math.max(maxDcGap, spanPts[i+1] - spanPts[i]);
-      const bins = (corridorData.scored_corridor_bins || []).filter(b => b.km >= kmStart && b.km <= kmEnd).sort((a,b) => (b.live_score||b.total_score) - (a.live_score||a.total_score));
+      const bins = (corridorData.scored_corridor_bins || [])
+        .filter(b => b.km >= kmStart && b.km <= kmEnd && b.qualified !== false && (b.nearest_working_50kw_km || 0) >= 30.0)
+        .sort((a,b) => (b.live_score||b.total_score) - (a.live_score||a.total_score));
       renderStretchReport(inStretch, roadKm, straightKm, kmStart, kmEnd, Math.round(maxDcGap * 10) / 10, bins[0], lblA, lblB);
+    }
+
+    function buildHostPremisesHtml(hosts) {
+      if (!hosts || !hosts.length) return `<div style="font-size:10px;color:var(--text-tertiary);margin-top:4px;">No highway hotel/dhaba premises indexed within 15 km.</div>`;
+      return `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border-hairline);">
+        <div style="font-size:9.5px;font-weight:700;color:var(--accent-teal);letter-spacing:0.3px;margin-bottom:4px;">NEAREST PARTNER PREMISES (INSTALL AT HOTEL / DHABA / PUMP)</div>
+        ${hosts.slice(0, 4).map(h => `
+          <div onclick="event.stopPropagation();map.flyTo([${h.lat},${h.lng}],15);" style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 6px;margin-bottom:3px;border-radius:4px;background:rgba(45,212,191,0.06);border:1px solid rgba(45,212,191,0.18);cursor:pointer;">
+            <div style="min-width:0;">
+              <div style="font-size:10.5px;font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${h.name}</div>
+              <div style="font-size:9px;color:var(--text-secondary);">${h.category} • KM ${h.chainage_km} (${h.dist_to_nh19_km} km off NH 19)</div>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--accent-teal);white-space:nowrap;">${h.dist_from_target_km} km</span>
+          </div>`).join('')}
+      </div>`;
+    }
+
+    async function loadStretchHostVenues(km) {
+      const el = document.getElementById('stretch-host-venues');
+      if (!el) return;
+      try {
+        const res = await (await fetch(`/api/host_venues?km=${km}&radius=15`)).json();
+        el.innerHTML = buildHostPremisesHtml(res.venues || []);
+      } catch (e) {}
     }
 
     function renderStretchReport(stns, roadKm, straightKm, kmA, kmB, maxDcGap, bestBin, lblA = null, lblB = null) {
@@ -1483,10 +1521,11 @@
       </div>` : '';
 
       const bestBlock = bestBin ? `<div class="list-row" onclick="map.flyTo([${bestBin.lat},${bestBin.lng}],13)" style="border-left:2px solid var(--accent-amber);margin-bottom:9px;">
-        <div style="font-size:10px;font-weight:600;color:var(--accent-amber);">OPTIMAL SITE IN STRETCH</div>
+        <div style="font-size:10px;font-weight:600;color:var(--accent-amber);">OPTIMAL SITE IN STRETCH (&gt;=30 KM VOID)</div>
         <div style="font-size:12.5px;font-weight:600;margin:2px 0;">NH 19 KM ${bestBin.km} — Score ${bestBin.live_score || bestBin.total_score} / 100</div>
         <div style="font-size:10.5px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;">${bestBin.daily_cars.toLocaleString()} cars/d • ${bestBin.nearest_working_50kw_km}km DC void • ${bestBin.nearby_fault_pct}% flt</div>
-      </div>` : '';
+        <div id="stretch-host-venues" style="margin-top:4px;font-size:10px;color:var(--text-tertiary);">Finding nearest hotels/dhabas...</div>
+      </div>` : `<div style="border:1px solid rgba(52,211,153,0.3);background:rgba(52,211,153,0.06);border-radius:5px;padding:9px 10px;margin-bottom:9px;color:var(--accent-emerald);font-size:11.5px;font-weight:600;">Not good stretch to install chargers currently!!<div style="font-size:10px;color:var(--text-secondary);font-weight:400;margin-top:2px;">A working &gt;=50 kW DC hub already exists within 30 km across this stretch.</div></div>`;
 
       document.getElementById('stretch-report-body').innerHTML = `${endpointsRow}${distBlock}${bestBlock}
         <div class="metric-block" style="margin-bottom:10px;">
@@ -1499,6 +1538,7 @@
         </div>
         <div style="font-size:10.5px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">STATIONS IN SELECTION (${stns.length})</div>
         ${stns.slice(0, 35).map(s => `<div class="list-row" onclick="map.flyTo([${s.lat},${s.lng}],14)" style="display:flex;justify-content:space-between;font-size:11px;padding:6px 8px;"><span><strong>KM ${s.chainage_km}</strong> • ${s.name.slice(0,26)} (${s.cpo})</span><span style="font-family:'JetBrains Mono',monospace;color:var(--accent-emerald);">₹${Math.round(s.est_rev_per_day_inr||0)}/d</span></div>`).join('')}`;
+      if (bestBin) loadStretchHostVenues(bestBin.km);
     }
 
     function getNearestBinForTarget(km) {
@@ -1509,11 +1549,11 @@
 
     function buildTargetReasonHtml(rec) {
       const bin = getNearestBinForTarget(rec.chainage_km);
-      const binScore = bin ? (bin.live_score || bin.total_score) : null;
-      const allRanked = [...(corridorData.scored_corridor_bins || [])].sort((a,b) => (b.live_score||b.total_score) - (a.live_score||a.total_score));
+      const binScore = rec.score != null ? rec.score : (bin ? (bin.live_score || bin.total_score) : null);
+      const allRanked = [...(corridorData.scored_corridor_bins || [])].filter(b => b.qualified !== false).sort((a,b) => (b.live_score||b.total_score) - (a.live_score||a.total_score));
       const corRank = bin ? (allRanked.findIndex(x => x.km === bin.km) + 1) : null;
       return `<div class="reason-box">
-        <div class="reason-head" style="color:var(--accent-amber);">WHY PRIORITY #${rec.rank} IN ENTIRE 1,497 KM CORRIDOR${binScore ? ` • SCORE ${binScore}/100` : ''}${corRank > 0 ? ` (#${corRank} SEGMENT)` : ''}</div>
+        <div class="reason-head" style="color:var(--accent-amber);">WHY PRIORITY #${rec.rank} (LIVE 30KM-GATED RANK)${binScore ? ` • SCORE ${binScore}/100` : ''}${corRank > 0 ? ` (#${corRank} SEGMENT)` : ''}</div>
         <div class="reason-pt"><strong>1. Fast-DC Vacuum:</strong> ${rec.adjacent_chargers}</div>
         <div class="reason-pt"><strong>2. Corridor Demand:</strong> ${rec.daily_highway_cars.toLocaleString()} daily NHAI vehicles • Est. ${rec.projected_ev_footfall_daily}.</div>
         <div class="reason-pt"><strong>3. Why Best Spot:</strong> ${rec.why_install_here}</div>
@@ -1521,6 +1561,7 @@
           <span class="reason-pill" style="color:var(--accent-emerald);border-color:rgba(52,211,153,0.3);">${rec.estimated_monthly_revenue_inr}/mo</span>
           <span class="reason-pill">${rec.recommended_hardware}</span>
         </div>
+        ${buildHostPremisesHtml(rec.host_premises)}
       </div>`;
     }
 
@@ -1532,12 +1573,18 @@
         const icon = L.divIcon({ className: '', html: `<div style="width:22px;height:22px;border-radius:4px;background:#e5a93b;border:1.5px solid #050608;color:#050608;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;">T${rec.rank}</div>`, iconSize: [22, 22], iconAnchor: [11, 11] });
         const m = L.marker([rec.lat, rec.lng], { icon }).addTo(layers.recs);
         markersMap['rec_' + rec.rank] = m;
-        m.bindPopup(`<div style="max-height:340px;overflow-y:auto;"><div style="font-size:10px;font-weight:700;color:var(--accent-amber);">PRIORITY TARGET #${rec.rank} • ${rec.gap_severity}</div><div style="font-size:12.5px;font-weight:600;margin:2px 0 4px;">${rec.title}</div><table class="spec-tbl"><tr><td>Working DC Void</td><td style="color:var(--accent-coral);">${rec.gap_distance_km} km</td></tr><tr><td>Daily Traffic</td><td>${rec.daily_highway_cars.toLocaleString()} cars</td></tr><tr><td>Est. Monthly Rev</td><td style="color:var(--accent-emerald);">${rec.estimated_monthly_revenue_inr}</td></tr></table>${buildTargetReasonHtml(rec)}</div>`);
+        m.bindPopup(`<div style="max-height:360px;overflow-y:auto;"><div style="font-size:10px;font-weight:700;color:var(--accent-amber);">PRIORITY TARGET #${rec.rank} • ${rec.gap_severity}</div><div style="font-size:12.5px;font-weight:600;margin:2px 0 4px;">${rec.title}</div><table class="spec-tbl"><tr><td>Working DC Void</td><td style="color:var(--accent-coral);">${rec.gap_distance_km} km</td></tr><tr><td>Nearest Working Hub</td><td>${rec.nearest_working_50kw_km || '-'} km</td></tr><tr><td>Daily Traffic</td><td>${rec.daily_highway_cars.toLocaleString()} cars</td></tr><tr><td>Est. Monthly Rev</td><td style="color:var(--accent-emerald);">${rec.estimated_monthly_revenue_inr}</td></tr></table>${buildTargetReasonHtml(rec)}</div>`);
       });
     }
 
     function renderRecommendationsList() {
-      document.getElementById('recs-list').innerHTML = (corridorData.recommended_sites || []).map(rec => `
+      const recs = corridorData.recommended_sites || [];
+      const el = document.getElementById('recs-list');
+      if (!recs.length) {
+        el.innerHTML = `<div style="border:1px solid rgba(52,211,153,0.3);background:rgba(52,211,153,0.06);border-radius:5px;padding:12px;color:var(--accent-emerald);font-size:12px;font-weight:600;">Not good stretch to install chargers currently!!<div style="font-size:10.5px;color:var(--text-secondary);font-weight:400;margin-top:4px;">No highway stretch currently lacks a working &gt;=50 kW DC hub for 30+ km.</div></div>`;
+        return;
+      }
+      el.innerHTML = recs.map(rec => `
         <div class="list-row" onclick="map.flyTo([${rec.lat},${rec.lng}],12);if(markersMap['rec_${rec.rank}'])markersMap['rec_${rec.rank}'].openPopup();" style="border-left:2px solid var(--accent-amber);">
           <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:11.5px;">${rec.title}</strong><span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--accent-amber);font-weight:700;white-space:nowrap;margin-left:6px;">RANK #${rec.rank}</span></div>
           <div style="font-size:10px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;margin:3px 0;">${rec.gap_distance_km} km void • ${rec.daily_highway_cars.toLocaleString()} cars/d • ${rec.location_desc}</div>
@@ -1547,14 +1594,16 @@
 
     function renderBottomMilestoneRibbon() {
       const container = document.getElementById('ribbon-nodes-container');
+      container.innerHTML = '';
       const totalKm = (corridorData.corridor && corridorData.corridor.total_length_km) || 1497;
       const milestones = [
         { km: 20, label: 'Dankuni', type: 'toll', id: 'T01' }, { km: 188, label: 'Durgapur', type: 'toll', id: 'T03' },
-        { km: 389, label: 'Bagodar [T3]', type: 'rec', rank: 3 }, { km: 522, label: 'Sherghati [T2]', type: 'rec', rank: 2 },
         { km: 697, label: 'Varanasi', type: 'toll', id: 'T10' }, { km: 840, label: 'Prayagraj', type: 'toll', id: 'T12' },
-        { km: 1018, label: 'Kanpur', type: 'toll', id: 'T14' }, { km: 1122, label: 'Auraiya [T1]', type: 'rec', rank: 1 },
-        { km: 1243, label: 'Etawah [T4]', type: 'rec', rank: 4 }, { km: 1497, label: 'Delhi', type: 'toll', id: 'T19' }
+        { km: 1018, label: 'Kanpur', type: 'toll', id: 'T14' }, { km: 1497, label: 'Delhi', type: 'toll', id: 'T19' }
       ];
+      (corridorData.recommended_sites || []).forEach(r => {
+        milestones.push({ km: r.chainage_km, label: `KM ${Math.round(r.chainage_km)} [T${r.rank}]`, type: 'rec', rank: r.rank });
+      });
       milestones.forEach(m => {
         const node = document.createElement('div');
         node.className = `track-node ${m.type}`;

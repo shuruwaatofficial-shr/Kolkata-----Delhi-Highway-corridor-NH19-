@@ -24,6 +24,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CORRIDOR_FILE = os.path.join(BASE_DIR, "data", "corridor.json")
 STATIONS_FILE = os.path.join(BASE_DIR, "data", "nh19_real_stations.json")
 TELEMETRY_FILE = os.path.join(BASE_DIR, "data", "live_telemetry.json")
+HOST_VENUES_FILE = os.path.join(BASE_DIR, "data", "nh19_host_venues.json")
 
 POLL_INTERVAL_SECONDS = 25
 TOLL_SYNC_INTERVAL_SECONDS = 86400  # 24 hours
@@ -34,28 +35,39 @@ state_lock = threading.Lock()
 corridor_base = {}
 latest_telemetry = {}
 latest_scored_bins = []
+latest_recommended_sites = []
 latest_calibration = {}
 stations_master = []
+host_venues_master = []
 last_toll_sync_epoch = 0.0
 
 def enrich_payload(telem):
-    """Applies station economics, 24h calibration check, and 0-100 corridor bin scores."""
+    """Applies station economics, 24h calibration check, 0-100 corridor scores, and live 30km-gated top targets."""
     tolls = corridor_base.get("toll_plazas", [])
     waypoints = corridor_base.get("route_waypoints", [])
     stns = telem.get("stations") or [dict(s) for s in stations_master]
     obs_stats = nh19_poller.get_24h_observed_stats()
     site_scorer.enrich_station_economics(stns, tolls, obs_stats)
     calib = site_scorer.evaluate_24h_calibration(stns, obs_stats)
-    bins = site_scorer.score_corridor_bins(stns, tolls, waypoints, step_km=10)
+    bins = site_scorer.score_corridor_bins(stns, tolls, waypoints, step_km=5, host_venues=host_venues_master)
+    recs = site_scorer.build_dynamic_recommended_sites(
+        stns, tolls, waypoints, bins, host_venues=host_venues_master
+    )
     telem["stations"] = stns
-    return telem, bins, calib
+    return telem, bins, recs, calib
 
 def load_initial_files():
-    global corridor_base, stations_master, latest_telemetry, latest_scored_bins, latest_calibration
+    global corridor_base, stations_master, host_venues_master, latest_telemetry, latest_scored_bins, latest_recommended_sites, latest_calibration
     with open(CORRIDOR_FILE, "r", encoding="utf-8") as f:
         corridor_base = json.load(f)
     with open(STATIONS_FILE, "r", encoding="utf-8") as f:
         stations_master = json.load(f).get("stations", [])
+    if os.path.exists(HOST_VENUES_FILE):
+        try:
+            with open(HOST_VENUES_FILE, "r", encoding="utf-8") as f:
+                host_venues_master = json.load(f).get("venues", [])
+        except Exception:
+            host_venues_master = []
     nh19_poller.seed_last_known_caches()
     if os.path.exists(TELEMETRY_FILE):
         try:
@@ -105,7 +117,7 @@ def load_initial_files():
             merged_stns.append(st_copy)
     telem["stations"] = merged_stns
 
-    latest_telemetry, latest_scored_bins, latest_calibration = enrich_payload(telem)
+    latest_telemetry, latest_scored_bins, latest_recommended_sites, latest_calibration = enrich_payload(telem)
 
 tata_cache_shared = {}
 tata_lock = threading.Lock()
@@ -123,7 +135,7 @@ def tatapower_bg_loop():
         time.sleep(90)
 
 def charger_polling_loop():
-    global latest_telemetry, latest_scored_bins, latest_calibration, last_toll_sync_epoch
+    global latest_telemetry, latest_scored_bins, latest_recommended_sites, latest_calibration, last_toll_sync_epoch
     nh19_poller.init_db()
     nh19_poller.prune_to_active_stations([s["station_id"] for s in stations_master])
     nh19_poller.seed_last_known_caches()
@@ -141,10 +153,11 @@ def charger_polling_loop():
                 tp_snap = dict(tata_cache_shared)
 
             res = nh19_poller.poll_once(stations_master, tata_cache=tp_snap, poll_chargezone=True)
-            enriched_res, bins, calib = enrich_payload(res)
+            enriched_res, bins, recs, calib = enrich_payload(res)
             with state_lock:
                 latest_telemetry = enriched_res
                 latest_scored_bins = bins
+                latest_recommended_sites = recs
                 latest_calibration = calib
 
             m = enriched_res["metrics"]
@@ -177,12 +190,14 @@ class CorridorHTTPHandler(SimpleHTTPRequestHandler):
                 payload = dict(corridor_base)
                 telem = dict(latest_telemetry) if latest_telemetry else {}
                 bins = list(latest_scored_bins)
+                recs = list(latest_recommended_sites)
                 calib = dict(latest_calibration)
             payload["charging_stations"] = telem.get("stations", stations_master)
             payload["telemetry_metrics"] = telem.get("metrics", {})
             payload["active_sessions"] = telem.get("active_sessions", [])
             payload["recent_completed_sessions"] = telem.get("recent_completed_sessions", [])
             payload["scored_corridor_bins"] = bins
+            payload["recommended_sites"] = recs
             payload["revenue_calibration"] = calib
             payload["sync_metadata"] = {
                 "charger_poll_cadence": f"Live every {POLL_INTERVAL_SECONDS}s",
@@ -230,7 +245,29 @@ class CorridorHTTPHandler(SimpleHTTPRequestHandler):
             return
 
         if path_only == "/api/recommendations":
-            self._serve_json(corridor_base.get("recommended_sites", []))
+            with state_lock:
+                recs = list(latest_recommended_sites)
+            self._serve_json(recs)
+            return
+
+        if path_only == "/api/host_venues":
+            qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            try:
+                km = float(qs.get("km", [0])[0])
+            except Exception:
+                km = 0.0
+            try:
+                radius = float(qs.get("radius", [15])[0])
+            except Exception:
+                radius = 15.0
+            with state_lock:
+                stns = latest_telemetry.get("stations", stations_master) if latest_telemetry else stations_master
+            wps = corridor_base.get("route_waypoints", [])
+            wp = min(wps, key=lambda w: abs(w["km"] - km)) if wps else {"lat": 0.0, "lng": 0.0}
+            venues = site_scorer.find_host_premises(
+                km, wp["lat"], wp["lng"], stns, host_venues=host_venues_master, radius_km=radius, limit=8
+            )
+            self._serve_json({"km": km, "radius_km": radius, "venues": venues})
             return
 
         if path_only == "/api/sync":
