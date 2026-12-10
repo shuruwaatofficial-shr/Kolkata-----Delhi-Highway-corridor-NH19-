@@ -125,6 +125,7 @@ def tatapower_bg_loop():
 def charger_polling_loop():
     global latest_telemetry, latest_scored_bins, latest_calibration, last_toll_sync_epoch
     nh19_poller.init_db()
+    nh19_poller.prune_to_active_stations([s["station_id"] for s in stations_master])
     nh19_poller.seed_last_known_caches()
     threading.Thread(target=tatapower_bg_loop, daemon=True).start()
     last_toll_sync_epoch = time.time() - TOLL_SYNC_INTERVAL_SECONDS

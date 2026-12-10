@@ -966,5 +966,27 @@
       "availableCount": 2,
       "totalCount": 2
     }
+  ],
+  "2173": [
+    {
+      "modelName": "CCS",
+      "opValue": "60KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
+  ],
+  "3490": [
+    {
+      "modelName": "16Amp Home Socket",
+      "opValue": "3.36KW",
+      "availableCount": 3,
+      "totalCount": 3
+    },
+    {
+      "modelName": "CCS",
+      "opValue": "59.84KW",
+      "availableCount": 2,
+      "totalCount": 2
+    }
   ]
 }

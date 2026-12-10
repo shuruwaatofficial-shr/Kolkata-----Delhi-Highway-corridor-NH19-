@@ -395,7 +395,7 @@
 
     <div class="toolbar-actions">
       <button class="chip-btn active" id="chip-tolls" onclick="toggleLayer('tolls')">Tolls (19)</button>
-      <button class="chip-btn active" id="chip-chargers" onclick="toggleLayer('chargers')"><span id="chip-stations-label">Stations (539)</span></button>
+      <button class="chip-btn active" id="chip-chargers" onclick="toggleLayer('chargers')"><span id="chip-stations-label">Stations (...)</span></button>
       <button class="chip-btn" id="chip-dc-only" onclick="toggleDcOnly()">DC Fast Only</button>
       <button class="chip-btn active" id="chip-gaps" onclick="toggleLayer('gaps')">DC Voids</button>
       <button class="chip-btn" id="chip-score-map" onclick="toggleScoreLayer()">Score Heat</button>
@@ -449,7 +449,7 @@
     </div>
     <div class="rail-body">
       <div class="scope-strip" id="scope-banner">
-        <span id="scope-text">ALL NH 19 (539 STNS)</span>
+        <span id="scope-text">HIGHWAY ONLY (<=1KM)</span>
         <button class="reset-sm" id="clear-scope-btn" onclick="clearAllFilters()" style="display: none;">Reset</button>
       </div>
 
@@ -535,7 +535,7 @@
     <div class="route-search-wrap" id="route-search-wrap">
       <div class="route-search-box">
         <svg class="ico" style="color:var(--text-tertiary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input type="text" id="route-charger-search" placeholder="Search 539 chargers, CPO, city, KM..."
+        <input type="text" id="route-charger-search" placeholder="Search highway chargers, CPO, KM..."
                oninput="onRouteSearchInput(this.value)" onfocus="onRouteSearchInput(this.value)"
                onkeydown="if(event.key==='Enter'){applyRouteSearchToMap(this.value);} else if(event.key==='Escape'){closeRouteSearchDrop();}">
         <button class="icon-btn" id="route-search-clear" onclick="clearRouteSearch()" style="display:none;width:18px;height:18px;" title="Clear search">
@@ -652,7 +652,7 @@
       <div>NH 19 LINEAR AXIS <span style="color:var(--text-primary);" id="ribbon-km-span">(0 km Kolkata — 1,497 km New Delhi)</span></div>
       <div class="legend-cluster">
         <span class="legend-key"><span class="dot-k" style="background:var(--accent-cyan);"></span> NHAI Toll</span>
-        <span class="legend-key"><span class="dot-k" style="background:var(--accent-emerald);"></span> <span id="legend-stations-count">539</span> Stations</span>
+        <span class="legend-key"><span class="dot-k" style="background:var(--accent-emerald);"></span> <span id="legend-stations-count">--</span> Highway Stations</span>
         <span class="legend-key"><span class="dot-k" style="background:var(--accent-coral);"></span> >=50kW DC Void</span>
         <span class="legend-key"><span class="dot-k" style="background:var(--accent-amber);"></span> Priority Target</span>
       </div>
@@ -1176,7 +1176,7 @@
 
       const hasAny = !!(spatialPolygon || activeSpeedFilter || activeCpoFilter || activeRevFilter || showDcFastOnly || activeSearchFilter);
       document.getElementById('scope-banner').classList.toggle('filtered', hasAny);
-      document.getElementById('scope-text').innerText = spatialPolygon ? `SELECTED AREA (${totalStns} STNS)` : activeSearchFilter ? `SEARCH "${activeSearchFilter.toUpperCase()}" (${totalStns})` : hasAny ? `FILTERED (${totalStns} STNS)` : `ALL NH 19 (${totalStns} STNS)`;
+      document.getElementById('scope-text').innerText = spatialPolygon ? `SELECTED AREA (${totalStns} STNS)` : activeSearchFilter ? `SEARCH "${activeSearchFilter.toUpperCase()}" (${totalStns})` : hasAny ? `FILTERED (${totalStns} STNS)` : `HIGHWAY ONLY (${totalStns} STNS • <=1KM)`;
       document.getElementById('clear-scope-btn').style.display = hasAny ? 'inline-block' : 'none';
 
       renderBars('chart-speed-bars', speedCounts, activeSpeedFilter, '#e5a93b', k => { activeSpeedFilter = (activeSpeedFilter === k) ? null : k; applyFilters(); });

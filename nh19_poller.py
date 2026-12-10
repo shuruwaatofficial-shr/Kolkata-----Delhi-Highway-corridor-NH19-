@@ -364,6 +364,22 @@ def reset_sessions_db():
     conn.commit()
     conn.close()
 
+def prune_to_active_stations(valid_station_ids):
+    """Removes any city/off-highway stations from SQLite so 24h totals measure pure highway usage only."""
+    init_db()
+    valid = set(str(x) for x in valid_station_ids)
+    if not valid:
+        return
+    conn = sqlite3.connect(DB_PATH, timeout=15.0)
+    cur = conn.cursor()
+    placeholders = ",".join("?" for _ in valid)
+    args = tuple(valid)
+    cur.execute(f"DELETE FROM port_state WHERE station_id NOT IN ({placeholders});", args)
+    cur.execute(f"DELETE FROM active_sessions WHERE station_id NOT IN ({placeholders});", args)
+    cur.execute(f"DELETE FROM completed_sessions WHERE station_id NOT IN ({placeholders});", args)
+    conn.commit()
+    conn.close()
+
 def _parse_iso_ts(iso_str):
     try:
         return datetime.datetime.fromisoformat(iso_str).timestamp()

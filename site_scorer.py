@@ -178,7 +178,7 @@ def score_corridor_bins(stations, toll_plazas, waypoints, step_km=10):
     if not waypoints:
         return []
 
-    total_km = waypoints[-1]["km"]
+    total_km = min(1458.0, waypoints[-1]["km"])
     working_50_kms = sorted([
         s["chainage_km"] for s in stations
         if any((not c.get("is_ac")) and c.get("power_kw", 0) >= 50.0 and c.get("status") in ("AVAILABLE", "CHARGING")
@@ -187,8 +187,8 @@ def score_corridor_bins(stations, toll_plazas, waypoints, step_km=10):
 
     bins = []
     wp_idx = 0
-    km = 5.0
-    while km < total_km:
+    km = 25.0
+    while km <= total_km:
         while wp_idx < len(waypoints) - 1 and waypoints[wp_idx]["km"] < km:
             wp_idx += 1
         wp = waypoints[wp_idx]

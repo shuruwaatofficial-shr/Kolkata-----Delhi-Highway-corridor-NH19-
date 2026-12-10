@@ -24,14 +24,12 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CORRIDOR_FILE = os.path.join(BASE_DIR, "data", "corridor.json")
 STATIONS_OUT = os.path.join(BASE_DIR, "data", "nh19_real_stations.json")
 
-CORRIDOR_RADIUS_KM = 5.0
-HIGHWAY_CORRIDOR_RADIUS_KM = 10.0
-PINNED_CITY_STATIQ_IDS = {16260, 18616}
+CORRIDOR_RADIUS_KM = 1.0
+MIN_HIGHWAY_KM = 18.0
+MAX_HIGHWAY_KM = 1458.0
 
 def within_corridor_bounds(dist_km, chainage_km):
-    if 25.0 <= chainage_km <= 1455.0:
-        return dist_km <= HIGHWAY_CORRIDOR_RADIUS_KM
-    return dist_km <= CORRIDOR_RADIUS_KM
+    return (MIN_HIGHWAY_KM <= chainage_km <= MAX_HIGHWAY_KM) and (dist_km <= CORRIDOR_RADIUS_KM)
 
 SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
@@ -121,12 +119,10 @@ def infer_brand_from_statiq(name, pin_url):
     return "Statiq"
 
 def discover_statiq(waypoints):
-    print("[1/4] Scanning Statiq + Roamed Partners (BPCL, HPCL, GLIDA, ChargET, goEgo) along NH 19 + Salt Lake Sector V...")
+    print("[1/4] Scanning Statiq + Roamed Partners (BPCL, HPCL, GLIDA, goEgo) strictly <= 1.0 km from NH 19 Highway (KM 18-1458)...")
     raw_map = {}
     step = max(1, len(waypoints) // 42)
     scan_pts = [{"lat": w["lat"], "lng": w["lng"], "name": w.get("name", "WP")} for w in (waypoints[::step] + [waypoints[-1]])]
-    # Add Kolkata Salt Lake Sector V tile so ChargET Hub (16260, 18616) is always captured
-    scan_pts.append({"lat": 22.571616, "lng": 88.43554, "name": "Salt Lake Sector V"})
 
     for wp in scan_pts:
         dlat, dlng = 0.45, 0.45
@@ -161,16 +157,11 @@ def discover_statiq(waypoints):
             lng = float(s.get("longitude") or 0)
         except Exception:
             continue
-        is_pinned = int(sid) in PINNED_CITY_STATIQ_IDS
         dist_km, chainage_km = project_onto_route(lat, lng, waypoints)
-        if is_pinned or within_corridor_bounds(dist_km, chainage_km):
+        if within_corridor_bounds(dist_km, chainage_km):
             name = (s.get("station_name") or f"Statiq Hub {sid}").strip()
             addr = (s.get("address") or "").strip()
             brand = infer_brand_from_statiq(name, s.get("map_pin_url", ""))
-            if int(sid) == 16260:
-                name = "ChargET Hub — Salt Lake Sector V (EverFuels Wing)"
-            elif int(sid) == 18616:
-                name = "ChargET Hub — Salt Lake Sector V (ElectricFuel Wing)"
             found.append({
                 "station_id": f"STQ_{sid}",
                 "cpo_id": str(sid),
@@ -181,18 +172,17 @@ def discover_statiq(waypoints):
                 "lat": lat,
                 "lng": lng,
                 "dist_to_nh19_km": dist_km,
-                "chainage_km": 0.0 if is_pinned else chainage_km,
-                "state": "West Bengal" if is_pinned else infer_state(chainage_km),
-                "type": "Commercial / CPO Hub" if is_pinned else infer_venue_type(name, addr),
-                "pinned_city_hub": is_pinned
+                "chainage_km": chainage_km,
+                "state": infer_state(chainage_km),
+                "type": infer_venue_type(name, addr)
             })
-    print(f"  -> Statiq & roamed (5km city / 10km highway + Sector V): {len(found)}")
+    print(f"  -> Statiq & roamed within {CORRIDOR_RADIUS_KM} km of open highway: {len(found)}")
     return found
 
 def discover_tatapower(waypoints):
     print("[2/4] Scanning Tata Power EZ Charge India-wide directory...")
     url = f"https://ezcharge.tatapower.com/HobsIntegration/syncRequestHandler?transid={uuid.uuid4()}&service=GET_CHARGING_STATIONS_ALL"
-    headers = {"Content-Type": "application/json", "Authorization": "Basic NDUzNDY5VFBMOnNhZG1wd2Q=", "User-Agent": "Mozilla/5.0"}
+    headers = {"Content-Type": "application/json", "Accept": "application/json, text/plain, */*", "Authorization": "Basic NDUzNDY5VFBMOnNhZG1wd2Q=", "User-Agent": "okhttp/4.9.3"}
     payload = {
         "userid": "", "latitude": "", "longitude": "",
         "profileid": "PUBLIC", "profileType": "PUBLIC",
@@ -315,6 +305,11 @@ def discover_live_jiobp(waypoints):
     if not os.path.exists(JIO_TOKEN_FILE):
         return discover_cached_jiobp(waypoints)
     try:
+        try:
+            import nh19_poller
+            nh19_poller.refresh_jiobp_token()
+        except Exception:
+            pass
         td = json.load(open(JIO_TOKEN_FILE, encoding="utf-8"))
         tok = td.get("auth_Token")
         if not tok:
