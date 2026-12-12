@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["bom1"],
+  "functions": {
+    "api/**/*.py": {
+      "maxDuration": 30,
+      "includeFiles": "data/nh19_real_stations.json",
+      "excludeFiles": "{data/nh19_host_venues.json,data/live_telemetry.json,data/*_cache.json}"
+    }
+  }
+}

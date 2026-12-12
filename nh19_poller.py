@@ -741,6 +741,27 @@ TP_WAF_LOGGED = False
 
 def fetch_tatapower_batch():
     global TP_WAF_LOGGED
+    proxy_url = os.environ.get("TATAPOWER_PROXY_URL", "").strip()
+    if proxy_url:
+        if not proxy_url.rstrip("/").endswith("/api/tatapower"):
+            proxy_url = proxy_url.rstrip("/") + "/api/tatapower"
+        try:
+            phdrs = {"Accept": "application/json", "User-Agent": "NH19Tracker/1.0"}
+            pkey = os.environ.get("TATAPOWER_PROXY_KEY", "").strip()
+            if pkey:
+                phdrs["X-Proxy-Key"] = pkey
+            preq = urllib.request.Request(proxy_url, headers=phdrs)
+            with urllib.request.urlopen(preq, timeout=25, context=SSL_CTX) as pres:
+                pdata = json.loads(pres.read().decode("utf-8"))
+            stns_map = pdata.get("stations") or {}
+            if isinstance(stns_map, dict) and stns_map:
+                TP_WAF_LOGGED = False
+                return stns_map
+        except Exception as e:
+            if not TP_WAF_LOGGED:
+                TP_WAF_LOGGED = True
+                print(f"[TataPower Proxy] Error ({e}); falling back to direct/baseline.", file=sys.stderr)
+
     url = f"https://ezcharge.tatapower.com/HobsIntegration/syncRequestHandler?transid={uuid.uuid4()}&service=GET_CHARGING_STATIONS_ALL"
     headers = {
         "Content-Type": "application/json",
