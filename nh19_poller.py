@@ -278,6 +278,69 @@ def seed_last_known_caches():
         except Exception:
             pass
 
+BACKUP_SESSIONS_FILE = os.path.join(BASE_DIR, "data", "nh19_render_backup_sessions.json")
+
+
+def _parse_dd_mmm_hhmm(txt):
+    clean = str(txt or "").replace(" IST", "").strip()
+    if not clean or clean.lower() == "active now":
+        return None
+    try:
+        yr = datetime.datetime.now().year
+        dt = datetime.datetime.strptime(f"{yr} {clean}", "%Y %d %b %H:%M")
+        return dt
+    except Exception:
+        return None
+
+
+def _seed_render_backup_if_empty(conn):
+    if not os.path.exists(BACKUP_SESSIONS_FILE):
+        return
+    cur = conn.cursor()
+    cur.execute("SELECT val FROM tracker_meta WHERE key = 'seeded_backup_done'")
+    if cur.fetchone():
+        return
+    cur.execute("SELECT count(*) FROM completed_sessions")
+    if cur.fetchone()[0] > 0:
+        cur.execute("INSERT OR IGNORE INTO tracker_meta (key, val) VALUES ('seeded_backup_done', '1')")
+        return
+    try:
+        bk = json.load(open(BACKUP_SESSIONS_FILE, "r", encoding="utf-8"))
+        cal = bk.get("revenue_calibration") or {}
+        st_dt = _parse_dd_mmm_hhmm(cal.get("tracker_started_iso"))
+        if st_dt:
+            cur.execute("INSERT OR REPLACE INTO tracker_meta (key, val) VALUES ('tracker_started_ts', ?)", (str(st_dt.timestamp()),))
+        rows_to_ins = []
+        for l in bk.get("logs", []):
+            if l.get("status") != "COMPLETED":
+                continue
+            dt_st = _parse_dd_mmm_hhmm(l.get("start_display"))
+            dt_en = _parse_dd_mmm_hhmm(l.get("end_display"))
+            if not dt_st or not dt_en:
+                continue
+            sid = str(l.get("station_id") or "")
+            plabel = str(l.get("port_label") or "")
+            rows_to_ins.append((
+                f"{sid}_{plabel}", sid, str(l.get("station_name") or ""),
+                float(l.get("chainage_km") or 0.0), str(l.get("cpo") or ""), plabel,
+                dt_st.isoformat(), dt_en.isoformat(), float(l.get("duration_minutes") or 0.0),
+                float(l.get("kwh") or 0.0), float(l.get("power_kw") or 0.0),
+                float(l.get("tariff_inr") or 21.0), float(l.get("revenue_inr") or 0.0),
+                l.get("start_soc"), l.get("stop_soc"),
+            ))
+        if rows_to_ins:
+            cur.executemany("""
+                INSERT INTO completed_sessions (
+                    port_key, station_id, station_name, chainage_km, cpo, port_label,
+                    start_time, end_time, duration_minutes, est_kwh, power_kw, tariff_inr,
+                    est_revenue_inr, start_soc, stop_soc
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, rows_to_ins)
+        cur.execute("INSERT OR REPLACE INTO tracker_meta (key, val) VALUES ('seeded_backup_done', '1')")
+    except Exception:
+        pass
+
+
 def init_db():
     conn = sqlite3.connect(DB_PATH, timeout=15.0)
     cur = conn.cursor()
@@ -348,6 +411,7 @@ def init_db():
     );
     """)
     cur.execute("INSERT OR IGNORE INTO tracker_meta (key, val) VALUES ('tracker_started_ts', ?)", (str(time.time()),))
+    _seed_render_backup_if_empty(conn)
     conn.commit()
     conn.close()
 
@@ -361,6 +425,7 @@ def reset_sessions_db():
     cur.execute("DELETE FROM completed_sessions;")
     cur.execute("DELETE FROM sqlite_sequence WHERE name IN ('completed_sessions');")
     cur.execute("INSERT OR REPLACE INTO tracker_meta (key, val) VALUES ('tracker_started_ts', ?)", (str(time.time()),))
+    cur.execute("INSERT OR REPLACE INTO tracker_meta (key, val) VALUES ('seeded_backup_done', '1')")
     conn.commit()
     conn.close()
 
