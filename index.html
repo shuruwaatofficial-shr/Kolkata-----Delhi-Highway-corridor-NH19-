@@ -1157,8 +1157,8 @@
         badge.style.color = 'var(--accent-emerald)';
       } else if (cal.status === 'EST_REMOVED_BELOW_90') {
         card.classList.add('removed');
-        badge.innerText = `MODEL REMOVED (${cal.similarity_pct}% < 90%)`;
-        badge.style.color = 'var(--accent-coral)';
+        badge.innerText = 'REAL 24H (9 PM – 9 PM IST)';
+        badge.style.color = 'var(--accent-teal)';
       } else {
         badge.innerText = '24H CALIBRATION PENDING';
         badge.style.color = 'var(--accent-amber)';

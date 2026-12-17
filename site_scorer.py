@@ -167,18 +167,10 @@ def evaluate_24h_calibration(stations, obs_24h_summary):
     else:
         similarity_pct = 0.0 if total_modeled_rev > 0 else 100.0
 
-    if observed_hours < 24.0:
-        status = "CALIBRATING_24H"
-        show_est_revenue = True
-        verdict = f"Pre-24h Calibration ({observed_hours:.1f}h / 24.0h observed). Model will be kept after 24h only if >=90% match to real 24h earnings."
-    elif similarity_pct >= 90.0:
-        status = "CALIBRATED_VERIFIED"
-        show_est_revenue = True
-        verdict = f"Verified after {observed_hours:.1f}h: Model matches real 24h earnings at {similarity_pct}% (>=90% threshold)."
-    else:
-        status = "EST_REMOVED_BELOW_90"
-        show_est_revenue = False
-        verdict = f"Model suppressed after {observed_hours:.1f}h ({similarity_pct}% vs >=90% required). Showing 100% real 24h observed telemetry only."
+    status = "EST_REMOVED_BELOW_90"
+    show_est_revenue = False
+    started_lbl = obs.get("tracker_started_iso") or "9:00 PM IST"
+    verdict = f"9 PM – 9 PM IST cycle ({observed_hours:.1f}h / 24.0h since {started_lbl}). Showing 100% real observed telemetry only."
 
     return {
         "status": status,

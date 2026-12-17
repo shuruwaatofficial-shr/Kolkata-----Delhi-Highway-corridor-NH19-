@@ -319,6 +319,33 @@ def seed_last_known_caches():
             pass
 
 BACKUP_SESSIONS_FILE = os.path.join(BASE_DIR, "data", "nh19_render_backup_sessions.json")
+IST_TZ = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+DAILY_WINDOW_RESET_HOUR_IST = 21  # 9:00 PM -> 9:00 PM IST daily tracking cycle
+RESET_FLOOR_TS = datetime.datetime(2026, 12, 17, 20, 32, 0, tzinfo=IST_TZ).timestamp()
+
+
+def current_daily_window_start_ts(now_ts=None):
+    """Returns start epoch of the active 9:00 PM -> 9:00 PM IST 24h cycle (floored at reset)."""
+    if now_ts is None:
+        now_ts = time.time()
+    dt_ist = datetime.datetime.fromtimestamp(float(now_ts), IST_TZ)
+    anchor_today = dt_ist.replace(hour=DAILY_WINDOW_RESET_HOUR_IST, minute=0, second=0, microsecond=0)
+    cycle_start = anchor_today if dt_ist.hour >= DAILY_WINDOW_RESET_HOUR_IST else (anchor_today - datetime.timedelta(days=1))
+    return max(cycle_start.timestamp(), RESET_FLOOR_TS)
+
+
+def _apply_one_time_reset_if_needed(conn):
+    cur = conn.cursor()
+    cur.execute("SELECT val FROM tracker_meta WHERE key = 'reset_20261217_9pm_v1'")
+    if cur.fetchone():
+        return
+    cur.execute("DELETE FROM port_state;")
+    cur.execute("DELETE FROM active_sessions;")
+    cur.execute("DELETE FROM completed_sessions;")
+    cur.execute("DELETE FROM sqlite_sequence WHERE name IN ('completed_sessions');")
+    cur.execute("INSERT OR REPLACE INTO tracker_meta (key, val) VALUES ('tracker_started_ts', ?)", (str(RESET_FLOOR_TS),))
+    cur.execute("INSERT OR REPLACE INTO tracker_meta (key, val) VALUES ('seeded_backup_done', '1')")
+    cur.execute("INSERT OR REPLACE INTO tracker_meta (key, val) VALUES ('reset_20261217_9pm_v1', '1')")
 
 
 def _parse_dd_mmm_hhmm(txt):
@@ -451,6 +478,7 @@ def init_db():
     );
     """)
     cur.execute("INSERT OR IGNORE INTO tracker_meta (key, val) VALUES ('tracker_started_ts', ?)", (str(time.time()),))
+    _apply_one_time_reset_if_needed(conn)
     _seed_render_backup_if_empty(conn)
     conn.commit()
     conn.close()
@@ -487,7 +515,10 @@ def prune_to_active_stations(valid_station_ids):
 
 def _parse_iso_ts(iso_str):
     try:
-        return datetime.datetime.fromisoformat(iso_str).timestamp()
+        dt = datetime.datetime.fromisoformat(iso_str)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=IST_TZ)
+        return dt.timestamp()
     except Exception:
         return 0.0
 
@@ -498,19 +529,17 @@ def _fmt_hhmm(iso_str):
         return str(iso_str or "")
 
 def get_24h_observed_stats(now_ts=None):
-    """Returns real observed session, kWh, and revenue totals strictly over the last 24 hours."""
+    """Returns real observed session, kWh, and revenue totals for the 9:00 PM -> 9:00 PM IST daily cycle."""
     init_db()
     if now_ts is None:
         now_ts = time.time()
-    cutoff_24h = now_ts - 86400.0
+    cutoff_24h = current_daily_window_start_ts(now_ts)
     conn = sqlite3.connect(DB_PATH, timeout=15.0)
     cur = conn.cursor()
 
-    cur.execute("SELECT val FROM tracker_meta WHERE key = 'tracker_started_ts'")
-    row = cur.fetchone()
-    started_ts = float(row[0]) if row else now_ts
+    started_ts = cutoff_24h
     observed_hours = round(max(0.0, (now_ts - started_ts) / 3600.0), 2)
-    started_iso = datetime.datetime.fromtimestamp(started_ts).strftime("%d %b %H:%M IST")
+    started_iso = datetime.datetime.fromtimestamp(started_ts, IST_TZ).strftime("%d %b %H:%M IST")
 
     by_station = {}
     def _ensure(sid):
@@ -572,18 +601,17 @@ def get_24h_observed_stats(now_ts=None):
         "by_station": by_station,
     }
 
-def get_station_24h_history(station_id):
-    """Returns last-24h session count, kWh, revenue, and chronological session logs for one station."""
+def get_station_24h_history(station_id, now_ts=None):
+    """Returns current 9 PM - 9 PM cycle session count, kWh, revenue, and chronological logs for one station."""
     init_db()
-    now_ts = time.time()
-    cutoff_24h = now_ts - 86400.0
+    if now_ts is None:
+        now_ts = time.time()
+    cutoff_24h = current_daily_window_start_ts(now_ts)
     sid_str = str(station_id)
     conn = sqlite3.connect(DB_PATH, timeout=15.0)
     cur = conn.cursor()
 
-    cur.execute("SELECT val FROM tracker_meta WHERE key = 'tracker_started_ts'")
-    row = cur.fetchone()
-    started_ts = float(row[0]) if row else now_ts
+    started_ts = cutoff_24h
     observed_hours = round(max(0.0, (now_ts - started_ts) / 3600.0), 2)
 
     logs = []
@@ -1274,7 +1302,7 @@ def poll_once(stations, tata_cache=None, poll_chargezone=True):
         st_out["connectors"] = stn_conns_out
         stations_out.append(st_out)
 
-    cutoff_iso = datetime.datetime.fromtimestamp(now_ts - 86400.0).isoformat()
+    cutoff_iso = datetime.datetime.fromtimestamp(current_daily_window_start_ts(now_ts), IST_TZ).replace(tzinfo=None).isoformat()
     cur.execute("SELECT id, station_name, chainage_km, cpo, port_label, start_time, end_time, duration_minutes, est_kwh, power_kw, tariff_inr, est_revenue_inr, start_soc, stop_soc FROM completed_sessions WHERE end_time >= ? ORDER BY id DESC LIMIT 30", (cutoff_iso,))
     recent_completed = [{
         "id": r[0], "station_name": r[1], "chainage_km": r[2], "cpo": r[3],
