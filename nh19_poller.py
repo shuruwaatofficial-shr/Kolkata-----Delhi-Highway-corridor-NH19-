@@ -27,6 +27,8 @@ import urllib.error
 import urllib.request
 import uuid
 
+import alert_manager
+
 os.environ["TZ"] = "Asia/Kolkata"
 if hasattr(time, "tzset"):
     time.tzset()
@@ -66,16 +68,50 @@ def _load_jiobp_models():
             JIO_MODELS_CACHE = {}
     return JIO_MODELS_CACHE
 
-def _jwt_exp(tok):
+def _jwt_claims(tok):
     try:
         parts = str(tok).split(".")
         if len(parts) < 2:
-            return 0
+            return {}
         b = parts[1] + "=" * ((4 - len(parts[1]) % 4) % 4)
-        payload = json.loads(base64.urlsafe_b64decode(b.encode()).decode("utf-8"))
-        return float(payload.get("exp") or 0)
+        return json.loads(base64.urlsafe_b64decode(b.encode()).decode("utf-8"))
+    except Exception:
+        return {}
+
+def _jwt_exp(tok):
+    try:
+        return float(_jwt_claims(tok).get("exp") or 0)
     except Exception:
         return 0
+
+def _jiobp_token_lifespan(td):
+    """Computes original OTP login timestamp and 5-day refresh expiry timestamp."""
+    if not td:
+        return None, None
+    issued_at = td.get("issued_at_ts")
+    if not issued_at:
+        env_raw = os.environ.get("JIOBP_TOKEN_JSON", "").strip()
+        if env_raw:
+            try:
+                env_td = json.loads(env_raw)
+                cl = _jwt_claims(env_td.get("auth_Token"))
+                if cl.get("nbf"):
+                    issued_at = float(cl["nbf"])
+                elif cl.get("exp"):
+                    issued_at = float(cl["exp"]) - float(env_td.get("expires_In") or 3600)
+            except Exception:
+                pass
+    if not issued_at:
+        cl = _jwt_claims(td.get("auth_Token"))
+        if cl.get("nbf"):
+            issued_at = float(cl["nbf"])
+        elif cl.get("exp"):
+            issued_at = float(cl["exp"]) - float(td.get("expires_In") or 3600)
+    if issued_at:
+        issued_at = float(issued_at)
+        ref_sec = float(td.get("refresh_Expires_In") or 432000)
+        return issued_at, issued_at + ref_sec
+    return None, None
 
 def _load_jiobp_token_data():
     try:
@@ -144,6 +180,10 @@ def refresh_jiobp_token(force=False):
                 new_auth = res.get("auth_Token")
                 new_ref = res.get("refresh_Token")
                 if new_auth:
+                    if not td.get("issued_at_ts"):
+                        iss_ts, _ = _jiobp_token_lifespan(td)
+                        if iss_ts:
+                            td["issued_at_ts"] = iss_ts
                     td["auth_Token"] = new_auth
                     if new_ref:
                         td["refresh_Token"] = new_ref
@@ -821,11 +861,16 @@ def fetch_tatapower_batch():
             stns_map = pdata.get("stations") or {}
             if isinstance(stns_map, dict) and stns_map:
                 TP_WAF_LOGGED = False
+                alert_manager.record_tatapower_result(True, True, stations_count=len(stns_map))
                 return stns_map
+            alert_manager.record_tatapower_result(True, False, 0, error_msg="Vercel proxy returned empty stations map")
         except Exception as e:
+            alert_manager.record_tatapower_result(True, False, 0, error_msg=str(e))
             if not TP_WAF_LOGGED:
                 TP_WAF_LOGGED = True
                 print(f"[TataPower Proxy] Error ({e}); falling back to direct/baseline.", file=sys.stderr)
+    else:
+        alert_manager.record_tatapower_result(False, True)
 
     url = f"https://ezcharge.tatapower.com/HobsIntegration/syncRequestHandler?transid={uuid.uuid4()}&service=GET_CHARGING_STATIONS_ALL"
     headers = {
@@ -941,6 +986,7 @@ def poll_once(stations, tata_cache=None, poll_chargezone=True):
 
     # Concurrent CPO polling across Statiq (404 hubs) + Tata Power batch + Jio-bp TIMaster batch
     live_results = {}
+    jio_outcomes = {}
 
     def _poll_non_cz(st):
         sid = st["station_id"]
@@ -954,7 +1000,9 @@ def poll_once(stations, tata_cache=None, poll_chargezone=True):
             if sid in jio_batch_ids and jio_token:
                 res_c, res_t = fetch_jiobp_station(cpo_id, jio_token)
                 if res_c is not None:
+                    jio_outcomes[sid] = True
                     return sid, (res_c, res_t)
+                jio_outcomes[sid] = False
             return sid, LAST_KNOWN_CONNS.get(sid, ([], 22.5))
         elif src == "tatapower":
             tp = tata_cache.get(cpo_id)
@@ -1014,6 +1062,20 @@ def poll_once(stations, tata_cache=None, poll_chargezone=True):
                 live_results[sid] = res
             except Exception:
                 pass
+
+    if jio_stns:
+        td_cur = _load_jiobp_token_data()
+        iss_ts, ref_exp_ts = _jiobp_token_lifespan(td_cur)
+        if not jio_token:
+            alert_manager.record_jiobp_status(bool(td_cur), False, iss_ts, ref_exp_ts, "Missing auth_Token or MBRefresh failed")
+        elif jio_outcomes:
+            j_ok = sum(1 for v in jio_outcomes.values() if v)
+            j_fail = len(jio_outcomes) - j_ok
+            auth_ok = j_ok > 0
+            alert_manager.record_jiobp_status(
+                True, auth_ok, iss_ts, ref_exp_ts,
+                None if auth_ok else f"All {j_fail} Jio-bp station requests failed/401"
+            )
 
     if cz_token and cz_batch_ids:
         for st in cz_stns:

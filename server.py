@@ -16,6 +16,7 @@ import time
 import urllib.parse
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
+import alert_manager
 import nh19_poller
 import site_scorer
 
@@ -134,12 +135,21 @@ def tatapower_bg_loop():
             pass
         time.sleep(90)
 
+def alert_watchdog_loop():
+    while True:
+        try:
+            alert_manager.check_poller_watchdog()
+        except Exception as e:
+            logging.error(f"Alert watchdog error: {e}")
+        time.sleep(60)
+
 def charger_polling_loop():
     global latest_telemetry, latest_scored_bins, latest_recommended_sites, latest_calibration, last_toll_sync_epoch
     nh19_poller.init_db()
     nh19_poller.prune_to_active_stations([s["station_id"] for s in stations_master])
     nh19_poller.seed_last_known_caches()
     threading.Thread(target=tatapower_bg_loop, daemon=True).start()
+    threading.Thread(target=alert_watchdog_loop, daemon=True).start()
     last_toll_sync_epoch = time.time() - TOLL_SYNC_INTERVAL_SECONDS
 
     while True:
@@ -159,6 +169,7 @@ def charger_polling_loop():
                 latest_scored_bins = bins
                 latest_recommended_sites = recs
                 latest_calibration = calib
+            alert_manager.record_poller_heartbeat(True)
 
             m = enriched_res["metrics"]
             logging.info(
@@ -167,6 +178,7 @@ def charger_polling_loop():
                 f"Charging: {m['active_charging']} | Available: {m['available_guns']} | Faulted: {m['faulted_guns']}"
             )
         except Exception as e:
+            alert_manager.record_poller_heartbeat(False, str(e))
             logging.error(f"Telemetry loop error: {e}")
 
         time.sleep(POLL_INTERVAL_SECONDS)
@@ -178,11 +190,59 @@ class CorridorHTTPHandler(SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
         pass
 
+    def do_HEAD(self):
+        path_only = self.path.split("?")[0]
+        if path_only in ("/healthz", "/health/alerts", "/health/tatapower", "/health/jiobp"):
+            summary = alert_manager.get_health_summary()
+            ok = True
+            if path_only == "/health/alerts":
+                ok = summary["ok"]
+            elif path_only == "/health/tatapower":
+                ok = summary["tatapower"]["ok"]
+            elif path_only == "/health/jiobp":
+                ok = summary["jiobp"]["ok"]
+            self.send_response(200 if ok else 503)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            return
+        return super().do_HEAD()
+
     def do_GET(self):
         path_only = self.path.split("?")[0]
 
         if path_only == "/healthz":
             self._serve_json({"status": "ok", "stations": len(stations_master), "port": PORT})
+            return
+
+        if path_only == "/health/tatapower":
+            tp = alert_manager.get_health_summary()["tatapower"]
+            self._serve_json({"ok": tp["ok"], "stations": tp["stations_count"], "error": tp["last_error"]}, status=200 if tp["ok"] else 503)
+            return
+
+        if path_only == "/health/jiobp":
+            jb = alert_manager.get_health_summary()["jiobp"]
+            self._serve_json({"ok": jb["ok"], "hours_remaining": jb["hours_remaining"], "expires_ist": jb["expires_ist"], "error": jb["last_error"]}, status=200 if jb["ok"] else 503)
+            return
+
+        if path_only == "/health/alerts":
+            s = alert_manager.get_health_summary()
+            self._serve_json({
+                "ok": s["ok"],
+                "tatapower_ok": s["tatapower"]["ok"],
+                "jiobp_ok": s["jiobp"]["ok"],
+                "jiobp_hours_left": s["jiobp"]["hours_remaining"],
+                "poller_ok": s["poller"]["ok"],
+            }, status=200 if s["ok"] else 503)
+            return
+
+        if path_only == "/api/alerts/status":
+            self._serve_json(alert_manager.get_health_summary())
+            return
+
+        if path_only == "/api/alerts/test":
+            res = alert_manager.send_test_alert()
+            self._serve_json(res, status=200 if res["sent"] else 500)
             return
 
         if path_only in ("/api/corridor", "/api/corridor/"):
@@ -286,9 +346,9 @@ class CorridorHTTPHandler(SimpleHTTPRequestHandler):
 
         return super().do_GET()
 
-    def _serve_json(self, payload):
+    def _serve_json(self, payload, status=200):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-        self.send_response(200)
+        self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Access-Control-Allow-Origin", "*")
