@@ -596,7 +596,7 @@ def send_test_alert():
             ("Tata Power Vercel Proxy", f"OK ({tp['stations_count']} stations)" if tp["ok"] else f"FAIL ({tp['last_error']})"),
             ("Jio-bp (GoBP) Token Life", hrs),
             ("Poller Heartbeat", summary["poller"]["last_cycle_ist"]),
-            ("Alert Delivery Channel", provider or "NOT CONFIGURED"),
+            ("Alert Delivery Channel", summary["provider"] or "NOT CONFIGURED"),
         ],
         "You will now receive automated heavy alerts if Vercel Tata Power fails, 24h before Jio-bp expires, on Jio-bp auth failure, or if polling stalls.",
         [
