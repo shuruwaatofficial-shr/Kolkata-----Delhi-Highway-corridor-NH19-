@@ -684,7 +684,12 @@
       await loadCorridorData();
       renderCorridorUI();
       fetchLiveSessions();
-      setInterval(() => { fetchLiveSessions(); refreshCorridorQuietly(); }, 25000);
+      setInterval(() => {
+        if (!document.hidden) refreshCorridorQuietly();
+      }, 25000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) refreshCorridorQuietly();
+      });
     });
 
     function initMap() {
@@ -724,18 +729,39 @@
 
     async function refreshCorridorQuietly() {
       try {
-        const newData = await (await fetch('/api/corridor')).json();
-        if (newData && newData.charging_stations) {
-          corridorData = newData;
-          updateHeaderLabels();
-          renderChargerMarkers();
-          renderGapZones();
-          renderRecommendationMarkers();
-          recomputeScoresLive();
-          renderBottomMilestoneRibbon();
-          recomputeStudioAnalytics();
-          renderChargersList(document.getElementById('charger-search').value || '', document.getElementById('station-type-filter').value || 'ALL');
+        const res = await fetch('/api/corridor_delta');
+        const delta = res.ok ? await res.json() : await (await fetch('/api/corridor')).json();
+        if (delta && delta.station_updates && corridorData && corridorData.charging_stations) {
+          for (const st of corridorData.charging_stations) {
+            const upd = delta.station_updates[st.station_id];
+            if (upd) Object.assign(st, upd);
+          }
+          if (delta.telemetry_metrics) corridorData.telemetry_metrics = delta.telemetry_metrics;
+          if (delta.active_sessions) corridorData.active_sessions = delta.active_sessions;
+          if (delta.recent_completed_sessions) corridorData.recent_completed_sessions = delta.recent_completed_sessions;
+          if (delta.scored_corridor_bins) corridorData.scored_corridor_bins = delta.scored_corridor_bins;
+          if (delta.recommended_sites) corridorData.recommended_sites = delta.recommended_sites;
+          if (delta.revenue_calibration) corridorData.revenue_calibration = delta.revenue_calibration;
+          if (delta.sync_metadata) corridorData.sync_metadata = delta.sync_metadata;
+          renderLiveSessionsUI({
+            count: (corridorData.active_sessions || []).length,
+            display_time: corridorData.sync_metadata && corridorData.sync_metadata.last_charger_poll,
+            poll_cadence_seconds: 25,
+            sessions: corridorData.active_sessions || [],
+          });
+        } else if (delta && delta.charging_stations) {
+          corridorData = delta;
+        } else {
+          return;
         }
+        updateHeaderLabels();
+        renderChargerMarkers();
+        renderGapZones();
+        renderRecommendationMarkers();
+        recomputeScoresLive();
+        renderBottomMilestoneRibbon();
+        recomputeStudioAnalytics();
+        renderChargersList(document.getElementById('charger-search').value || '', document.getElementById('station-type-filter').value || 'ALL');
       } catch (e) {}
     }
 
@@ -1618,15 +1644,13 @@
       });
     }
 
-    async function fetchLiveSessions() {
-      try {
-        const data = await (await fetch('/api/live_sessions')).json();
-        document.getElementById('live-count-badge').innerText = data.count || 0;
-        const meta = document.getElementById('live-status-meta');
-        if (meta && data.display_time) meta.innerText = `${data.display_time} • ${data.poll_cadence_seconds || 25}s poll`;
-        const el = document.getElementById('live-sessions-stream');
-        if (!data.sessions || !data.sessions.length) { el.innerHTML = '<div style="color:var(--text-tertiary);font-size:11px;">No active sessions.</div>'; return; }
-        el.innerHTML = data.sessions.map(s => `
+    function renderLiveSessionsUI(data) {
+      document.getElementById('live-count-badge').innerText = data.count || 0;
+      const meta = document.getElementById('live-status-meta');
+      if (meta && data.display_time) meta.innerText = `${data.display_time} • ${data.poll_cadence_seconds || 25}s poll`;
+      const el = document.getElementById('live-sessions-stream');
+      if (!data.sessions || !data.sessions.length) { el.innerHTML = '<div style="color:var(--text-tertiary);font-size:11px;">No active sessions.</div>'; return; }
+      el.innerHTML = data.sessions.map(s => `
           <div class="list-row" onclick="if(markersMap['cs_${s.station_id}']){map.flyTo(markersMap['cs_${s.station_id}'].getLatLng(),15);markersMap['cs_${s.station_id}'].openPopup();}">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:3px;">
               <div style="min-width:0;"><div style="font-size:11.5px;font-weight:600;color:var(--text-primary);">${s.station_name}</div><div style="font-size:10px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;">KM ${s.chainage_km} • ${s.cpo} • ${s.port_label}</div></div>
@@ -1634,6 +1658,12 @@
             </div>
             <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-tertiary);font-family:'JetBrains Mono',monospace;"><span>${s.type}</span><span style="color:var(--text-primary);">${s.power_kw} kW ${s.mode}</span><span style="color:var(--accent-emerald);">${s.tariff_display}</span></div>
           </div>`).join('');
+    }
+
+    async function fetchLiveSessions() {
+      try {
+        const data = await (await fetch('/api/live_sessions')).json();
+        renderLiveSessionsUI(data);
       } catch (e) {}
     }
 
