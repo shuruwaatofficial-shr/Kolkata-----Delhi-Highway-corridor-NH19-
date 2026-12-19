@@ -253,9 +253,9 @@ def fetch_jiobp_station(loc_id, token):
                     tar = float(c.get("connTarrif") or 22.5)
                     tariffs.append(tar)
                     raw_st = str(c.get("connStatus") or "").upper()
-                    if raw_st in ["CHARGING", "FINISHING", "OCCUPIED", "INUSE", "IN USE", "BUSY", "SUSPENDEDEV", "SUSPENDEDEVSE"]:
+                    if raw_st in ["CHARGING", "OCCUPIED", "INUSE", "IN USE", "BUSY", "SUSPENDEDEV", "SUSPENDEDEVSE"]:
                         st = "CHARGING"
-                    elif raw_st in ["AVAILABLE", "PREPARING", "ONLINE", "IDLE"]:
+                    elif raw_st in ["AVAILABLE", "PREPARING", "ONLINE", "IDLE", "FINISHING"]:
                         st = "AVAILABLE"
                     else:
                         st = "FAULTED"
@@ -332,20 +332,6 @@ def current_daily_window_start_ts(now_ts=None):
     anchor_today = dt_ist.replace(hour=DAILY_WINDOW_RESET_HOUR_IST, minute=0, second=0, microsecond=0)
     cycle_start = anchor_today if dt_ist.hour >= DAILY_WINDOW_RESET_HOUR_IST else (anchor_today - datetime.timedelta(days=1))
     return max(cycle_start.timestamp(), RESET_FLOOR_TS)
-
-
-def _apply_one_time_reset_if_needed(conn):
-    cur = conn.cursor()
-    cur.execute("SELECT val FROM tracker_meta WHERE key = 'reset_20261217_9pm_v1'")
-    if cur.fetchone():
-        return
-    cur.execute("DELETE FROM port_state;")
-    cur.execute("DELETE FROM active_sessions;")
-    cur.execute("DELETE FROM completed_sessions;")
-    cur.execute("DELETE FROM sqlite_sequence WHERE name IN ('completed_sessions');")
-    cur.execute("INSERT OR REPLACE INTO tracker_meta (key, val) VALUES ('tracker_started_ts', ?)", (str(RESET_FLOOR_TS),))
-    cur.execute("INSERT OR REPLACE INTO tracker_meta (key, val) VALUES ('seeded_backup_done', '1')")
-    cur.execute("INSERT OR REPLACE INTO tracker_meta (key, val) VALUES ('reset_20261217_9pm_v1', '1')")
 
 
 def _parse_dd_mmm_hhmm(txt):
@@ -478,7 +464,6 @@ def init_db():
     );
     """)
     cur.execute("INSERT OR IGNORE INTO tracker_meta (key, val) VALUES ('tracker_started_ts', ?)", (str(time.time()),))
-    _apply_one_time_reset_if_needed(conn)
     _seed_render_backup_if_empty(conn)
     conn.commit()
     conn.close()
@@ -749,8 +734,9 @@ def fetch_statiq_station(cpo_id):
                     c_avail = c.get("availability")
                     is_active = c.get("is_active", True)
                     err_msg = (c.get("error_message") or "").lower()
+                    is_disconnected = any(tok in err_msg for tok in ("disconnected", "offline", "power loss", "communication"))
 
-                    if not is_active or raw_st in ["FAULTED", "OFFLINE", "UNAVAILABLE", "ERROR"]:
+                    if (not is_active) or is_disconnected or raw_st in ["FAULTED", "OFFLINE", "UNAVAILABLE", "ERROR"]:
                         st = "FAULTED"
                     elif raw_st in ["CHARGING", "INUSE", "IN USE", "BUSY", "OCCUPIED"] or err_msg == "charging":
                         st = "CHARGING"
@@ -1160,16 +1146,6 @@ def poll_once(stations, tata_cache=None, poll_chargezone=True):
             s_soc = c.get("start_soc")
             c_rem = c.get("time_remaining_str")
 
-            total_guns += 1
-            if gst == "CHARGING":
-                active_guns += 1
-            elif gst == "AVAILABLE":
-                available_guns += 1
-            elif gst == "STATIC":
-                static_guns += 1
-            else:
-                faulted_guns += 1
-
             dwell_min = 0.0
             dwell_display = ""
 
@@ -1221,18 +1197,13 @@ def poll_once(stations, tata_cache=None, poll_chargezone=True):
                             if act:
                                 st_iso, st_ts, s_tar, ss_soc, cs_soc = act
                                 d_min = (now_ts - st_ts) / 60.0
-                            else:
-                                d_min = (now_ts - old_changed_ts) / 60.0
-                                st_iso = datetime.datetime.fromtimestamp(old_changed_ts).isoformat()
-                                s_tar = ptariff
-                                ss_soc, cs_soc = None, None
-                            if 2.0 <= d_min < 720.0:
-                                ekwh = compute_session_kwh(kw, d_min, c["is_ac"])
-                                rev = round(ekwh * (s_tar or 21.0), 2)
-                                cur.execute("""
-                                    INSERT INTO completed_sessions (port_key, station_id, station_name, chainage_km, cpo, port_label, start_time, end_time, duration_minutes, est_kwh, power_kw, tariff_inr, est_revenue_inr, start_soc, stop_soc)
-                                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                                """, (port_key, sid, sname, ckm, cpo, plabel, st_iso, now_iso, round(d_min, 1), ekwh, kw, s_tar, rev, ss_soc, cs_soc))
+                                if 2.0 <= d_min < 720.0:
+                                    ekwh = compute_session_kwh(kw, d_min, c["is_ac"])
+                                    rev = round(ekwh * (s_tar or 21.0), 2)
+                                    cur.execute("""
+                                        INSERT INTO completed_sessions (port_key, station_id, station_name, chainage_km, cpo, port_label, start_time, end_time, duration_minutes, est_kwh, power_kw, tariff_inr, est_revenue_inr, start_soc, stop_soc)
+                                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                    """, (port_key, sid, sname, ckm, cpo, plabel, st_iso, now_iso, round(d_min, 1), ekwh, kw, s_tar, rev, ss_soc, cs_soc))
                             cur.execute("DELETE FROM active_sessions WHERE port_key = ?", (port_key,))
                     else:
                         cur.execute("UPDATE port_state SET last_seen_ts = ?, power_kw = ?, tariff_inr = ?, current_soc = ? WHERE port_key = ?", (now_ts, kw, ptariff, c_soc, port_key))
@@ -1240,17 +1211,45 @@ def poll_once(stations, tata_cache=None, poll_chargezone=True):
                             cur.execute("UPDATE active_sessions SET current_soc = ? WHERE port_key = ?", (c_soc, port_key))
 
                 if gst == "CHARGING":
-                    cur.execute("SELECT start_ts FROM active_sessions WHERE port_key = ?", (port_key,))
+                    cur.execute("SELECT start_time, start_ts, tariff_inr, start_soc, current_soc FROM active_sessions WHERE port_key = ?", (port_key,))
                     ar = cur.fetchone()
                     if ar:
-                        elapsed_sec = max(1, int(now_ts - ar[0]))
+                        st_iso, st_ts, s_tar, ss_soc, cs_soc = ar
+                        elapsed_sec = max(1, int(now_ts - st_ts))
                         dwell_min = round(elapsed_sec / 60.0, 1)
-                        if elapsed_sec < 60:
-                            dwell_display = f"{elapsed_sec}s"
-                        elif dwell_min < 60:
-                            dwell_display = f"{int(dwell_min)} min"
+                        # Guard against frozen OCPP chargers: allow up to 3.5h (210m) for long dinner sessions, auto-close above 210m on DC fast
+                        if (not c["is_ac"]) and kw >= 24.0 and dwell_min >= 210.0:
+                            ekwh = compute_session_kwh(kw, dwell_min, False)
+                            rev = round(ekwh * (s_tar or ptariff or 21.0), 2)
+                            cur.execute("""
+                                INSERT INTO completed_sessions (port_key, station_id, station_name, chainage_km, cpo, port_label, start_time, end_time, duration_minutes, est_kwh, power_kw, tariff_inr, est_revenue_inr, start_soc, stop_soc)
+                                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                            """, (port_key, sid, sname, ckm, cpo, plabel, st_iso, now_iso, round(dwell_min, 1), ekwh, kw, s_tar or ptariff, rev, ss_soc, cs_soc))
+                            cur.execute("DELETE FROM active_sessions WHERE port_key = ?", (port_key,))
+                            gst = "FAULTED"
+                            dwell_min = 0.0
+                            dwell_display = ""
                         else:
-                            dwell_display = f"{int(dwell_min // 60)}h {int(dwell_min % 60)}m"
+                            if elapsed_sec < 60:
+                                dwell_display = f"{elapsed_sec}s"
+                            elif dwell_min < 60:
+                                dwell_display = f"{int(dwell_min)} min"
+                            else:
+                                dwell_display = f"{int(dwell_min // 60)}h {int(dwell_min % 60)}m"
+                    else:
+                        # Previously auto-closed as frozen >210m while OCPP remained stuck on CHARGING
+                        if (not c["is_ac"]) and kw >= 24.0:
+                            gst = "FAULTED"
+
+            total_guns += 1
+            if gst == "CHARGING":
+                active_guns += 1
+            elif gst == "AVAILABLE":
+                available_guns += 1
+            elif gst == "STATIC":
+                static_guns += 1
+            else:
+                faulted_guns += 1
 
             conn_obj = {
                 "port_id": c["port_id"],
