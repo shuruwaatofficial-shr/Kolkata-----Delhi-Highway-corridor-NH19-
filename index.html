@@ -466,6 +466,7 @@
         <div class="metric-label" id="kpi-rev-station-lbl">Est. Model Rev / Day per Station</div>
         <div class="metric-val" id="kpi-rev-station">₹0</div>
         <div class="metric-sub" id="kpi-kwh-station">0 kWh/d • 0 active</div>
+        <div style="font-size:10px;color:var(--accent-teal);font-family:'JetBrains Mono',monospace;margin-top:4px;font-weight:600;" id="kpi-window-note">Data recorded daily: 9:00 PM – 9:00 PM IST</div>
       </div>
 
       <div class="metric-block" id="est-rev-card-2">
@@ -1202,7 +1203,7 @@
         card2.style.display = 'block';
         revChartCard.style.display = 'block';
       } else {
-        document.getElementById('kpi-rev-station-lbl').innerText = 'Observed Real Rev (Last 24h Pool)';
+        document.getElementById('kpi-rev-station-lbl').innerText = 'Observed Real Rev (9 PM – 9 PM Pool)';
         document.getElementById('kpi-rev-station').innerText = `₹${Math.round(sumObsRev).toLocaleString()}`;
         document.getElementById('kpi-kwh-station').innerText = `${sumObsKwh.toFixed(1)} real kWh (24h) • ${chgGuns} live now`;
         card2.style.display = 'none';
